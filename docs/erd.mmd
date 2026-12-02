@@ -1,0 +1,313 @@
+erDiagram
+  User {
+    String id PK
+    String name
+    String email UK
+    String passwordHash
+    Role role
+    Boolean active
+    DateTime lastLoginAt
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  RefreshToken {
+    String id PK
+    String userId FK
+    String tokenHash UK
+    DateTime expiresAt
+    DateTime revokedAt
+    DateTime createdAt
+  }
+  AuditLog {
+    String id PK
+    String userId FK
+    String action
+    String entity
+    String entityId
+    Json data
+    DateTime createdAt
+  }
+  Category {
+    String id PK
+    String name
+    String slug UK
+    String description
+    String imageUrl
+    String imagePublicId
+    Int sortOrder
+    Boolean active
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  Subcategory {
+    String id PK
+    String categoryId FK
+    String name
+    String slug
+    String imageUrl
+    String imagePublicId
+    Int sortOrder
+    Boolean active
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  Attribute {
+    String id PK
+    String categoryId FK
+    String name
+    String key
+    AttributeType type
+    String unit
+    String_list options
+    Boolean filterable
+    Int sortOrder
+  }
+  Brand {
+    String id PK
+    String name UK
+    String slug UK
+    String logoUrl
+    DateTime createdAt
+  }
+  Product {
+    String id PK
+    String subcategoryId FK
+    String brandId FK
+    String name
+    String slug UK
+    String blurb
+    String description
+    ProductStatus status
+    Boolean featured
+    String badge
+    Float rating
+    Int reviewCount
+    String model3d
+    String variant3d
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  ProductAttributeValue {
+    String id PK
+    String productId FK
+    String attributeId FK
+    String value
+    Float numberValue
+  }
+  Variant {
+    String id PK
+    String productId FK
+    String sku UK
+    String name
+    Json options
+    Int price
+    Int compareAtPrice
+    Int costPrice
+    Int stock
+    Int lowStockAt
+    Boolean active
+    Int sortOrder
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  ProductImage {
+    String id PK
+    String productId FK
+    String variantId FK
+    String url
+    String publicId
+    String alt
+    Int sortOrder
+  }
+  StockMovement {
+    String id PK
+    String variantId FK
+    StockMovementType type
+    Int quantity
+    Int unitCost
+    String orderId
+    String purchaseId
+    String returnId
+    String note
+    String userId FK
+    DateTime createdAt
+  }
+  Supplier {
+    String id PK
+    String name
+    String contactName
+    String phone
+    String email
+    String address
+    String notes
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  PurchaseOrder {
+    String id PK
+    String number UK
+    String supplierId FK
+    PurchaseOrderStatus status
+    Int total
+    String notes
+    DateTime orderedAt
+    DateTime receivedAt
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  PurchaseOrderItem {
+    String id PK
+    String purchaseId FK
+    String variantId FK
+    Int quantity
+    Int unitCost
+  }
+  Customer {
+    String id PK
+    String name
+    String phone UK
+    String email
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  Order {
+    String id PK
+    String number UK
+    String customerId FK
+    OrderStatus status
+    PaymentStatus paymentStatus
+    Int subtotal
+    Int discountTotal
+    Int shippingFee
+    Int total
+    String discountCodeId FK
+    String shipName
+    String shipPhone
+    String shipEmail
+    String shipAddress
+    String shipCity
+    String shipProvince
+    String shipPostalCode
+    String customerNote
+    String courier
+    String trackingNumber
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  OrderItem {
+    String id PK
+    String orderId FK
+    String variantId FK
+    String productName
+    String variantName
+    String sku
+    String imageUrl
+    Int unitPrice
+    Int unitCost
+    Int quantity
+    Int lineTotal
+  }
+  OrderEvent {
+    String id PK
+    String orderId FK
+    OrderStatus status
+    String note
+    Boolean visibleToCustomer
+    String userId FK
+    DateTime createdAt
+  }
+  ReturnRequest {
+    String id PK
+    String orderId FK
+    ReturnStatus status
+    String reason
+    Int refundAmount
+    DateTime createdAt
+    DateTime resolvedAt
+  }
+  ReturnItem {
+    String id PK
+    String returnId FK
+    String orderItemId FK
+    Int quantity
+    Boolean restock
+  }
+  DiscountCode {
+    String id PK
+    String code UK
+    DiscountType type
+    Int value
+    Int minSubtotal
+    Int maxUses
+    Int usedCount
+    DateTime startsAt
+    DateTime endsAt
+    Boolean active
+    DateTime createdAt
+  }
+  ExpenseCategory {
+    String id PK
+    String name UK
+    String color
+  }
+  Expense {
+    String id PK
+    String categoryId FK
+    String title
+    Int amount
+    DateTime date
+    PaymentMethod paymentMethod
+    String vendor
+    String note
+    String receiptUrl
+    String receiptPublicId
+    String recurringId FK
+    String createdById FK
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  RecurringExpense {
+    String id PK
+    String categoryId FK
+    String title
+    Int amount
+    Int dayOfMonth
+    PaymentMethod paymentMethod
+    Boolean active
+    DateTime lastRunOn
+    DateTime createdAt
+  }
+  SiteContent {
+    String key PK
+    Json value
+    DateTime updatedAt
+  }
+  User ||--o{ RefreshToken : has
+  User ||--o{ AuditLog : writes
+  User ||--o{ OrderEvent : records
+  User ||--o{ StockMovement : makes
+  User ||--o{ Expense : adds
+  Category ||--o{ Subcategory : contains
+  Category ||--o{ Attribute : defines
+  Subcategory ||--o{ Product : holds
+  Brand ||--o{ Product : makes
+  Product ||--o{ Variant : "sold as"
+  Product ||--o{ ProductImage : shows
+  Product ||--o{ ProductAttributeValue : "has spec"
+  Attribute ||--o{ ProductAttributeValue : "valued by"
+  Variant ||--o{ ProductImage : shows
+  Variant ||--o{ StockMovement : "stock ledger"
+  Supplier ||--o{ PurchaseOrder : receives
+  PurchaseOrder ||--o{ PurchaseOrderItem : lists
+  Variant ||--o{ PurchaseOrderItem : restocks
+  Customer ||--o{ Order : places
+  Order ||--o{ OrderItem : contains
+  Variant ||--o{ OrderItem : "sold in"
+  Order ||--o{ OrderEvent : "tracking timeline"
+  Order ||--o{ ReturnRequest : "may have"
+  ReturnRequest ||--o{ ReturnItem : lists
+  OrderItem ||--o{ ReturnItem : "returned as"
+  DiscountCode |o--o{ Order : "applied to"
+  ExpenseCategory ||--o{ Expense : groups
+  ExpenseCategory ||--o{ RecurringExpense : groups
+  RecurringExpense |o--o{ Expense : creates
