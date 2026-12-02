@@ -151,7 +151,7 @@ function WishRow({ id }: { id: string }) {
 }
 
 export function BagDrawer() {
-  const { panel, close, open, wishlist, toast } = useStore()
+  const { panel, close, open, wishlist } = useStore()
   const router = useRouter()
   const lines = useBag((s) => s.lines)
   const count = bagCount(lines)
@@ -175,7 +175,10 @@ export function BagDrawer() {
   const freeShipLeft = Math.max(0, FREE_SHIPPING_FROM - subtotal)
   const wished = wishlist.filter((id) => products.some((p) => p.id === id))
 
-  const checkout = () => toast({ title: 'Checkout opens soon', body: 'Your bag is saved on this device. Secure checkout arrives in the next update.' })
+  const checkout = () => {
+    close()
+    router.push('/checkout')
+  }
 
   return (
     <AnimatePresence>

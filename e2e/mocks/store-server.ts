@@ -1,14 +1,18 @@
 /**
  * The mock store API the Playwright web server's API_URL points at, for server-rendered pages (/shop, /product).
- * One process, two fixtures: the product-page fixtures (product-fixtures.ts: multi-variant products and the
+ * One process, three fixtures (orders-api.ts answers /checkout, /track, /returns and /account/orders):
+ * Of the other two, the product-page fixtures (product-fixtures.ts: multi-variant products and the
  * API-down slugs) answer their own slugs and variants; everything else is the shop fixture (store-api.ts).
  *   node_modules/.bin/jiti e2e/mocks/store-server.ts      # MOCK_STORE_PORT, default 4200
  */
 import { createServer } from 'node:http'
 import { handleStoreRequest } from './store-api'
 import { BROKEN_SLUG, DOWN_SLUG, PRODUCTS, quoteFor } from './product-fixtures'
+import { createOrdersState, handleOrdersRequest } from './orders-api'
 
 const port = Number(process.env.MOCK_STORE_PORT ?? 4200)
+// Checkout, tracking, returns and shopper orders (orders-api.ts); the HTTP transport counts as signed in
+const orders = createOrdersState()
 const ownVariants = new Set(Object.values(PRODUCTS).flatMap((p) => p.variants.map((v) => v.id)))
 
 const server = createServer((req, res) => {
@@ -45,6 +49,9 @@ const server = createServer((req, res) => {
       const out = lines.map((l) => byId.get(l.variantId)!).filter(Boolean)
       return send(200, { lines: out, subtotal: out.reduce((n, l) => n + l.price * l.quantity, 0) })
     }
+
+    const order = handleOrdersRequest(orders, method, url.pathname, url.searchParams, body)
+    if (order) return send(order.status, order.body)
 
     const reply = handleStoreRequest(method, url.pathname, url.searchParams, body)
     send(reply.status, reply.body)

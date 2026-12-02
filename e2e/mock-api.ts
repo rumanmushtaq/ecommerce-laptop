@@ -79,6 +79,7 @@ export async function mockApi(
     'POST /account/reset-password': () => ({ status: 204 }),
     'POST /account/verify-email': () => ({ status: 200, body: { ...AYESHA, emailVerified: true } }),
     'POST /account/resend-verification': () => ({ status: 204 }),
+    'GET /account/orders': () => (api.customer ? { status: 200, body: { items: [] } } : unauth),
   }
 
   await page.route('**/api/**', async (route: Route) => {

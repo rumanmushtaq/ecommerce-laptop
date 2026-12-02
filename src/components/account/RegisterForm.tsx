@@ -14,12 +14,12 @@ import { FormAlert, PasswordField, SubmitButton, TextField } from './fields'
 type In = z.input<typeof customerRegisterSchema>
 type Out = z.output<typeof customerRegisterSchema>
 
-export function RegisterForm({ next }: { next: string }) {
+export function RegisterForm({ next, prefill }: { next: string; prefill?: { name?: string; email?: string } }) {
   const router = useRouter()
   const register = useRegister()
   const { control, handleSubmit, setError, formState } = useForm<In, unknown, Out>({
     resolver: zodResolver(customerRegisterSchema),
-    defaultValues: { name: '', email: '', phone: '', password: '' },
+    defaultValues: { name: prefill?.name ?? '', email: prefill?.email ?? '', phone: '', password: '' },
   })
 
   const onSubmit = handleSubmit(async (values) => {

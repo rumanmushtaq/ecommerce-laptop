@@ -5,13 +5,16 @@ export class ApiError extends Error {
   readonly status: number
   readonly code: string
   readonly fields?: Record<string, string>
+  /** Anything else the error body carried (e.g. the fresh `quote` on checkout's OUT_OF_STOCK / PRICE_CHANGED). */
+  readonly details: Record<string, unknown>
 
-  constructor(body: ApiErrorBody) {
+  constructor(body: ApiErrorBody, details: Record<string, unknown> = {}) {
     super(body.message)
     this.name = 'ApiError'
     this.status = body.statusCode
     this.code = body.code
     this.fields = body.fields
+    this.details = details
   }
 
   /** The API could not be reached or failed on its side (network down, proxy error, 5xx). */
@@ -77,7 +80,8 @@ async function toApiError(res: Response): Promise<ApiError> {
     /* not JSON (proxy error page, empty body) */
   }
   if (body && typeof body.code === 'string' && typeof body.message === 'string') {
-    return new ApiError({ statusCode: body.statusCode ?? res.status, code: body.code, message: body.message, fields: body.fields })
+    const { statusCode, code, message, fields, ...details } = body
+    return new ApiError({ statusCode: statusCode ?? res.status, code, message, fields }, details)
   }
   return new ApiError({
     statusCode: res.status,

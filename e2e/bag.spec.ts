@@ -47,7 +47,7 @@ test.describe('bag', () => {
     await expect(bagButton(page)).toHaveAccessibleName('Bag, 0 items')
   })
 
-  test('two different lines, checkout shows a calm "opens soon" toast', async ({ page }) => {
+  test('two different lines, Checkout goes to the checkout page', async ({ page }) => {
     await mockApi(page)
     await mockStore(page)
     await page.goto('/product/noctis-studio-16')
@@ -58,7 +58,9 @@ test.describe('bag', () => {
     await expect(drawer(page).getByTestId('bag-line')).toHaveCount(2)
     await expect(drawer(page).getByTestId('bag-subtotal')).toHaveText('Rs 1,624,000')
     await drawer(page).getByRole('button', { name: /Checkout/ }).click()
-    await expect(page.getByTestId('toast').filter({ hasText: 'Checkout opens soon' })).toBeVisible()
+    await expect(page).toHaveURL(/\/checkout$/)
+    await expect(drawer(page)).toHaveCount(0)
+    await expect(page.getByTestId('summary-line')).toHaveCount(2)
   })
 
   test('the bag persists across a reload', async ({ page }) => {

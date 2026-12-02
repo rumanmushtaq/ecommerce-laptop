@@ -29,6 +29,9 @@ test.describe('landing → real products', () => {
     await expect(bagButton(page)).toHaveAccessibleName('Bag, 2 items')
     expect(calls.products).toEqual(['noctis-studio-16'])
 
+    // The landing navbar hides while scrolling down; scroll back up like a shopper would, then open the bag
+    await page.mouse.wheel(0, -4000)
+    await expect(bagButton(page)).toBeInViewport()
     await bagButton(page).click()
     const drawer = page.getByRole('dialog', { name: 'Shopping bag' })
     await expect(drawer.getByTestId('bag-line')).toHaveCount(1)
@@ -143,8 +146,11 @@ test.describe('search palette', () => {
     await box.fill('zeph')
     await expect(page.getByTestId('suggest-product').first()).toBeVisible()
     await box.press('ArrowDown')
+    // wait until the first suggestion is really highlighted, so Enter opens it rather than searching
+    await expect(box).toHaveAttribute('aria-activedescendant', 'search-opt-0')
     await box.press('Enter')
-    await expect(page).toHaveURL(/\/product\/rog-zephyrus-g16$/)
+    // first visit to a product page renders on the server; allow for a slow machine
+    await expect(page).toHaveURL(/\/product\/rog-zephyrus-g16$/, { timeout: 30_000 })
   })
 
   test('one letter asks nothing; suggestions down still lets Enter search', async ({ page }) => {

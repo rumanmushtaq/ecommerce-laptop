@@ -6,7 +6,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form'
 import { EASE, MagneticButton } from '../ui/primitives'
 
-const inputClass =
+export const inputClass =
   'peer h-12 w-full rounded-2xl border bg-white/[0.03] px-4 text-[15px] text-bone placeholder:text-mist/50 outline-none transition-[border-color,background,box-shadow] duration-300 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(255,122,26,0.12)]'
 
 interface BaseFieldProps<TIn extends FieldValues, TOut> {
@@ -19,7 +19,7 @@ interface BaseFieldProps<TIn extends FieldValues, TOut> {
   disabled?: boolean
 }
 
-function FieldShell({
+export function FieldShell({
   id,
   label,
   hint,

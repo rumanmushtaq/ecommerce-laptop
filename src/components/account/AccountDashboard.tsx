@@ -21,6 +21,7 @@ import {
   useUpdateProfile,
 } from '../../lib/session'
 import { EASE, MagneticButton } from '../ui/primitives'
+import { MyOrdersList } from '../../features/orders/MyOrdersList'
 import { Accent } from './AuthScreen'
 import { FormAlert, PasswordField, SubmitButton, TextField } from './fields'
 
@@ -225,16 +226,7 @@ function PasswordCard() {
 function OrdersCard() {
   return (
     <Card title="My orders" icon={<PackageOpen className="h-[18px] w-[18px]" />} delay={0.26} className="lg:col-span-2">
-      <div className="flex flex-col items-center rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center" data-testid="orders-empty">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-mist">
-          <PackageOpen className="h-6 w-6" />
-        </span>
-        <p className="mt-4 text-[15px] font-medium text-bone">Orders you place will show here</p>
-        <p className="mt-1 max-w-sm text-sm text-mist">Track deliveries, download invoices and start warranty claims, all from this page.</p>
-        <a href="/#products" className="mt-6 text-sm font-medium text-ember underline-offset-4 hover:underline" data-cursor="hover">
-          Browse laptops
-        </a>
-      </div>
+      <MyOrdersList limit={5} />
     </Card>
   )
 }
