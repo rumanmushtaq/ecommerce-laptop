@@ -6,7 +6,7 @@ import { smooth } from '../../lib/smoothScroll'
 import { VelocitySkew } from '../ui/motion'
 import { EmailForm } from '../sections/FinalCta'
 import { Logo } from '../ui/primitives'
-import { useShopCategory } from './Navbar'
+import { useOnHome, useShopCategory } from './Navbar'
 
 // Simple monochrome marks; lucide no longer ships brand icons
 const socials = [
@@ -20,6 +20,8 @@ const payments = ['VISA', 'Mastercard', 'AMEX', 'PayPal', 'Apple Pay', 'G Pay', 
 
 export function Footer() {
   const shop = useShopCategory()
+  const home = useOnHome()
+  const at = (h: string) => (h.startsWith('#') && !home ? `/${h}` : h)
   const support: [string, string][] = [
     ['Contact us', 'mailto:support@noctis.example'],
     ['Call +1 (800) 555-0199', 'tel:+18005550199'],
@@ -93,7 +95,7 @@ export function Footer() {
             'Support',
             support.map(([l, h]) => (
               <li key={l}>
-                <a href={h} className={link}>
+                <a href={at(h)} className={link}>
                   {l}
                 </a>
               </li>
@@ -103,7 +105,7 @@ export function Footer() {
             'Shopping',
             info.map(([l, h]) => (
               <li key={l}>
-                <a href={h} className={link}>
+                <a href={at(h)} className={link}>
                   {l}
                 </a>
               </li>

@@ -148,7 +148,7 @@ export function WhyUs() {
 
       {/* Bento: 4×2 on desktop — delivery (wide), live chat (tall), four single tiles */}
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4 lg:grid-rows-[310px_310px]">
-        <Tile tint="#ff7a1a" icon={Truck} title="48h express, insured" copy="Tracked and signature-on-delivery. Free on orders over $1,500." className="sm:col-span-2" delay={0}>
+        <Tile tint="#ff7a1a" icon={Truck} title="48h express, insured" copy="Tracked and signature-on-delivery. Free on orders over Rs 100,000." className="sm:col-span-2" delay={0}>
           <DeliveryMap reduce={reduce} />
         </Tile>
 
@@ -169,7 +169,7 @@ export function WhyUs() {
           </div>
         </Tile>
 
-        <Tile tint="#f59e0b" icon={ShieldCheck} title="2-year warranty" copy="Stacks on the maker’s. Damage cover from $9/mo." delay={0.16}>
+        <Tile tint="#f59e0b" icon={ShieldCheck} title="2-year warranty" copy="Stacks on the maker’s. Damage cover from Rs 2,500/mo." delay={0.16}>
           <div className="grid h-full place-items-center">
             <div className="relative grid h-28 w-28 place-items-center">
               <svg viewBox="0 0 100 100" className={`absolute inset-0 h-full w-full ${reduce ? '' : 'animate-[spin-slow_18s_linear_infinite]'}`} aria-hidden>

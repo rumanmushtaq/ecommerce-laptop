@@ -8,6 +8,8 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
 
 export const metadata: Metadata = {
+  // Absolute base for canonical and Open Graph URLs (set NEXT_PUBLIC_SITE_URL per environment)
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ecommerce-laptop-three.vercel.app'),
   title: { default: 'Noctis — Premium Laptops, PCs & Displays', template: '%s — Noctis' },
   description: 'Noctis — premium laptops, desktop PCs and monitors for creators, gamers and professionals. Genuine warranty, delivered in 48 hours.',
   icons: { icon: '/favicon.svg' },

@@ -1,7 +1,10 @@
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { Check, Heart, Loader2, Rotate3d, ShoppingBag } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
-import { categories, formatPrice, products, type LineConfig, type Product } from '../../data/catalog'
+import { categories, configOptions, formatPrice, products, type LineConfig, type Product } from '../../data/catalog'
+import { useAddBySlug, type VariantPreference } from '../../features/bag/addBySlug'
+import { productHref } from '../../lib/shop-links'
 import { useStore, type Filter } from '../../lib/store'
 import { EASE, SectionIntro, Stars, Tilt } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
@@ -42,17 +45,29 @@ function WishButton({ product }: { product: Product }) {
   )
 }
 
+/** The Quick View's chosen finish / memory / storage, as store variant options. */
+export function preferenceFor(p: Product, c?: LineConfig): VariantPreference | undefined {
+  if (!c) return undefined
+  const opts = configOptions(p)
+  return { color: p.finishes[c.finish]?.name, memory: opts?.memory[c.memory], storage: opts?.storage[c.storage] }
+}
+
+/** Adds the real store product behind a landing card (its slug is the card's id). */
 export function AddButton({ product, compact = false, config }: { product: Product; compact?: boolean; config?: LineConfig }) {
-  const { addToCart } = useStore()
-  const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle')
+  const addBySlug = useAddBySlug()
+  const [done, setDone] = useState(false)
+  const state = addBySlug.isPending ? 'loading' : done ? 'done' : 'idle'
   const click = () => {
     if (state !== 'idle') return
-    setState('loading')
-    setTimeout(() => {
-      addToCart(product, config)
-      setState('done')
-      setTimeout(() => setState('idle'), 1500)
-    }, 550)
+    addBySlug.mutate(
+      { slug: product.id, prefer: preferenceFor(product, config), label: `${product.brand} ${product.name}` },
+      {
+        onSuccess: () => {
+          setDone(true)
+          setTimeout(() => setDone(false), 1500)
+        },
+      },
+    )
   }
   return (
     <motion.button
@@ -162,7 +177,11 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
               <WishButton product={p} />
             </div>
           )}
-          <h3 className={`font-medium leading-tight tracking-[-0.02em] ${feature ? 'text-[1.9rem]' : 'text-xl'}`}>{p.name}</h3>
+          <h3 className={`font-medium leading-tight tracking-[-0.02em] ${feature ? 'text-[1.9rem]' : 'text-xl'}`}>
+            <Link href={productHref(p.id)} prefetch={false} className="relative z-30 transition-colors hover:text-ember" data-testid="landing-product-link">
+              {p.name}
+            </Link>
+          </h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-mist">{p.blurb}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-mist">
             <span className="flex items-center gap-2">
@@ -210,7 +229,7 @@ export function FeaturedProducts() {
       <SectionIntro
         eyebrow="02 — Featured laptops"
         title={[{ text: 'The 2026' }, { text: 'edit.', className: 'font-serif italic font-normal text-ember' }]}
-        aside="Laptops, desktops, displays and the gear around them — every piece one we would buy ourselves. Every price includes our 2-year warranty, free express delivery over $1,500 and 30-day returns."
+        aside="Laptops, desktops, displays and the gear around them — every piece one we would buy ourselves. Every price includes our 2-year warranty, free express delivery over Rs 100,000 and 30-day returns."
       />
 
       <LayoutGroup>

@@ -1,6 +1,8 @@
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, Cpu, Fan, Gauge, Rotate3d, Zap } from 'lucide-react'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
+import { productHref } from '../../lib/shop-links'
 import { formatPrice, products } from '../../data/catalog'
 import { useStore } from '../../lib/store'
 import { EASE, MagneticButton } from '../ui/primitives'
@@ -170,7 +172,11 @@ export function Gaming() {
             <div className="relative mt-4 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-md sm:p-5">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{product.brand}</p>
-                <p className="text-lg font-semibold">{product.name}</p>
+                <p className="text-lg font-semibold">
+                  <Link href={productHref(product.id)} prefetch={false} className="transition-colors hover:text-plasma">
+                    {product.name}
+                  </Link>
+                </p>
                 <p className="font-mono text-sm text-white/80">
                   {formatPrice(product.price)} {product.compareAt && <span className="text-white/40 line-through">{formatPrice(product.compareAt)}</span>}
                 </p>

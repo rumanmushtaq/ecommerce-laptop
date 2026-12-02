@@ -1,27 +1,37 @@
+'use client'
+
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { ArrowUpRight, ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { categories, type Category } from '../../data/catalog'
+import { bagCount, useBag } from '../../features/bag/store'
 import { scrollToId } from '../../lib/hooks'
+import { shopHref } from '../../lib/shop-links'
 import { useStore } from '../../lib/store'
 import { EASE, Logo } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
 import { UserMenu } from './UserMenu'
 
+/** `page` links go to their own page; the rest are landing-page sections. */
 const links = [
-  { id: 'products', label: 'Shop' },
+  { id: 'shop', label: 'Shop', page: '/shop' },
   { id: 'showcase', label: 'Studio 16' },
   { id: 'gaming', label: 'Gaming' },
   { id: 'offers', label: 'Deals' },
   { id: 'why', label: 'Why Noctis' },
 ]
 
+/** Opens the storefront listing for a landing-page collection. */
 export function useShopCategory() {
-  const { setFilter } = useStore()
-  return (c: Category | 'all') => {
-    setFilter(c)
-    scrollToId('products')
-  }
+  const router = useRouter()
+  return (c: Category | 'all') => router.push(shopHref(c))
+}
+
+/** True on the landing page, where section links scroll instead of navigating. */
+export function useOnHome() {
+  return usePathname() === '/'
 }
 
 function IconButton({
@@ -67,9 +77,9 @@ function IconButton({
 
 const promos = [
   { text: 'The Night Sale — up to 12% off until Sunday midnight', target: 'offers' },
-  { text: 'Free 48h express delivery on orders over $1,500', target: 'why' },
+  { text: 'Free 48h express delivery on orders over Rs 100,000', target: 'why' },
   { text: '0% APR for 12 months on every laptop', target: 'products' },
-  { text: 'Trade in your old laptop for up to $740 credit', target: 'offers' },
+  { text: 'Trade in your old laptop for up to Rs 207,200 credit', target: 'offers' },
 ]
 
 /** Slim rotating announcement strip; collapses once the page scrolls. */
@@ -112,8 +122,14 @@ function PromoBar({ onClose }: { onClose: () => void }) {
 }
 
 export function Navbar() {
-  const { open, count, wishlist, cartPulse } = useStore()
-  const shop = useShopCategory()
+  const { open, wishlist } = useStore()
+  const count = useBag((s) => bagCount(s.lines))
+  const cartPulse = useBag((s) => s.pulse)
+  const home = useOnHome()
+  // Off the landing page, adding to the bag brings the navbar back so the bag icon's bump is seen
+  useEffect(() => {
+    if (!home && cartPulse) setHidden(false)
+  }, [home, cartPulse])
   const { scrollY } = useScroll()
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -155,9 +171,9 @@ export function Navbar() {
             : 'border border-transparent'
         }`}
       >
-        <a href="#top" aria-label="Noctis home" data-cursor="hover" className="pl-2">
+        <Link href={home ? '#top' : '/'} aria-label="Noctis home" data-cursor="hover" className="pl-2">
           <Logo />
-        </a>
+        </Link>
 
         <nav className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)} aria-label="Primary">
           <button
@@ -177,9 +193,9 @@ export function Navbar() {
             <ChevronDown className={`relative h-3.5 w-3.5 transition-transform duration-300 ${mega ? 'rotate-180' : ''}`} />
           </button>
           {links.map((l) => (
-            <a
+            <Link
               key={l.id}
-              href={`#${l.id}`}
+              href={l.page ?? (home ? `#${l.id}` : `/#${l.id}`)}
               onMouseEnter={() => {
                 setHovered(l.id)
                 setMega(false)
@@ -191,7 +207,7 @@ export function Navbar() {
                 <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
               )}
               <span className="relative">{l.label}</span>
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -237,17 +253,13 @@ export function Navbar() {
           >
             <div className="grid grid-cols-4 gap-2">
               {categories.map((c, i) => (
-                <motion.button
-                  key={c.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.04 * i, duration: 0.5, ease: EASE }}
-                  onClick={() => {
-                    setMega(false)
-                    shop(c.id)
-                  }}
+                <motion.div key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.5, ease: EASE }}>
+                <Link
+                  href={shopHref(c.id)}
+                  prefetch={false}
+                  onClick={() => setMega(false)}
                   data-cursor="hover"
-                  className="group relative overflow-hidden rounded-2xl bg-white/[0.03] p-4 text-left transition-colors hover:bg-white/[0.06]"
+                  className="group relative block overflow-hidden rounded-2xl bg-white/[0.03] p-4 text-left transition-colors hover:bg-white/[0.06]"
                 >
                   <div
                     className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-50"
@@ -266,7 +278,8 @@ export function Navbar() {
                     <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                   </p>
                   <p className="relative mt-0.5 font-mono text-[10px] uppercase tracking-wider text-mist">{c.kicker}</p>
-                </motion.button>
+                </Link>
+                </motion.div>
               ))}
             </div>
           </motion.div>

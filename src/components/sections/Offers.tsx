@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Repeat2, Timer } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { formatPrice, products } from '../../data/catalog'
+import { productHref } from '../../lib/shop-links'
 import { useStore } from '../../lib/store'
 import { EASE, Reveal, SectionIntro, Tilt } from '../ui/primitives'
 import { useShopCategory } from '../layout/Navbar'
@@ -156,7 +158,9 @@ export function Offers() {
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ember">Deal of the week</p>
                   <h3 className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em]">
-                    {deal.brand} {deal.name}
+                    <Link href={productHref(deal.id)} prefetch={false} className="transition-colors hover:text-ember">
+                      {deal.brand} {deal.name}
+                    </Link>
                   </h3>
                   <p className="mt-3 max-w-sm text-sm text-mist">{deal.blurb}</p>
                 </div>
@@ -219,7 +223,7 @@ export function Offers() {
               />
               <p className="relative font-mono text-[10px] uppercase tracking-[0.2em] text-ember-soft">Creator bundle</p>
               <h3 className="relative mt-3 max-w-[60%] text-2xl font-medium leading-tight tracking-tight">
-                Save <span className="font-serif text-3xl italic text-ember">$250</span> on the full desk setup.
+                Save <span className="font-serif text-3xl italic text-ember">Rs 70,000</span> on the full desk setup.
               </h3>
               <ul className="relative mt-5 space-y-2 text-sm">
                 {[

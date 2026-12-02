@@ -1,5 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
-import { configOptions, products, unitPrice, type Category, type LineConfig, type Product } from '../data/catalog'
+'use client'
+
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef, type ReactNode } from 'react'
+import { type Category, type Product } from '../data/catalog'
+import { rehydrateBag } from '../features/bag/store'
 
 type Panel = 'cart' | 'wishlist' | 'search' | 'menu' | 'quick' | null
 export type Filter = Category | 'all'
@@ -12,60 +15,49 @@ interface Toast {
 }
 
 interface State {
-  cart: Record<string, number>
   wishlist: string[]
   panel: Panel
   filter: Filter
   toasts: Toast[]
   /** Product shown in the 3D Quick View */
   quickId: string | null
-  /** Increments on every add so the cart icon can replay its bump animation */
-  cartPulse: number
 }
 
 type Action =
-  | { type: 'add'; id: string }
-  | { type: 'setQty'; id: string; qty: number }
-  | { type: 'remove'; id: string }
   | { type: 'toggleWish'; id: string }
   | { type: 'panel'; panel: Panel }
   | { type: 'quick'; id: string }
   | { type: 'filter'; filter: Filter }
   | { type: 'toast'; toast: Toast }
   | { type: 'dismiss'; id: number }
-  | { type: 'hydrate'; saved: Pick<State, 'cart' | 'wishlist'> }
+  | { type: 'hydrate'; saved: Pick<State, 'wishlist'> }
 
-const STORAGE_KEY = 'noctis-bag-v1'
+const STORAGE_KEY = 'noctis-wishlist-v1'
+/** The old landing-page bag kept static catalog ids that can't be priced; only its wishlist is carried over. */
+const LEGACY_KEY = 'noctis-bag-v1'
 
-function load(): Pick<State, 'cart' | 'wishlist'> {
+function load(): Pick<State, 'wishlist'> {
   try {
+    const legacy = localStorage.getItem(LEGACY_KEY)
+    if (legacy) {
+      localStorage.removeItem(LEGACY_KEY)
+      const old = JSON.parse(legacy) as { wishlist?: unknown }
+      const wishlist = Array.isArray(old.wishlist) ? old.wishlist.filter((x): x is string => typeof x === 'string') : []
+      if (!localStorage.getItem(STORAGE_KEY)) return { wishlist }
+    }
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const saved = JSON.parse(raw) as { wishlist?: unknown }
+      if (Array.isArray(saved.wishlist)) return { wishlist: saved.wishlist.filter((x): x is string => typeof x === 'string') }
+    }
   } catch {
-    /* storage unavailable: start empty */
+    /* storage unavailable or corrupt: start empty */
   }
-  return { cart: {}, wishlist: [] }
+  return { wishlist: [] }
 }
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
-    case 'add':
-      return {
-        ...state,
-        cart: { ...state.cart, [action.id]: (state.cart[action.id] ?? 0) + 1 },
-        cartPulse: state.cartPulse + 1,
-      }
-    case 'setQty': {
-      const cart = { ...state.cart }
-      if (action.qty <= 0) delete cart[action.id]
-      else cart[action.id] = Math.min(action.qty, 9)
-      return { ...state, cart }
-    }
-    case 'remove': {
-      const cart = { ...state.cart }
-      delete cart[action.id]
-      return { ...state, cart }
-    }
     case 'toggleWish':
       return {
         ...state,
@@ -90,13 +82,11 @@ function reducer(state: State, action: Action): State {
 
 function useStoreValue() {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
-    cart: {},
     wishlist: [] as string[],
     panel: null,
     quickId: null,
     filter: 'all' as Filter,
     toasts: [],
-    cartPulse: 0,
   }))
   const toastId = useRef(0)
 
@@ -104,16 +94,17 @@ function useStoreValue() {
   useEffect(() => {
     dispatch({ type: 'hydrate', saved: load() })
     hydrated.current = true
+    rehydrateBag()
   }, [])
 
   useEffect(() => {
     if (!hydrated.current) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart: state.cart, wishlist: state.wishlist }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ wishlist: state.wishlist }))
     } catch {
       /* ignore */
     }
-  }, [state.cart, state.wishlist])
+  }, [state.wishlist])
 
   // Lock page scroll while an overlay panel is open
   useEffect(() => {
@@ -126,16 +117,6 @@ function useStoreValue() {
     setTimeout(() => dispatch({ type: 'dismiss', id }), 3800)
   }, [])
 
-  /** Cart keys are `id` for the stock spec, or `id|finish|memory|storage` for a configured machine. */
-  const addToCart = useCallback(
-    (p: Product, config?: LineConfig) => {
-      const custom = config && (config.finish || config.memory || config.storage)
-      dispatch({ type: 'add', id: custom ? `${p.id}|${config.finish}|${config.memory}|${config.storage}` : p.id })
-      toast({ title: 'Added to bag', body: `${p.brand} ${p.name}`, image: p.image })
-    },
-    [toast],
-  )
-
   const toggleWish = useCallback(
     (p: Product) => {
       const had = state.wishlist.includes(p.id)
@@ -145,38 +126,11 @@ function useStoreValue() {
     [state.wishlist, toast],
   )
 
-  const lines = useMemo(
-    () =>
-      Object.entries(state.cart)
-        .map(([key, qty]) => {
-          const [id, f = '0', m = '0', st = '0'] = key.split('|')
-          const product = products.find((p) => p.id === id)
-          if (!product) return null
-          const config: LineConfig = { finish: +f, memory: +m, storage: +st }
-          const opts = configOptions(product)
-          const label =
-            key.includes('|')
-              ? [product.finishes[config.finish]?.name, opts?.memory[config.memory], opts?.storage[config.storage]].filter(Boolean).join(' · ')
-              : null
-          return { key, product, qty, config, label, unit: unitPrice(product, config) }
-        })
-        .filter((l) => l !== null),
-    [state.cart],
-  )
-  const count = lines.reduce((n, l) => n + l.qty, 0)
-  const subtotal = lines.reduce((n, l) => n + l.qty * l.unit, 0)
-
   return {
     ...state,
-    lines,
-    count,
-    subtotal,
-    addToCart,
     toggleWish,
     toast,
     isWished: (id: string) => state.wishlist.includes(id),
-    setQty: (id: string, qty: number) => dispatch({ type: 'setQty', id, qty }),
-    remove: (id: string) => dispatch({ type: 'remove', id }),
     open: (panel: Panel) => dispatch({ type: 'panel', panel }),
     openQuick: (id: string) => dispatch({ type: 'quick', id }),
     close: () => dispatch({ type: 'panel', panel: null }),

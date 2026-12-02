@@ -564,7 +564,7 @@ export const categories: {
   {
     id: 'everyday',
     title: 'Everyday',
-    kicker: 'From $799',
+    kicker: 'From Rs 223,700',
     copy: 'Quiet, light and fast enough for everything else.',
     image: r('sage'),
     accent: '#c9c9cf',
@@ -636,7 +636,7 @@ export const testimonials = [
     product: 'Surface Laptop 7',
     rating: 4,
     quote:
-      'Student pricing plus the trade-in on my old laptop took almost $400 off. Battery easily lasts a full hospital shift.',
+      'Student pricing plus the trade-in on my old laptop took almost Rs 112,000 off. Battery easily lasts a full hospital shift.',
   },
 ]
 
@@ -653,5 +653,12 @@ export const shortReviews = [
 
 export const brands = ['Apple', 'ASUS ROG', 'Lenovo', 'Razer', 'Dell', 'MSI', 'HP', 'Microsoft', 'Acer Predator', 'Samsung']
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
+/**
+ * Catalog prices are written in US dollars and shown in rupees, using the same conversion the database
+ * seed used (Rs 280 per dollar, rounded to the nearest Rs 100) so landing prices match the shop and product pages.
+ */
+export const USD_TO_PKR = 280
+export const usdToRupees = (usd: number) => Math.round((usd * USD_TO_PKR) / 100) * 100
+
+const rupees = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+export const formatPrice = (usd: number) => `${usd < 0 ? '-' : ''}Rs ${rupees.format(Math.abs(usdToRupees(usd)))}`

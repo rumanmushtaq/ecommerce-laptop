@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { formatPrice, products } from '../../data/catalog'
 import { smooth } from '../../lib/smoothScroll'
 import { Scramble } from '../ui/motion'
-import { useStore } from '../../lib/store'
+import { useAddBySlug } from '../../features/bag/addBySlug'
 import { EASE, MagneticButton } from '../ui/primitives'
 import { CompanionSlot } from '../companion/CompanionSlot'
 
@@ -49,7 +49,7 @@ export function Showcase() {
   const ref = useRef<HTMLElement>(null)
   const reduce = !!useReducedMotion()
   const [step, setStep] = useState(0)
-  const { addToCart } = useStore()
+  const addBySlug = useAddBySlug()
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   useMotionValueEvent(scrollYProgress, 'change', (v) => setStep(Math.min(chapters.length - 1, Math.floor(v * chapters.length))))
@@ -122,7 +122,7 @@ export function Showcase() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-10">
-              <MagneticButton onClick={() => addToCart(studio)}>
+              <MagneticButton onClick={() => addBySlug.mutate({ slug: studio.id, label: `${studio.brand} ${studio.name}` })} disabled={addBySlug.isPending}>
                 Add to bag · {formatPrice(studio.price)}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </MagneticButton>

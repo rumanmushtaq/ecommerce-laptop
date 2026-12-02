@@ -83,10 +83,13 @@ export function useDeferred3D() {
   return go
 }
 
-/** Smoothly scroll to a section id. */
+/** Smoothly scroll to a section id. Off the landing page, landing sections open the home page at that section. */
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
-  if (!el) return
+  if (!el) {
+    if (window.location.pathname !== '/') window.location.assign(`/#${id}`)
+    return
+  }
   if (smooth.lenis) smooth.lenis.scrollTo(el, { offset: -8, duration: 1.4 })
   else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }

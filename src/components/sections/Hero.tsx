@@ -1,9 +1,12 @@
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowRight, Plus, Sparkles } from 'lucide-react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { formatPrice, products } from '../../data/catalog'
+import { useAddBySlug } from '../../features/bag/addBySlug'
 import { scrollToId } from '../../lib/hooks'
-import { useStore } from '../../lib/store'
+import { productHref } from '../../lib/shop-links'
 import { EASE, MagneticButton, Stars } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
 import { CompanionSlot } from '../companion/CompanionSlot'
@@ -53,7 +56,8 @@ export function Hero() {
   // Once the visitor picks a finish, stop auto-cycling so their choice stays on screen
   const [locked, setLocked] = useState(false)
   const { active: live3D } = useCompanion()
-  const { addToCart } = useStore()
+  const addBySlug = useAddBySlug()
+  const router = useRouter()
   const current = CYCLE[ci]
   const featured = products.find((p) => p.id === current.id)!
 
@@ -145,7 +149,7 @@ export function Hero() {
           </p>
 
           <div {...rise(0.4)} className="rise-in mt-9 flex flex-wrap items-center gap-3">
-            <MagneticButton size="lg" onClick={() => scrollToId('collections')}>
+            <MagneticButton size="lg" onClick={() => router.push('/shop')}>
               Explore Collection
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </MagneticButton>
@@ -203,7 +207,9 @@ export function Hero() {
                 >
                   <p className="font-mono text-[10px] uppercase tracking-wider text-mist">Now showing · {current.tag}</p>
                   <p className="truncate text-sm font-medium">
-                    {featured.brand} {featured.name}
+                    <Link href={productHref(featured.id)} prefetch={false} className="hover:text-ember">
+                      {featured.brand} {featured.name}
+                    </Link>
                   </p>
                   <p className="font-mono text-xs">
                     {formatPrice(featured.price)} {featured.compareAt && <span className="text-mist line-through">{formatPrice(featured.compareAt)}</span>}
@@ -212,7 +218,8 @@ export function Hero() {
               </AnimatePresence>
             </div>
             <button
-              onClick={() => addToCart(featured)}
+              onClick={() => addBySlug.mutate({ slug: featured.id, label: `${featured.brand} ${featured.name}` })}
+              disabled={addBySlug.isPending}
               aria-label={`Add ${featured.name} to bag`}
               className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform hover:scale-110 hover:bg-white"
               data-cursor="hover"

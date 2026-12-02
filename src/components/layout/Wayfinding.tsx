@@ -1,9 +1,11 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Search, ShoppingBag } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { formatPrice } from '../../data/catalog'
+import { bagCount, bagSubtotal, useBag } from '../../features/bag/store'
 import { scrollToId } from '../../lib/hooks'
 import { useStore } from '../../lib/store'
+import { formatPKR } from '../../shared'
 import { EASE } from '../ui/primitives'
 
 const sections = [
@@ -83,7 +85,10 @@ export function SectionRail() {
 /** Mobile/tablet: thumb-reachable bar with the three actions shoppers need most. */
 export function MobileShopBar() {
   const visible = usePastHero()
-  const { open, count, subtotal, cartPulse } = useStore()
+  const { open } = useStore()
+  const count = useBag((s) => bagCount(s.lines))
+  const subtotal = useBag((s) => bagSubtotal(s.lines))
+  const cartPulse = useBag((s) => s.pulse)
   return (
     <AnimatePresence>
       {visible && (
@@ -97,9 +102,9 @@ export function MobileShopBar() {
           <button onClick={() => open('search')} aria-label="Search laptops" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[0.06]">
             <Search className="h-[18px] w-[18px]" />
           </button>
-          <button onClick={() => scrollToId('products')} className="h-11 flex-1 rounded-full bg-ember text-sm font-medium text-ink">
+          <Link href="/shop" className="grid h-11 flex-1 place-items-center rounded-full bg-ember text-sm font-medium text-ink">
             Shop laptops
-          </button>
+          </Link>
           <motion.button
             key={cartPulse}
             animate={cartPulse ? { scale: [1, 1.12, 1] } : undefined}
@@ -109,7 +114,7 @@ export function MobileShopBar() {
             className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/[0.06] px-4 text-sm"
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
-            {count > 0 ? <span className="font-mono text-xs">{formatPrice(subtotal)}</span> : <span className="text-xs text-mist">Bag</span>}
+            {count > 0 ? <span className="font-mono text-xs">{formatPKR(subtotal)}</span> : <span className="text-xs text-mist">Bag</span>}
           </motion.button>
         </motion.div>
       )}

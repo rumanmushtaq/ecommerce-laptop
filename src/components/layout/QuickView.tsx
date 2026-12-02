@@ -1,5 +1,9 @@
+'use client'
+
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
-import { Clock, Hand, RotateCcw, ShieldCheck, Truck, X } from 'lucide-react'
+import { ArrowUpRight, Clock, Hand, RotateCcw, ShieldCheck, Truck, X } from 'lucide-react'
+import Link from 'next/link'
+import { productHref } from '../../lib/shop-links'
 import { useEffect, useRef, useState } from 'react'
 import { configOptions, formatPrice, products, UPGRADE, unitPrice, type LineConfig } from '../../data/catalog'
 import { useWebGL } from '../../lib/hooks'
@@ -144,6 +148,9 @@ export function QuickView() {
                 </button>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-bone/65">{product.blurb}</p>
+              <Link href={productHref(product.id)} prefetch={false} onClick={close} className="mt-3 inline-flex items-center gap-1.5 text-xs text-ember hover:text-ember-soft">
+                Full details and specs <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
 
               <LayoutGroup id="qv">
                 <p className="mt-6 text-xs text-mist">

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, Check, Copy, Loader2 } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { scrollToId } from '../../lib/hooks'
 import { useStore } from '../../lib/store'
 import { EASE, MagneticButton, SplitHeading } from '../ui/primitives'
@@ -90,6 +91,7 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
 }
 
 export function FinalCta() {
+  const router = useRouter()
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -116,7 +118,7 @@ export function FinalCta() {
             <EmailForm />
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <MagneticButton variant="light" onClick={() => scrollToId('products')}>
+            <MagneticButton variant="light" onClick={() => router.push('/shop')}>
               Shop all laptops <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </MagneticButton>
             <MagneticButton variant="ghost" onClick={() => scrollToId('offers')}>
