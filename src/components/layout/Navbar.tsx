@@ -6,6 +6,7 @@ import { scrollToId } from '../../lib/hooks'
 import { useStore } from '../../lib/store'
 import { EASE, Logo } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
+import { UserMenu } from './UserMenu'
 
 const links = [
   { id: 'products', label: 'Shop' },
@@ -215,6 +216,7 @@ export function Navbar() {
           <IconButton label={`Bag, ${count} items`} onClick={() => open('cart')} badge={count} pulseKey={cartPulse}>
             <ShoppingBag className="h-[18px] w-[18px]" />
           </IconButton>
+          <UserMenu />
           <span className="lg:hidden">
             <IconButton label="Open menu" onClick={() => open('menu')}>
               <Menu className="h-5 w-5" />

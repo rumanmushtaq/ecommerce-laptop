@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
+import { AppProviders } from '../components/providers/AppProviders'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
 const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Noctis — Premium Laptops, PCs & Displays',
+  title: { default: 'Noctis — Premium Laptops, PCs & Displays', template: '%s — Noctis' },
   description: 'Noctis — premium laptops, desktop PCs and monitors for creators, gamers and professionals. Genuine warranty, delivered in 48 hours.',
   icons: { icon: '/favicon.svg' },
 }
@@ -23,7 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
       style={{ backgroundColor: '#0a0a0b', colorScheme: 'dark' }}
     >
-      <body style={{ backgroundColor: '#0a0a0b', color: '#f5f3f0' }}>{children}</body>
+      <body style={{ backgroundColor: '#0a0a0b', color: '#f5f3f0' }}>
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   )
 }

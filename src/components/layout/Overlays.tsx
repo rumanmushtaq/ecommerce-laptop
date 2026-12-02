@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, ArrowUpRight, Heart, Loader2, Lock, Minus, Plus, Search, ShoppingBag, Trash2, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Heart, Loader2, Lock, Minus, Plus, Search, ShoppingBag, Trash2, User, X } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { categories, categoryLabel, formatPrice, products } from '../../data/catalog'
 import { scrollToId } from '../../lib/hooks'
+import { firstName, useSessionCustomer } from '../../lib/session'
 import { smooth } from '../../lib/smoothScroll'
 import { useStore } from '../../lib/store'
 import { EASE, Logo } from '../ui/primitives'
@@ -374,6 +376,7 @@ export function SearchOverlay() {
 
 export function MobileMenu() {
   const { panel, close, setFilter, open } = useStore()
+  const customer = useSessionCustomer((s) => s.customer)
   const visible = panel === 'menu'
   useEscape(visible, close)
   const nav = (id: string) => {
@@ -442,6 +445,13 @@ export function MobileMenu() {
             <button onClick={() => open('search')} className="mt-8 flex h-12 w-full items-center gap-3 rounded-full border border-white/10 px-5 text-mist">
               <Search className="h-4 w-4" /> Search laptops
             </button>
+            <Link
+              href={customer ? '/account' : '/account/login'}
+              onClick={close}
+              className="mt-3 flex h-12 w-full items-center gap-3 rounded-full border border-white/10 px-5 text-bone/90"
+            >
+              <User className="h-4 w-4 text-ember" /> {customer ? `My account · ${firstName(customer)}` : 'Sign in or create an account'}
+            </Link>
           </motion.div>
         </motion.div>
       )}
