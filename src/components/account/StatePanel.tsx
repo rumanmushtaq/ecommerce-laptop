@@ -29,7 +29,7 @@ export function StatePanel({
     >
       <span
         className={`grid h-14 w-14 place-items-center rounded-2xl border ${
-          tone === 'ember' ? 'border-ember/30 bg-ember/10 text-ember' : 'border-white/10 bg-white/[0.04] text-bone/80'
+          tone === 'ember' ? 'border-ember/30 bg-ember/10 text-ember-fg' : 'border-fg/10 bg-fg/[0.04] text-bone/80'
         }`}
       >
         {icon}

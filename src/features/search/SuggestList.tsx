@@ -27,7 +27,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, best)}
-      <mark className="bg-transparent text-ember">{text.slice(best, best + len)}</mark>
+      <mark className="bg-transparent text-ember-fg">{text.slice(best, best + len)}</mark>
       {text.slice(best + len)}
     </>
   )
@@ -55,7 +55,7 @@ export interface SuggestListProps {
  */
 export function SuggestList({ id, items, query, activeIndex, onActiveIndexChange, onSelect, loading, error, className = '' }: SuggestListProps) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-white/10 bg-graphite/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-fg/10 bg-graphite/95 shadow-[0_30px_80px_-20px_color-mix(in_srgb,var(--shade)_80%,transparent)] backdrop-blur-xl ${className}`}>
       <ul id={id} role="listbox" aria-label="Search suggestions" className="max-h-[min(70vh,440px)] overflow-y-auto overscroll-contain py-2">
         {items.map((item, i) => {
           const first = i === 0 || items[i - 1].kind !== item.kind
@@ -78,9 +78,9 @@ export function SuggestList({ id, items, query, activeIndex, onActiveIndexChange
                   onSelect(item)
                 }}
                 onMouseMove={() => !active && onActiveIndexChange?.(i)}
-                className={`mx-2 flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${active ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]'}`}
+                className={`mx-2 flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${active ? 'bg-fg/[0.08]' : 'hover:bg-fg/[0.04]'}`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-white/[0.05]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-fg/[0.05]">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain p-1" />
@@ -99,7 +99,7 @@ export function SuggestList({ id, items, query, activeIndex, onActiveIndexChange
                 {item.price !== null ? (
                   <span className="shrink-0 font-mono text-xs text-bone/80">{formatPKR(item.price)}</span>
                 ) : (
-                  <ArrowUpRight className={`h-4 w-4 shrink-0 ${active ? 'text-ember' : 'text-mist/60'}`} aria-hidden />
+                  <ArrowUpRight className={`h-4 w-4 shrink-0 ${active ? 'text-ember-fg' : 'text-mist/60'}`} aria-hidden />
                 )}
               </li>
             </Fragment>
@@ -107,7 +107,7 @@ export function SuggestList({ id, items, query, activeIndex, onActiveIndexChange
         })}
       </ul>
       {(loading || error || items.length === 0) && (
-        <p className="flex items-center gap-2 border-t border-white/[0.06] px-4 py-3 text-xs text-mist" role="status">
+        <p className="flex items-center gap-2 border-t border-fg/[0.06] px-4 py-3 text-xs text-mist" role="status">
           {loading ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> Searching…

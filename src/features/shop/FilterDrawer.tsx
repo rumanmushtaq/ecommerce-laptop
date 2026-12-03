@@ -71,31 +71,31 @@ export function FilterDrawer({
   if (!open) return null
   return (
     <div className="fixed inset-0 z-[70] lg:hidden">
-      <div aria-hidden className="fade-in absolute inset-0 bg-black/70" onClick={onClose} />
+      <div aria-hidden className="fade-in absolute inset-0 bg-scrim/70" onClick={onClose} />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby="filter-drawer-title"
-        className="rise-in absolute inset-y-0 left-0 flex w-full max-w-[420px] flex-col border-r border-white/10 bg-coal"
+        className="rise-in absolute inset-y-0 left-0 flex w-full max-w-[420px] flex-col border-r border-fg/10 bg-coal"
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.07] px-5">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-fg/[0.07] px-5">
           <h2 id="filter-drawer-title" className="text-base font-medium">
             Filters
           </h2>
-          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close filters" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 hover:bg-white/10">
+          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close filters" className="grid h-10 w-10 place-items-center rounded-full border border-fg/10 hover:bg-fg/10">
             <X className="h-4 w-4" aria-hidden />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain px-5">{children}</div>
-        <div className="flex shrink-0 items-center gap-3 border-t border-white/[0.07] p-4">
+        <div className="flex shrink-0 items-center gap-3 border-t border-fg/[0.07] p-4">
           <button type="button" onClick={onClearAll} disabled={!canClear} className="h-12 rounded-full px-4 text-sm text-mist hover:text-bone disabled:opacity-40">
             Clear all
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(110deg,#ff7a1a,#ffb020_55%,#ff4d1f)] text-sm font-medium text-ink"
+            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(110deg,#ff7a1a,#ffb020_55%,#ff4d1f)] text-sm font-medium text-night"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
             {total === null ? 'Show results' : `Show ${total.toLocaleString('en-US')} ${total === 1 ? 'result' : 'results'}`}

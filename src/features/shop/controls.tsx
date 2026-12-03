@@ -35,7 +35,7 @@ export function FilterSection({ title, children, defaultOpen = true, testId }: {
   const [open, setOpen] = useState(defaultOpen)
   const id = useId()
   return (
-    <section className="border-b border-white/[0.07] py-4 last:border-b-0" data-testid={testId}>
+    <section className="border-b border-fg/[0.07] py-4 last:border-b-0" data-testid={testId}>
       <h3>
         <button
           type="button"
@@ -58,15 +58,15 @@ export function FilterSection({ title, children, defaultOpen = true, testId }: {
 /** Checkbox row: label, count on the right. */
 export function CheckRow({ label, count, checked, onChange, testId }: { label: ReactNode; count?: number; checked: boolean; onChange: (checked: boolean) => void; testId?: string }) {
   return (
-    <label className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-sm text-bone/85 transition-colors hover:bg-white/[0.04] hover:text-bone" data-testid={testId}>
+    <label className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-sm text-bone/85 transition-colors hover:bg-fg/[0.04] hover:text-bone" data-testid={testId}>
       <span className="relative grid h-[18px] w-[18px] shrink-0 place-items-center">
         <input
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-          className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-white/20 bg-white/[0.03] transition-colors checked:border-ember checked:bg-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+          className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-fg/20 bg-fg/[0.03] transition-colors checked:border-ember checked:bg-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-fg"
         />
-        <Check className="pointer-events-none relative h-3 w-3 text-ink opacity-0 peer-checked:opacity-100" strokeWidth={3} aria-hidden />
+        <Check className="pointer-events-none relative h-3 w-3 text-night opacity-0 peer-checked:opacity-100" strokeWidth={3} aria-hidden />
       </span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {count !== undefined && <span className="shrink-0 font-mono text-[11px] tabular-nums text-mist">{count}</span>}
@@ -82,13 +82,13 @@ export function Toggle({ label, checked, onChange, detail }: { label: string; ch
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 text-left text-sm text-bone/85 hover:bg-white/[0.04]"
+      className="flex w-full items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 text-left text-sm text-bone/85 hover:bg-fg/[0.04]"
     >
       <span>
         {label}
         {detail !== undefined && <span className="ml-2 font-mono text-[11px] text-mist">{detail}</span>}
       </span>
-      <span aria-hidden className={`relative h-6 w-10 shrink-0 rounded-full border transition-colors ${checked ? 'border-ember bg-ember' : 'border-white/15 bg-white/[0.06]'}`}>
+      <span aria-hidden className={`relative h-6 w-10 shrink-0 rounded-full border transition-colors ${checked ? 'border-ember bg-ember' : 'border-fg/15 bg-fg/[0.06]'}`}>
         <span className={`absolute top-0.5 h-[18px] w-[18px] rounded-full bg-bone shadow transition-transform duration-300 ${checked ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
       </span>
     </button>
@@ -98,7 +98,7 @@ export function Toggle({ label, checked, onChange, detail }: { label: string; ch
 /** Small number box used by the price and number-spec ranges. */
 export function NumberBox({ label, value, onChange, placeholder, prefix, suffix }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; prefix?: string; suffix?: string }) {
   return (
-    <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 focus-within:border-ember/60">
+    <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-fg/10 bg-fg/[0.03] px-2.5 focus-within:border-ember/60 light:focus-within:border-ember-fg">
       <span className="sr-only">{label}</span>
       {prefix && <span aria-hidden className="text-xs text-mist">{prefix}</span>}
       <input

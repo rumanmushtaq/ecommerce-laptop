@@ -97,7 +97,8 @@ let hydrated = false
 export function rehydrateBag() {
   if (hydrated) return
   hydrated = true
-  void useBag.persist.rehydrate()
+  // No persist API when storage is blocked (private mode, disabled cookies): the bag then lives for this visit only
+  void useBag.persist?.rehydrate()
 }
 
 export const bagCount = (lines: BagLine[]) => lines.reduce((n, l) => n + l.quantity, 0)

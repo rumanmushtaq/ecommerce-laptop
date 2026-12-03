@@ -235,7 +235,7 @@ export function CheckoutView() {
           </h1>
         </div>
         <p className="flex max-w-sm items-center gap-2 text-[13px] text-mist">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-ember" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-ember-fg" />
           Nothing is charged now. You pay the rider in cash when it arrives.
         </p>
       </header>
@@ -357,12 +357,12 @@ function Centered({ children, testId }: { children: React.ReactNode; testId: str
 function EmptyBag() {
   return (
     <Centered testId="checkout-empty">
-      <span className="grid h-16 w-16 place-items-center rounded-full border border-white/10 text-mist">
+      <span className="grid h-16 w-16 place-items-center rounded-full border border-fg/10 text-mist">
         <ShoppingBag className="h-6 w-6" />
       </span>
       <h1 className="mt-6 font-serif text-[clamp(2.2rem,5vw,3.2rem)] italic leading-tight">Your bag is empty</h1>
       <p className="mt-3 max-w-[420px] leading-relaxed text-mist">Add a machine you love and come back here to check out. Delivery anywhere in Pakistan, cash on delivery.</p>
-      <Link href="/shop" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 text-sm font-medium text-ink transition-colors hover:bg-ember-soft">
+      <Link href="/shop" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 text-sm font-medium text-night transition-colors hover:bg-ember-hi">
         Browse the store
       </Link>
     </Centered>
@@ -372,7 +372,7 @@ function EmptyBag() {
 function Placing() {
   return (
     <Centered testId="checkout-placing">
-      <Loader2 className="h-8 w-8 animate-spin text-ember" />
+      <Loader2 className="h-8 w-8 animate-spin text-ember-fg" />
       <p className="mt-5 text-[15px] text-bone">Order placed. Opening your receipt…</p>
     </Centered>
   )
@@ -381,13 +381,13 @@ function Placing() {
 function CheckoutSkeleton() {
   return (
     <div className="mx-auto max-w-[1280px] section-pad pb-28 pt-28 lg:pt-32" aria-busy="true" aria-label="Loading checkout">
-      <div className="mb-10 h-20 w-72 animate-pulse rounded-3xl bg-white/[0.04]" />
+      <div className="mb-10 h-20 w-72 animate-pulse rounded-3xl bg-fg/[0.04]" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-10">
         <div className="space-y-6">
-          <div className="h-64 animate-pulse rounded-[26px] bg-white/[0.04]" />
-          <div className="h-80 animate-pulse rounded-[26px] bg-white/[0.04]" />
+          <div className="h-64 animate-pulse rounded-[26px] bg-fg/[0.04]" />
+          <div className="h-80 animate-pulse rounded-[26px] bg-fg/[0.04]" />
         </div>
-        <div className="h-[28rem] animate-pulse rounded-[26px] bg-white/[0.04]" />
+        <div className="h-[28rem] animate-pulse rounded-[26px] bg-fg/[0.04]" />
       </div>
     </div>
   )

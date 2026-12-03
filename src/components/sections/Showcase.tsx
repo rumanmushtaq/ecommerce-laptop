@@ -108,7 +108,7 @@ export function Showcase() {
                   exit={{ opacity: 0, y: -16 }}
                   transition={{ duration: 0.6, ease: EASE }}
                 >
-                  <p className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: c.color }}>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: `color-mix(in srgb, ${c.color}, var(--c-bone) var(--tint-mix))` }}>
                     <Scramble key={step} text={`0${step + 1} / 04 · ${c.label}`} />
                   </p>
                   <h3 className="mt-3 text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.02] tracking-[-0.03em]">{c.title}</h3>
@@ -161,7 +161,7 @@ export function Showcase() {
         <div className="relative mx-auto mb-5 grid w-full max-w-[1520px] grid-cols-4 gap-2 section-pad lg:mb-8">
           {chapters.map((ch, i) => (
             <button key={ch.label} onClick={() => jump(i)} className="group text-left" data-cursor="hover">
-              <div className="h-[2px] overflow-hidden rounded-full bg-white/10">
+              <div className="h-[2px] overflow-hidden rounded-full bg-fg/10">
                 <motion.div
                   className="h-full origin-left"
                   style={{ background: ch.color }}

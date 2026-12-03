@@ -137,7 +137,7 @@ export function ProductGrid({ items, total, hasNextPage, isFetchingNextPage, nex
       {nextPageError && (
         <div className="flex flex-col items-center gap-3 py-10 text-center text-sm text-mist" role="alert">
           We couldn&apos;t load more products.
-          <button type="button" onClick={fetchNextPage} className="h-10 rounded-full border border-white/15 px-5 text-bone hover:bg-white/10">
+          <button type="button" onClick={fetchNextPage} className="h-10 rounded-full border border-fg/15 px-5 text-bone hover:bg-fg/10">
             Try again
           </button>
         </div>
@@ -145,16 +145,16 @@ export function ProductGrid({ items, total, hasNextPage, isFetchingNextPage, nex
 
       {!hasNextPage && !nextPageError && items.length > 0 && (
         <p data-testid="end-of-list" className="flex items-center justify-center gap-3 py-12 font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
-          <span aria-hidden className="h-px w-10 bg-white/15" />
+          <span aria-hidden className="h-px w-10 bg-fg/15" />
           {total === 1 ? 'That’s the only match' : `You’ve seen all ${total.toLocaleString('en-US')}`}
-          <span aria-hidden className="h-px w-10 bg-white/15" />
+          <span aria-hidden className="h-px w-10 bg-fg/15" />
         </p>
       )}
 
       {hasNextPage && !isFetchingNextPage && !nextPageError && cols && (
         // Fallback for keyboards / when scrolling can't reach the trigger
         <div className="flex justify-center py-8">
-          <button type="button" onClick={fetchNextPage} className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-6 text-sm text-bone hover:bg-white/10">
+          <button type="button" onClick={fetchNextPage} className="inline-flex h-11 items-center gap-2 rounded-full border border-fg/15 px-6 text-sm text-bone hover:bg-fg/10">
             Load more
           </button>
         </div>

@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useFinePointer } from '../../lib/hooks'
+import { useResolvedTheme } from '../../lib/theme'
 import { EASE } from '../ui/primitives'
 
 export function ScrollProgress() {
@@ -18,6 +19,7 @@ export function Cursor() {
   const rx = useSpring(x, { stiffness: 260, damping: 26, mass: 0.5 })
   const ry = useSpring(y, { stiffness: 260, damping: 26, mass: 0.5 })
   const [hover, setHover] = useState(false)
+  const halo = useResolvedTheme() === 'light' ? 'rgba(23,21,18,0.06)' : 'rgba(245,243,240,0.08)'
   const [down, setDown] = useState(false)
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export function Cursor() {
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ember/50"
         style={{ x: rx, y: ry }}
-        animate={{ width: hover ? 54 : 30, height: hover ? 54 : 30, opacity: hover ? 1 : 0.6, scale: down ? 0.8 : 1, backgroundColor: hover ? 'rgba(245,243,240,0.08)' : 'rgba(0,0,0,0)' }}
+        animate={{ width: hover ? 54 : 30, height: hover ? 54 : 30, opacity: hover ? 1 : 0.6, scale: down ? 0.8 : 1, backgroundColor: hover ? halo : 'rgba(0,0,0,0)' }}
         transition={{ duration: 0.35, ease: EASE }}
       />
     </>

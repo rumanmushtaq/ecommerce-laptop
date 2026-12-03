@@ -13,7 +13,7 @@ function ReviewColumn({ items, reverse = false }: { items: typeof shortReviews; 
     <div className="h-full overflow-hidden [mask-image:linear-gradient(transparent,black_15%,black_85%,transparent)]">
       <div className={`flex flex-col gap-3 animate-[marquee-y_30s_linear_infinite] hover:[animation-play-state:paused] ${reverse ? '[animation-direction:reverse]' : ''}`}>
         {list.map((r, i) => (
-          <div key={i} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div key={i} className="rounded-2xl border border-fg/[0.06] bg-fg/[0.02] p-4">
             <Stars value={r.rating} size={11} />
             <p className="mt-2 text-sm leading-snug text-bone/85">“{r.text}”</p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-mist">{r.name}</p>
@@ -59,12 +59,12 @@ export function Testimonials() {
           className="relative flex min-h-[460px] flex-col overflow-hidden rounded-[32px] border border-transparent p-7 sm:p-10"
           style={{
             background:
-              'radial-gradient(80% 70% at 100% 0%, rgba(255,179,92,0.22), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(255,122,26,0.25), transparent 60%), linear-gradient(160deg, #1c1c1f, #0e0e10) padding-box, linear-gradient(140deg, #ff7a1a, rgba(255,255,255,0.05) 45%, #ffb35c) border-box',
+              'radial-gradient(80% 70% at 100% 0%, rgba(255,179,92,0.22), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(255,122,26,0.25), transparent 60%), linear-gradient(160deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(140deg, #ff7a1a, color-mix(in srgb, var(--c-fg) 5%, transparent) 45%, #ffb35c) border-box',
           }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <Quote className="h-10 w-10 text-ember" strokeWidth={1.2} />
+          <Quote className="h-10 w-10 text-ember-fg" strokeWidth={1.2} />
           <div className="relative mt-6 flex-1">
             <AnimatePresence mode="wait" custom={dir}>
               <motion.div
@@ -77,7 +77,7 @@ export function Testimonials() {
               >
                 <blockquote data-testid="testimonial-quote" className="font-serif text-[clamp(1.5rem,2.8vw,2.5rem)] leading-[1.18] text-bone/95">“{t.quote}”</blockquote>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-ember to-volt text-sm font-semibold text-ink">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-ember to-volt text-sm font-semibold text-night">
                     {t.name.split(' ').map((n) => n[0]).join('')}
                   </span>
                   <div>
@@ -99,7 +99,7 @@ export function Testimonials() {
             <div className="flex flex-1 gap-1.5">
               {testimonials.map((_, i) => (
                 <button key={i} onClick={() => setIndex([i, i > index ? 1 : -1])} className="h-6 flex-1" aria-label={`Show review ${i + 1}`}>
-                  <span className="block h-[2px] overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-[2px] overflow-hidden rounded-full bg-fg/10">
                     {i === index && (
                       <motion.span
                         key={`${index}-${paused}`}
@@ -115,10 +115,10 @@ export function Testimonials() {
               ))}
             </div>
             <div className="flex gap-2">
-              <button onClick={() => go(-1)} aria-label="Previous review" className="grid h-11 w-11 place-items-center rounded-full border border-white/10 transition-colors hover:bg-white/10" data-cursor="hover">
+              <button onClick={() => go(-1)} aria-label="Previous review" className="grid h-11 w-11 place-items-center rounded-full border border-fg/10 transition-colors hover:bg-fg/10" data-cursor="hover">
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <button onClick={() => go(1)} aria-label="Next review" className="grid h-11 w-11 place-items-center rounded-full border border-white/10 transition-colors hover:bg-white/10" data-cursor="hover">
+              <button onClick={() => go(1)} aria-label="Next review" className="grid h-11 w-11 place-items-center rounded-full border border-fg/10 transition-colors hover:bg-fg/10" data-cursor="hover">
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>

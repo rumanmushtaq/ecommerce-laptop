@@ -6,14 +6,14 @@ import { LazyImage } from '@/components/ui/LazyImage'
 import { formatPKR, ORDER_STATUS_LABELS, type OrderStatus } from '@/shared'
 
 const TONES: Record<OrderStatus, string> = {
-  PENDING: 'border-white/12 bg-white/[0.05] text-bone/85',
-  CONFIRMED: 'border-white/12 bg-white/[0.05] text-bone/85',
+  PENDING: 'border-fg/12 bg-fg/[0.05] text-bone/85',
+  CONFIRMED: 'border-fg/12 bg-fg/[0.05] text-bone/85',
   PACKED: 'border-ember/25 bg-ember/[0.08] text-ember-soft',
-  SHIPPED: 'border-ember/35 bg-ember/[0.12] text-ember',
-  OUT_FOR_DELIVERY: 'border-ember/45 bg-ember/[0.16] text-ember',
-  DELIVERED: 'border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-300',
-  CANCELLED: 'border-[#ff7a59]/35 bg-[#ff7a59]/[0.08] text-[#ffb59c]',
-  RETURNED: 'border-white/15 bg-white/[0.04] text-mist',
+  SHIPPED: 'border-ember/35 bg-ember/[0.12] text-ember-fg',
+  OUT_FOR_DELIVERY: 'border-ember/45 bg-ember/[0.16] text-ember-fg',
+  DELIVERED: 'border-emerald-400/30 bg-emerald-400/[0.08] text-ok-soft',
+  CANCELLED: 'border-danger-line/35 bg-danger-line/[0.08] text-danger-soft',
+  RETURNED: 'border-fg/15 bg-fg/[0.04] text-mist',
 }
 
 export function StatusBadge({ status, className = '' }: { status: OrderStatus; className?: string }) {
@@ -49,7 +49,7 @@ export function deliveryWindow(placedAt: string) {
 
 export function Thumb({ src, alt, className = 'h-16 w-20' }: { src: string | null; alt: string; className?: string }) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.03] ${className}`}>
+    <span className={`relative block shrink-0 overflow-hidden rounded-xl border border-fg/[0.06] bg-fg/[0.03] ${className}`}>
       {src ? (
         <LazyImage src={src} alt={alt} className="absolute inset-0" imgClassName="h-full w-full object-contain p-1.5" sizes="120px" />
       ) : (
@@ -75,7 +75,7 @@ export interface ItemRow {
 /** Product rows for summaries, receipts and tracking. */
 export function ItemList({ items, testId = 'order-item' }: { items: ItemRow[]; testId?: string }) {
   return (
-    <ul className="divide-y divide-white/[0.06]">
+    <ul className="divide-y divide-fg/[0.06]">
       {items.map((i) => (
         <li key={i.key} className="flex gap-3.5 py-3.5 first:pt-0 last:pb-0" data-testid={testId}>
           <Thumb src={i.image} alt={i.name} />
@@ -115,7 +115,7 @@ export function Totals({ subtotal, discount, shippingFee, total, totalLabel = 'T
       <TotalRow label="Subtotal" value={formatPKR(subtotal)} testId="totals-subtotal" />
       {discount > 0 && <TotalRow label={code ? `Discount (${code})` : 'Discount'} value={`−${formatPKR(discount)}`} testId="totals-discount" />}
       <TotalRow label="Delivery" value={shippingFee === 0 ? 'Free' : formatPKR(shippingFee)} testId="totals-shipping" />
-      <div className="my-1 h-px bg-white/[0.07]" />
+      <div className="my-1 h-px bg-fg/[0.07]" />
       <TotalRow label={totalLabel} value={formatPKR(total)} testId="totals-total" strong />
     </dl>
   )
@@ -130,7 +130,7 @@ export function Panel({ title, icon, children, className = '', action, testId }:
         <div className="mb-5 flex items-center justify-between gap-3">
           {title && (
             <h2 className="flex items-center gap-3 text-[17px] font-medium tracking-tight">
-              {icon && <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-graphite to-ink text-ember">{icon}</span>}
+              {icon && <span className="grid h-9 w-9 place-items-center rounded-xl border border-fg/10 bg-gradient-to-br from-graphite to-ink text-ember-fg">{icon}</span>}
               {title}
             </h2>
           )}

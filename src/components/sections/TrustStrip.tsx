@@ -27,7 +27,7 @@ const stats = [
 
 export function TrustStrip() {
   return (
-    <section id="trust" className="relative border-y border-white/[0.06] bg-coal/60 py-12 md:py-16" aria-label="Partners and trust">
+    <section id="trust" className="relative border-y border-fg/[0.06] bg-coal/60 py-12 md:py-16" aria-label="Partners and trust">
       {/* travelling light along the top edge */}
       <div aria-hidden className="absolute inset-x-0 -top-px h-px overflow-hidden">
         <div className="h-full w-1/3 animate-[sweep_6s_linear_infinite] bg-gradient-to-r from-transparent via-ember to-transparent" />
@@ -39,11 +39,11 @@ export function TrustStrip() {
           {brands.map((b, i) => (
             <span key={i} className="flex items-center">
               <span
-                className={`px-8 text-[1.65rem] text-bone/40 transition-colors duration-500 hover:text-bone md:px-12 md:text-[2rem] ${brandStyle[i % brands.length]}`}
+                className={`px-8 text-[1.65rem] text-bone/40 light:text-bone/55 transition-colors duration-500 hover:text-bone md:px-12 md:text-[2rem] ${brandStyle[i % brands.length]}`}
               >
                 {b}
               </span>
-              <span className="text-ember/60">✦</span>
+              <span className="text-ember-fg/60">✦</span>
             </span>
           ))}
         </div>
@@ -59,7 +59,7 @@ export function TrustStrip() {
             transition={{ duration: 0.9, delay: i * 0.08, ease: EASE }}
             className={`group relative px-2 py-6 sm:px-6 lg:py-2 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'max-lg:border-t' : ''} ${i === 2 ? 'lg:border-l' : ''} hairline`}
           >
-            <s.icon className="mb-4 h-5 w-5 text-ember transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]" strokeWidth={1.5} />
+            <s.icon className="mb-4 h-5 w-5 text-ember-fg transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]" strokeWidth={1.5} />
             <p className="bg-gradient-to-br from-bone via-ember-soft to-ember bg-clip-text text-[clamp(2rem,4vw,3.25rem)] font-medium leading-none tracking-[-0.04em] text-transparent">
               <CountUp to={s.value} decimals={s.decimals} suffix={s.suffix} />
             </p>

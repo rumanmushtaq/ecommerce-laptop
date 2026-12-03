@@ -147,19 +147,19 @@ function ReturnDialogBody({ view, phone, defaultPhone, onClose, onDone }: Props)
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 30, opacity: 0 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="relative max-h-[92svh] w-full max-w-[560px] overflow-y-auto rounded-t-[28px] border border-white/10 bg-coal p-5 shadow-2xl sm:rounded-[28px] sm:p-7"
+        className="relative max-h-[92svh] w-full max-w-[560px] overflow-y-auto rounded-t-[28px] border border-fg/10 bg-coal p-5 shadow-2xl sm:rounded-[28px] sm:p-7"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow mb-2 flex items-center gap-2">
-              <RotateCcw className="h-3.5 w-3.5 text-ember" /> {view.number}
+              <RotateCcw className="h-3.5 w-3.5 text-ember-fg" /> {view.number}
             </p>
             <h2 id={titleId} className="text-[22px] font-medium tracking-tight">
               Request a return
             </h2>
             <p className="mt-1 text-[13.5px] text-mist">Choose what you&apos;re sending back. We&apos;ll call to arrange a free pickup.</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mist transition-colors hover:bg-white/[0.06] hover:text-bone">
+          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone">
             <X className="h-[18px] w-[18px]" />
           </button>
         </div>
@@ -168,7 +168,7 @@ function ReturnDialogBody({ view, phone, defaultPhone, onClose, onDone }: Props)
           <fieldset className="space-y-4">
             <legend className="mb-3 text-[13px] font-medium text-bone/85">Items</legend>
             {returnable.map((item, i) => (
-              <div key={item.id} className="flex items-end gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3" data-testid="return-item">
+              <div key={item.id} className="flex items-end gap-3 rounded-2xl border border-fg/[0.07] bg-fg/[0.02] p-3" data-testid="return-item">
                 <Thumb src={item.image} alt={item.productName} className="mb-0.5 h-14 w-16" />
                 <div className="min-w-0 flex-1">
                   <SelectField
@@ -183,7 +183,7 @@ function ReturnDialogBody({ view, phone, defaultPhone, onClose, onDone }: Props)
               </div>
             ))}
             {itemsError && (
-              <p role="alert" className="text-[12.5px] text-[#ff9a6b]" data-testid="return-items-error">
+              <p role="alert" className="text-[12.5px] text-danger" data-testid="return-items-error">
                 {itemsError}
               </p>
             )}

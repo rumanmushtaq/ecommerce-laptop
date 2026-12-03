@@ -58,7 +58,7 @@ export function LoginForm({ next }: { next: string }) {
       footer={
         <>
           New to Noctis?{' '}
-          <Link href={`/account/register${withNext}`} className="font-medium text-bone underline-offset-4 hover:text-ember hover:underline">
+          <Link href={`/account/register${withNext}`} className="font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
             Create an account
           </Link>
         </>
@@ -72,7 +72,7 @@ export function LoginForm({ next }: { next: string }) {
           label="Password"
           autoComplete="current-password"
           aside={
-            <Link href="/account/forgot-password" className="text-[13px] text-mist underline-offset-4 hover:text-ember hover:underline">
+            <Link href="/account/forgot-password" className="text-[13px] text-mist underline-offset-4 hover:text-ember-fg hover:underline">
               Forgot password?
             </Link>
           }

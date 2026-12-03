@@ -31,8 +31,9 @@ export const useCheckoutStore = create<CheckoutState>()(
 /** True once the saved bag has been read from localStorage (it loads after mount, see rehydrateBag). */
 export function useBagHydrated() {
   return useSyncExternalStore(
-    (cb) => useBag.persist.onFinishHydration(cb),
-    () => useBag.persist.hasHydrated(),
+    // Blocked storage leaves no persist API: nothing to load, so the bag counts as loaded
+    (cb) => useBag.persist?.onFinishHydration(cb) ?? (() => undefined),
+    () => useBag.persist?.hasHydrated() ?? true,
     () => false,
   )
 }

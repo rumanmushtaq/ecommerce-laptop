@@ -40,7 +40,7 @@ export function Collections() {
               transition={{ duration: 0.9, ease: EASE }}
               data-cursor="hover"
               className={`group relative basis-0 cursor-pointer rounded-[28px] border bg-graphite transition-colors duration-700 ${on ? 'z-10' : 'z-0'}`}
-              style={{ borderColor: on ? `${c.accent}aa` : 'rgba(255,255,255,0.08)', boxShadow: on ? `0 40px 100px -50px ${c.accent}` : 'none' }}
+              style={{ borderColor: on ? `${c.accent}aa` : 'color-mix(in srgb, var(--c-fg) 8%, transparent)', boxShadow: on ? `0 40px 100px -50px ${c.accent}` : 'none' }}
             >
               {/* Panel backdrop is clipped; the product itself is free to break out of the frame */}
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
@@ -48,9 +48,9 @@ export function Collections() {
                   className="absolute inset-0"
                   animate={{ opacity: on ? 1 : 0.7 }}
                   transition={{ duration: 0.9 }}
-                  style={{ background: `radial-gradient(90% 70% at 60% 45%, ${c.accent}66, transparent 72%), linear-gradient(180deg, #18181a, #111112)` }}
+                  style={{ background: `radial-gradient(90% 70% at 60% 45%, ${c.accent}66, transparent 72%), linear-gradient(180deg, var(--card-top), var(--card-bot))` }}
                 />
-                <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+                <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(color-mix(in_srgb,var(--c-fg)_8%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--c-fg)_8%,transparent)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
                 {/* accent light pooling at the base of each panel */}
                 <motion.div
                   className="absolute inset-x-0 bottom-0 h-1/2"
@@ -68,7 +68,7 @@ export function Collections() {
                   whileHover={{ y: on ? -62 : -14 }}
                   transition={{ duration: 1, ease: EASE }}
                 >
-                  <LazyImage src={c.image} alt={`${c.title} laptop`} ratio="4 / 3" sizes="600px" className="w-full" imgClassName="drop-shadow-[0_40px_50px_rgba(0,0,0,0.65)]" />
+                  <LazyImage src={c.image} alt={`${c.title} laptop`} ratio="4 / 3" sizes="600px" className="w-full" imgClassName="drop-shadow-[0_40px_50px_color-mix(in_srgb,var(--shade)_65%,transparent)]" />
                 </motion.div>
               </div>
 
@@ -78,7 +78,7 @@ export function Collections() {
                 animate={{ opacity: on ? 0 : 1 }}
                 transition={{ duration: 0.4 }}
               >
-                <span className="font-mono text-[10px]" style={{ color: c.accent }}>
+                <span className="font-mono text-[10px]" style={{ color: `color-mix(in srgb, ${c.accent}, var(--c-bone) var(--tint-mix))` }}>
                   0{i + 1}
                 </span>
                 <span className="whitespace-nowrap text-xl font-medium [writing-mode:vertical-rl] rotate-180 transition-transform duration-500 group-hover:-translate-y-1">{c.title}</span>
@@ -95,7 +95,7 @@ export function Collections() {
                     className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-8"
                   >
                     <div className="max-w-[340px]">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: c.accent }}>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: `color-mix(in srgb, ${c.accent}, var(--c-bone) var(--tint-mix))` }}>
                         0{i + 1} · {c.kicker}
                       </p>
                       <h3 className="mt-3 text-[2.6rem] font-medium leading-none tracking-[-0.04em]">{c.title}</h3>
@@ -105,7 +105,7 @@ export function Collections() {
                       <p className="text-right font-mono text-xs text-mist">
                         {countFor(c.id)} models · from <span className="text-bone">${fromPrice(c.id).toLocaleString()}</span>
                       </p>
-                      <span className="flex items-center gap-2 rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink transition-colors group-hover:bg-white">
+                      <span className="flex items-center gap-2 rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink transition-colors group-hover:bg-bone-hi">
                         Shop {c.title} <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export function Collections() {
             key={c.id}
             onClick={() => shop(c.id)}
             className="relative flex h-[440px] w-[80vw] max-w-[380px] shrink-0 snap-center flex-col justify-end rounded-[24px] border p-6 text-left"
-            style={{ background: `radial-gradient(90% 60% at 50% 35%, ${c.accent}60, transparent 72%), linear-gradient(180deg,#18181a,#111112)`, borderColor: `${c.accent}55` }}
+            style={{ background: `radial-gradient(90% 60% at 50% 35%, ${c.accent}60, transparent 72%), linear-gradient(180deg,var(--card-top),var(--card-bot))`, borderColor: `${c.accent}55` }}
           >
             <LazyImage
               src={c.image}
@@ -132,9 +132,9 @@ export function Collections() {
               ratio="4 / 3"
               sizes="90vw"
               className="absolute left-1/2 top-[24%] w-[106%] max-w-none -translate-x-1/2 -translate-y-1/2"
-              imgClassName="drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+              imgClassName="drop-shadow-[0_30px_40px_color-mix(in_srgb,var(--shade)_60%,transparent)]"
             />
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: c.accent }}>
+            <p className="relative font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: `color-mix(in srgb, ${c.accent}, var(--c-bone) var(--tint-mix))` }}>
               0{i + 1} · {c.kicker}
             </p>
             <h3 className="relative mt-2 text-3xl font-medium tracking-[-0.03em]">{c.title}</h3>

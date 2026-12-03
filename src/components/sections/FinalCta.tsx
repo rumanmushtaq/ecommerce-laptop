@@ -29,7 +29,7 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
   if (state === 'done')
     return (
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ ease: EASE }} className="flex flex-wrap items-center gap-3" role="status">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-emerald-400 text-ink">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-emerald-400 text-night">
           <Check className="h-5 w-5" />
         </span>
         <span className="text-sm">
@@ -39,7 +39,7 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
               navigator.clipboard?.writeText('NIGHT10').catch(() => undefined)
               toast({ title: 'Code copied', body: 'NIGHT10 — 10% off your first machine' })
             }}
-            className="ml-2 inline-flex items-center gap-1.5 rounded-md border border-dashed border-ember/60 px-2 py-0.5 font-mono text-ember hover:bg-ember/10"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-md border border-dashed border-ember/60 px-2 py-0.5 font-mono text-ember-fg hover:bg-ember/10"
           >
             NIGHT10 <Copy className="h-3 w-3" />
           </button>
@@ -50,8 +50,8 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
   return (
     <form onSubmit={submit} noValidate className="w-full">
       <div
-        className={`flex items-center gap-2 rounded-full border bg-white/[0.04] p-1.5 pl-5 transition-colors focus-within:border-ember/60 ${
-          state === 'error' ? 'border-plasma' : 'border-white/10'
+        className={`flex items-center gap-2 rounded-full border bg-fg/[0.04] p-1.5 pl-5 transition-colors focus-within:border-ember/60 light:focus-within:border-ember-fg ${
+          state === 'error' ? 'border-plasma' : 'border-fg/10'
         } ${compact ? 'max-w-[380px]' : 'max-w-[520px]'}`}
       >
         <label htmlFor={compact ? 'email-footer' : 'email-cta'} className="sr-only">
@@ -73,7 +73,7 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
         <button
           type="submit"
           disabled={state === 'loading'}
-          className={`flex shrink-0 items-center gap-2 rounded-full bg-ember font-medium text-ink transition-colors hover:bg-ember-soft ${compact ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-sm'}`}
+          className={`flex shrink-0 items-center gap-2 rounded-full bg-ember font-medium text-night transition-colors hover:bg-ember-hi ${compact ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-sm'}`}
           data-cursor="hover"
         >
           {state === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" /> : compact ? 'Join' : <>Get 10% off <ArrowRight className="h-4 w-4" /></>}
@@ -109,7 +109,7 @@ export function FinalCta() {
           </p>
           <SplitHeading
             className="text-[clamp(2.6rem,6.4vw,6rem)] font-medium leading-[0.95] tracking-[-0.05em]"
-            segments={[{ text: 'Your next machine', br: true }, { text: 'is already' }, { text: 'waiting.', className: 'font-serif italic font-normal text-ember' }]}
+            segments={[{ text: 'Your next machine', br: true }, { text: 'is already' }, { text: 'waiting.', className: 'font-serif italic font-normal text-ember-fg' }]}
           />
           <p className="mt-6 max-w-[460px] leading-relaxed text-bone/60">
             Join 210,000 people who get first access to drops, private sale prices and our monthly buying guide. One email a fortnight. Unsubscribe in a click.

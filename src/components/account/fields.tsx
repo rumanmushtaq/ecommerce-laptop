@@ -7,7 +7,7 @@ import { Controller, type Control, type FieldPath, type FieldValues } from 'reac
 import { EASE, MagneticButton } from '../ui/primitives'
 
 export const inputClass =
-  'peer h-12 w-full rounded-2xl border bg-white/[0.03] px-4 text-[15px] text-bone placeholder:text-mist/50 outline-none transition-[border-color,background,box-shadow] duration-300 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(255,122,26,0.12)]'
+  'peer h-12 w-full rounded-2xl border bg-fg/[0.03] px-4 text-[15px] text-bone placeholder:text-mist/50 outline-none transition-[border-color,background,box-shadow] duration-300 focus:bg-fg/[0.05] focus:shadow-[0_0_0_4px_rgba(255,122,26,0.12)]'
 
 interface BaseFieldProps<TIn extends FieldValues, TOut> {
   control: Control<TIn, unknown, TOut>
@@ -53,7 +53,7 @@ export function FieldShell({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="flex items-center gap-1.5 text-[12.5px] text-[#ff9a6b]"
+            className="flex items-center gap-1.5 text-[12.5px] text-danger"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             {error}
@@ -103,7 +103,7 @@ export function TextField<TIn extends FieldValues, TOut>({
             disabled={disabled}
             aria-invalid={!!fieldState.error}
             aria-describedby={fieldState.error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-            className={`${inputClass} ${fieldState.error ? 'border-[#ff7a59]/60' : 'border-white/10 hover:border-white/20 focus:border-ember/70'}`}
+            className={`${inputClass} ${fieldState.error ? 'border-danger-line/60' : 'border-fg/10 hover:border-fg/20 focus:border-ember/70 light:focus:border-ember-fg'}`}
           />
         </FieldShell>
       )}
@@ -141,7 +141,7 @@ export function PasswordField<TIn extends FieldValues, TOut>({
               disabled={disabled}
               aria-invalid={!!fieldState.error}
               aria-describedby={fieldState.error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-              className={`${inputClass} pr-12 ${fieldState.error ? 'border-[#ff7a59]/60' : 'border-white/10 hover:border-white/20 focus:border-ember/70'}`}
+              className={`${inputClass} pr-12 ${fieldState.error ? 'border-danger-line/60' : 'border-fg/10 hover:border-fg/20 focus:border-ember/70 light:focus:border-ember-fg'}`}
             />
             <button
               type="button"
@@ -149,7 +149,7 @@ export function PasswordField<TIn extends FieldValues, TOut>({
               aria-label={shown ? 'Hide password' : 'Show password'}
               aria-pressed={shown}
               data-cursor="hover"
-              className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-mist transition-colors hover:bg-white/[0.06] hover:text-bone"
+              className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone"
             >
               {shown ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
             </button>
@@ -163,9 +163,9 @@ export function PasswordField<TIn extends FieldValues, TOut>({
 type Tone = 'error' | 'info' | 'success'
 
 const toneStyles: Record<Tone, { box: string; icon: ReactNode }> = {
-  error: { box: 'border-[#ff7a59]/25 bg-[#ff7a59]/[0.07] text-[#ffc2a8]', icon: <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> },
-  info: { box: 'border-white/10 bg-white/[0.04] text-bone/85', icon: <Info className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> },
-  success: { box: 'border-ember/25 bg-ember/[0.08] text-bone', icon: <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> },
+  error: { box: 'border-danger-line/25 bg-danger-line/[0.07] text-danger-soft', icon: <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> },
+  info: { box: 'border-fg/10 bg-fg/[0.04] text-bone/85', icon: <Info className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> },
+  success: { box: 'border-ember/25 bg-ember/[0.08] text-bone', icon: <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> },
 }
 
 /** Form-level message (server errors, confirmations). Animates in and out. */

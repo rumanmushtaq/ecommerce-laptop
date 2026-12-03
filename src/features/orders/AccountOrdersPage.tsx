@@ -19,7 +19,7 @@ export function AccountOrdersPage() {
         My <Accent>orders.</Accent>
       </h1>
       <Panel title="All orders" icon={<PackageOpen className="h-[18px] w-[18px]" />}>
-        {status === 'signedIn' ? <MyOrdersList /> : <div className="h-40 animate-pulse rounded-2xl bg-white/[0.04]" aria-busy="true" />}
+        {status === 'signedIn' ? <MyOrdersList /> : <div className="h-40 animate-pulse rounded-2xl bg-fg/[0.04]" aria-busy="true" />}
       </Panel>
     </div>
   )

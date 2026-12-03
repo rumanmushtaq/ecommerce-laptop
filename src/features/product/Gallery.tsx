@@ -67,10 +67,10 @@ export function Gallery({ images, index, onIndex, name, model }: Props) {
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(dx < 0 ? 1 : -1)
         }}
         onPointerCancel={() => (swipe.current = null)}
-        className="group relative aspect-[4/3] touch-pan-y select-none overflow-hidden rounded-[28px] border border-white/[0.07] bg-[radial-gradient(90%_70%_at_50%_30%,rgba(255,122,26,0.16),transparent_70%),linear-gradient(180deg,#19191b,#0e0e0f)] outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        className="group relative aspect-[4/3] touch-pan-y select-none overflow-hidden rounded-[28px] border border-fg/[0.07] bg-[radial-gradient(90%_70%_at_50%_30%,rgba(255,122,26,0.16),transparent_70%),linear-gradient(180deg,var(--card-top),var(--card-bot))] outline-none focus-visible:ring-2 focus-visible:ring-ember-fg"
         data-testid="gallery"
       >
-        <span aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(color-mix(in_srgb,var(--c-fg)_55%,transparent)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         {show3d && model ? (
           <div className="absolute inset-0" data-testid="viewer-3d">
             {webgl ? (
@@ -110,7 +110,7 @@ export function Gallery({ images, index, onIndex, name, model }: Props) {
                 fetchPriority="high"
                 decoding="async"
                 draggable={false}
-                className="h-full w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
+                className="h-full w-full object-contain drop-shadow-[0_30px_40px_color-mix(in_srgb,var(--shade)_55%,transparent)]"
               />
             </motion.div>
           </AnimatePresence>
@@ -128,14 +128,14 @@ export function Gallery({ images, index, onIndex, name, model }: Props) {
             <button onClick={() => go(1)} aria-label="Next photo" className="glass absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 max-lg:opacity-100">
               <ChevronRight className="h-5 w-5" />
             </button>
-            <p className="absolute bottom-4 left-4 rounded-full bg-black/40 px-2.5 py-1 font-mono text-[10px] text-bone/80 backdrop-blur" aria-live="polite">
+            <p className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] text-bone/80 backdrop-blur" aria-live="polite">
               {index + 1} / {count}
             </p>
           </>
         )}
         {!show3d && model && (
           <button onClick={() => setShow3d(true)} className="glass absolute bottom-4 right-4 flex h-10 items-center gap-2 rounded-full px-4 text-xs font-medium" data-cursor="hover">
-            <Rotate3d className="h-4 w-4 text-ember" /> View in 3D
+            <Rotate3d className="h-4 w-4 text-ember-fg" /> View in 3D
           </button>
         )}
       </div>
@@ -152,7 +152,7 @@ export function Gallery({ images, index, onIndex, name, model }: Props) {
                 setShow3d(false)
                 onIndex(i)
               }}
-              className={`relative h-[72px] w-24 shrink-0 overflow-hidden rounded-2xl border bg-white/[0.03] transition-colors ${i === index && !show3d ? 'border-ember' : 'border-white/[0.07] hover:border-white/20'}`}
+              className={`relative h-[72px] w-24 shrink-0 overflow-hidden rounded-2xl border bg-fg/[0.03] transition-colors ${i === index && !show3d ? 'border-ember' : 'border-fg/[0.07] hover:border-fg/20'}`}
               data-testid="gallery-thumb"
             >
               <LazyImage src={img.url} alt="" sizes="96px" className="absolute inset-1.5" />

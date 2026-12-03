@@ -23,7 +23,7 @@ function Word({ w, accent, i, n, progress }: { w: string; accent: boolean; i: nu
   return (
     <motion.span
       style={{ opacity }}
-      className={accent ? 'font-serif font-normal italic tracking-[-0.01em] text-ember' : ''}
+      className={accent ? 'font-serif font-normal italic tracking-[-0.01em] text-ember-fg' : ''}
     >
       {w}{' '}
     </motion.span>
@@ -54,14 +54,14 @@ export function Manifesto() {
           <p className="text-[clamp(1.85rem,4.3vw,4.4rem)] font-medium leading-[1.08] tracking-[-0.035em] text-bone">
             {reduce
               ? words.map((x, i) => (
-                  <span key={i} className={x.accent ? 'font-serif font-normal italic text-ember' : ''}>
+                  <span key={i} className={x.accent ? 'font-serif font-normal italic text-ember-fg' : ''}>
                     {x.w}{' '}
                   </span>
                 ))
               : words.map((x, i) => <Word key={i} {...x} i={i} n={words.length} progress={scrollYProgress} />)}
           </p>
           <div className="mt-12 flex items-center gap-5">
-            <span className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-gradient-to-br from-graphite to-ink font-serif text-xl italic text-ember">
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-fg/10 bg-gradient-to-br from-graphite to-ink font-serif text-xl italic text-ember-fg">
               N
             </span>
             <div>

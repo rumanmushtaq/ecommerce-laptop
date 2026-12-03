@@ -52,7 +52,7 @@ export function ForgotPasswordForm() {
       }
       subtitle="Enter the email you signed up with and we’ll send you a link to choose a new one."
       footer={
-        <Link href="/account/login" className="inline-flex items-center gap-1.5 font-medium text-bone underline-offset-4 hover:text-ember hover:underline">
+        <Link href="/account/login" className="inline-flex items-center gap-1.5 font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to sign in
         </Link>
       }
@@ -68,7 +68,7 @@ export function ForgotPasswordForm() {
             role="status"
             data-testid="forgot-sent"
           >
-            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-ember/30 bg-ember/10 text-ember">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-ember/30 bg-ember/10 text-ember-fg">
               <MailCheck className="h-6 w-6" />
             </span>
             <p className="text-[15px] leading-relaxed text-bone/90">
@@ -76,7 +76,7 @@ export function ForgotPasswordForm() {
               works for 30 minutes.
             </p>
             <p className="text-sm text-mist">Nothing arrived? Check your spam folder, or try again in a few minutes.</p>
-            <button type="button" onClick={() => setSentTo(null)} className="text-sm font-medium text-ember underline-offset-4 hover:underline">
+            <button type="button" onClick={() => setSentTo(null)} className="text-sm font-medium text-ember-fg underline-offset-4 hover:underline">
               Use a different email
             </button>
           </motion.div>

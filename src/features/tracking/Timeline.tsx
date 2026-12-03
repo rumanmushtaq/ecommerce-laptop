@@ -50,11 +50,11 @@ export function buildSteps(view: Pick<TrackingView, 'status' | 'events'>): Step[
 }
 
 const DOT: Record<StepState, string> = {
-  done: 'border-ember bg-ember text-ink',
-  current: 'border-ember bg-ink text-ember shadow-[0_0_0_5px_rgba(255,122,26,0.15)]',
-  upcoming: 'border-white/15 bg-ink text-mist/60',
-  cancelled: 'border-[#ff7a59] bg-[#ff7a59]/15 text-[#ff9a6b]',
-  returned: 'border-white/30 bg-white/10 text-bone',
+  done: 'border-ember bg-ember text-night',
+  current: 'border-ember bg-ink text-ember-fg shadow-[0_0_0_5px_rgba(255,122,26,0.15)]',
+  upcoming: 'border-fg/15 bg-ink text-mist/60',
+  cancelled: 'border-danger-line bg-danger-line/15 text-danger',
+  returned: 'border-fg/30 bg-fg/10 text-bone',
 }
 
 export function Timeline({ view }: { view: Pick<TrackingView, 'status' | 'events'> }) {
@@ -73,7 +73,7 @@ export function Timeline({ view }: { view: Pick<TrackingView, 'status' | 'events
             data-state={step.state}
             aria-current={step.state === 'current' ? 'step' : undefined}
           >
-            {!last && <span aria-hidden className={`absolute left-[13px] top-8 bottom-1 w-px ${lineDone ? 'bg-ember/60' : 'bg-white/10'}`} />}
+            {!last && <span aria-hidden className={`absolute left-[13px] top-8 bottom-1 w-px ${lineDone ? 'bg-ember/60' : 'bg-fg/10'}`} />}
             <span className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${DOT[step.state]}`}>
               {step.state === 'done' ? (
                 step.status === 'DELIVERED' ? <PackageCheck className="h-3.5 w-3.5" /> : <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -82,11 +82,11 @@ export function Timeline({ view }: { view: Pick<TrackingView, 'status' | 'events
               ) : step.state === 'returned' ? (
                 <RotateCcw className="h-3.5 w-3.5" />
               ) : (
-                <span className={`h-2 w-2 rounded-full ${step.state === 'current' ? 'animate-pulse bg-ember' : 'bg-white/20'}`} />
+                <span className={`h-2 w-2 rounded-full ${step.state === 'current' ? 'animate-pulse bg-ember' : 'bg-fg/20'}`} />
               )}
             </span>
             <div className="min-w-0 pt-0.5">
-              <p className={`text-[14.5px] font-medium ${step.state === 'upcoming' ? 'text-mist' : step.state === 'cancelled' ? 'text-[#ffb59c]' : 'text-bone'}`}>
+              <p className={`text-[14.5px] font-medium ${step.state === 'upcoming' ? 'text-mist' : step.state === 'cancelled' ? 'text-danger-soft' : 'text-bone'}`}>
                 {ORDER_STATUS_LABELS[step.status]}
                 <span className="sr-only">{step.state === 'done' ? ' (done)' : step.state === 'current' ? ' (current step)' : step.state === 'upcoming' ? ' (not yet)' : ''}</span>
               </p>

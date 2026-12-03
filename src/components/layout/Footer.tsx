@@ -44,7 +44,7 @@ export function Footer() {
   const link = 'text-bone/70 transition-colors hover:text-bone'
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-coal/70 pt-20">
+    <footer className="relative overflow-hidden border-t border-fg/[0.07] bg-coal/70 pt-20">
       <div className="mx-auto max-w-[1520px] section-pad">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
@@ -65,7 +65,7 @@ export function Footer() {
                   rel="noreferrer"
                   aria-label={`Noctis on ${s.label}`}
                   whileHover={{ y: -3 }}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-bone/70 transition-colors hover:border-ember hover:text-ember"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-fg/10 text-bone/70 transition-colors hover:border-ember hover:text-ember-fg"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
                     <path d={s.d} />
@@ -113,10 +113,10 @@ export function Footer() {
           )}
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-white/[0.07] py-8 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-6 border-t border-fg/[0.07] py-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2" aria-label="Accepted payment methods">
             {payments.map((p) => (
-              <span key={p} className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-wider text-bone/70">
+              <span key={p} className="rounded-md border border-fg/10 bg-fg/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-wider text-bone/70">
                 {p}
               </span>
             ))}
@@ -129,7 +129,7 @@ export function Footer() {
               data-cursor="hover"
             >
               Back to top
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 transition-transform group-hover:-translate-y-1">
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-fg/15 transition-transform group-hover:-translate-y-1">
                 <ArrowUp className="h-4 w-4" />
               </span>
             </button>

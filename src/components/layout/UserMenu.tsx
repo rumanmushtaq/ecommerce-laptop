@@ -8,7 +8,7 @@ import { firstName, useLogout, useMe, useSessionCustomer } from '../../lib/sessi
 import { EASE } from '../ui/primitives'
 
 const iconButton =
-  'relative grid h-9 w-9 place-items-center rounded-full text-bone/80 transition-colors hover:bg-white/8 hover:text-bone sm:h-10 sm:w-10'
+  'relative grid h-9 w-9 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone sm:h-10 sm:w-10'
 
 /**
  * Account entry in the navbar. Renders a plain "Sign in" link straight away (no waiting on the API),
@@ -55,7 +55,7 @@ export function UserMenu() {
         data-cursor="hover"
         data-testid="nav-account"
         whileHover={{ y: -1 }}
-        className={`${iconButton} ${open ? 'bg-white/8 text-bone' : ''}`}
+        className={`${iconButton} ${open ? 'bg-fg/8 text-bone' : ''}`}
       >
         <User className="h-[18px] w-[18px]" />
         <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-ember ring-2 ring-ink" aria-hidden />
@@ -69,7 +69,7 @@ export function UserMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="absolute right-0 top-[calc(100%+10px)] z-10 w-56 origin-top-right rounded-2xl border border-white/[0.08] bg-ink/95 p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+            className="absolute right-0 top-[calc(100%+10px)] z-10 w-56 origin-top-right rounded-2xl border border-fg/[0.08] bg-ink/95 p-1.5 shadow-[0_30px_80px_-20px_color-mix(in_srgb,var(--shade)_95%,transparent)] backdrop-blur-xl"
           >
             <div className="px-3 pb-2.5 pt-2">
               <p className="eyebrow !text-[10px]">Signed in</p>
@@ -77,12 +77,12 @@ export function UserMenu() {
                 {name}
               </p>
             </div>
-            <div className="mx-2 mb-1 h-px bg-white/[0.07]" />
+            <div className="mx-2 mb-1 h-px bg-fg/[0.07]" />
             <Link
               href="/account"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-bone/85 transition-colors hover:bg-white/[0.06] hover:text-bone"
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-bone/85 transition-colors hover:bg-fg/[0.06] hover:text-bone"
             >
               <UserRound className="h-4 w-4 text-mist" /> My account
             </Link>
@@ -91,7 +91,7 @@ export function UserMenu() {
               role="menuitem"
               onClick={() => logout.mutate(undefined, { onSettled: () => setOpen(false) })}
               disabled={logout.isPending}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm text-bone/85 transition-colors hover:bg-white/[0.06] hover:text-bone disabled:opacity-60"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm text-bone/85 transition-colors hover:bg-fg/[0.06] hover:text-bone disabled:opacity-60"
             >
               <LogOut className="h-4 w-4 text-mist" /> Sign out
             </button>

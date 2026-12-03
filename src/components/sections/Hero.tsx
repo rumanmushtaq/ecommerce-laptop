@@ -100,7 +100,7 @@ export function Hero() {
         </div>
         {/* ghost wordmark */}
         <motion.div style={{ y: ghostY, scale: ghostScale }} className="fade-in absolute inset-x-0 top-[12%] select-none text-center max-lg:top-[58%]">
-          <span className="block bg-gradient-to-b from-ember/[0.16] via-white/[0.05] to-white/0 bg-clip-text text-[27vw] font-semibold leading-none tracking-[-0.06em] text-transparent">
+          <span className="block bg-gradient-to-b from-ember/[0.16] via-fg/[0.05] to-fg/0 bg-clip-text text-[27vw] font-semibold leading-none tracking-[-0.06em] text-transparent">
             NOCTIS
           </span>
         </motion.div>
@@ -126,7 +126,7 @@ export function Hero() {
       >
         <div className="pointer-events-auto max-w-[640px]">
           <div {...rise(0.05)} className="rise-in glass mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-xs">
-            <span className="flex items-center gap-1.5 rounded-full bg-ember px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-ink">
+            <span className="flex items-center gap-1.5 rounded-full bg-ember px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-night">
               <Sparkles className="h-3 w-3" /> New
             </span>
             <span className="text-bone/80" data-testid="hero-badge">{copy.badge}</span>
@@ -163,9 +163,9 @@ export function Hero() {
             <span className="flex items-center gap-2">
               <Stars value={5} size={12} /> <span className="text-bone">4.9</span> from 38,200 reviews
             </span>
-            <span className="h-3 w-px bg-white/15" />
+            <span className="h-3 w-px bg-fg/15" />
             <span>Free 48h express</span>
-            <span className="h-3 w-px bg-white/15" />
+            <span className="h-3 w-px bg-fg/15" />
             <span>2-year Noctis warranty</span>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function Hero() {
           className="rise-in pointer-events-auto hidden items-center gap-3 text-xs text-mist transition-colors hover:text-bone lg:flex"
           data-cursor="hover"
         >
-          <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-white/15">
+          <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-fg/15">
             <motion.span animate={reduce ? undefined : { y: [-14, 14] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
               <ArrowDown className="h-4 w-4" />
             </motion.span>
@@ -208,7 +208,7 @@ export function Hero() {
                 >
                   <p className="font-mono text-[10px] uppercase tracking-wider text-mist">Now showing · {current.tag}</p>
                   <p className="truncate text-sm font-medium">
-                    <Link href={productHref(featured.id)} prefetch={false} className="hover:text-ember">
+                    <Link href={productHref(featured.id)} prefetch={false} className="hover:text-ember-fg">
                       {featured.brand} {featured.name}
                     </Link>
                   </p>
@@ -222,7 +222,7 @@ export function Hero() {
               onClick={() => addBySlug.mutate({ slug: featured.id, label: `${featured.brand} ${featured.name}` })}
               disabled={addBySlug.isPending}
               aria-label={`Add ${featured.name} to bag`}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform hover:scale-110 hover:bg-white"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform hover:scale-110 hover:bg-bone-hi"
               data-cursor="hover"
             >
               <Plus className="h-4 w-4" />
@@ -240,7 +240,7 @@ export function Hero() {
                 className="group h-5 flex-1"
                 data-cursor="hover"
               >
-                <span className="block h-[3px] overflow-hidden rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
+                <span className="block h-[3px] overflow-hidden rounded-full bg-fg/10 transition-colors group-hover:bg-fg/20">
                   {i === ci && (
                     <motion.span
                       key={`${ci}-${paused}`}
@@ -255,7 +255,7 @@ export function Hero() {
             ))}
           </div>
           {live3D && (
-            <div className="flex items-center gap-2 border-t border-white/[0.07] pt-2.5">
+            <div className="flex items-center gap-2 border-t border-fg/[0.07] pt-2.5">
               <span className="font-mono text-[10px] uppercase tracking-wider text-mist">
                 Finish · <span className="text-bone">{FINISHES[finish].name}</span>
               </span>
@@ -277,7 +277,7 @@ export function Hero() {
                       <motion.span layoutId="finish-ring" className="absolute inset-0 rounded-full border-2 border-ember" transition={{ type: 'spring', stiffness: 420, damping: 30 }} />
                     )}
                     <span
-                      className="h-[18px] w-[18px] rounded-full border border-white/25 shadow-inner"
+                      className="h-[18px] w-[18px] rounded-full border border-fg/25 shadow-inner"
                       style={{ background: f.color ?? 'conic-gradient(from 200deg, #ff7a1a, #c9c9cf, #ffb35c, #ff7a1a)' }}
                     />
                   </button>

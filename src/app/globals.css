@@ -8,44 +8,151 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/*
+ * Colour tokens. Every colour utility (bg-ink, text-bone, border-fg/10…) reads a --c-* variable, and the variables
+ * switch with <html data-theme> (set before paint by the head script, see src/lib/theme.ts). `inline` makes each
+ * utility reference the variable itself, so a subtree can opt into the other theme too (data-theme="dark" on a section).
+ *
+ *   ink / coal / graphite / steel  page → raised surfaces (dark: near-black; light: warm off-white → white)
+ *   bone / bone-hi / mist           text, strongest text, muted text
+ *   fg                              "overlay" colour: bg-fg/[0.04], border-fg/10 = a light veil on dark, a soft shade on light
+ *   night                           always-dark text for bright accent fills (bg-ember, gradients, emerald)
+ *   ember / ember-hi                accent fill + its hover;  ember-fg / ember-soft = the accent as TEXT (darker in light)
+ */
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-coal: var(--c-coal);
+  --color-graphite: var(--c-graphite);
+  --color-steel: var(--c-steel);
+  --color-bone: var(--c-bone);
+  --color-bone-hi: var(--c-bone-hi);
+  --color-mist: var(--c-mist);
+  --color-fg: var(--c-fg);
+  --color-night: var(--c-night);
+  --color-scrim: var(--c-scrim);
+  --color-ember: var(--c-ember);
+  --color-ember-hi: var(--c-ember-hi);
+  --color-ember-fg: var(--c-ember-fg);
+  --color-ember-soft: var(--c-ember-soft);
+  --color-ice: var(--c-ice);
+  --color-plasma: var(--c-plasma);
+  --color-volt: var(--c-volt);
+  --color-peach: var(--c-peach);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-line: var(--c-danger-line);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+}
+
 @theme {
-  --color-ink: #0a0a0b;
-  --color-coal: #111112;
-  --color-graphite: #19191b;
-  --color-steel: #2a2a2d;
-  --color-bone: #f5f3f0;
-  --color-mist: #a3a3a8;
-  --color-ember: #ff7a1a;
-  --color-ember-soft: #ffb27a;
-  --color-ice: #c9c9cf;
-  --color-plasma: #ff4d1f;
-  --color-volt: #f59e0b;
-  --color-peach: #ffb35c;
-
-
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Theme-scoped variants: `light:shadow-…` / `dark:…` follow data-theme (not the OS), and respect a forced-dark subtree */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *):not(:where([data-theme='dark'], [data-theme='dark'] *)));
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  /* Same in both themes */
+  --c-night: #0a0a0b;
+  --c-ember: #ff7a1a;
+  --c-volt: #f59e0b;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-ink: #0a0a0b;
+  --c-coal: #111112;
+  --c-graphite: #19191b;
+  --c-steel: #2a2a2d;
+  --c-bone: #f5f3f0;
+  --c-bone-hi: #ffffff;
+  --c-mist: #a3a3a8;
+  --c-fg: #ffffff;
+  --c-scrim: #000000;
+  --c-ember-hi: #ffb27a;
+  --c-ember-fg: #ff7a1a;
+  --c-ember-soft: #ffb27a;
+  --c-ice: #c9c9cf;
+  --c-plasma: #ff4d1f;
+  --c-peach: #ffb35c;
+  --c-danger: #ff9a6b;
+  --c-danger-soft: #ffc2a8;
+  --c-danger-line: #ff7a59;
+  --c-ok: #34d399;
+  --c-ok-soft: #6ee7b7;
+  /* Shadow colour: mixed with transparent by each shadow (color-mix(… var(--shade) 60%, transparent)) */
+  --shade: #000000;
+  /* Product / deal cards: top and bottom of their body gradient */
+  --card-top: #19191b;
+  --card-bot: #0e0e0f;
+  --glass-a: rgb(255 255 255 / 0.06);
+  --glass-b: rgb(255 255 255 / 0.02);
+  --glass-line: rgb(255 255 255 / 0.08);
+  --glass-solid: rgb(22 22 24 / 0.92);
+  --warm-card: #1f1712;
+  /* Accent hues used as icon/text colour get mixed toward the text colour on light pages so they keep 3:1 */
+  --tint-mix: 0%;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --c-ink: #f6f3ee;
+  --c-coal: #fbfaf7;
+  --c-graphite: #ffffff;
+  --c-steel: #e2ddd4;
+  --c-bone: #171512;
+  --c-bone-hi: #3a3632;
+  --c-mist: #615d56;
+  --c-fg: #1a1612;
+  --c-scrim: rgb(44 34 24 / 0.55);
+  --c-ember-hi: #ff9142;
+  --c-ember-fg: #a34400;
+  --c-ember-soft: #b8500a;
+  --c-ice: #5f5f69;
+  --c-plasma: #c2381a;
+  --c-peach: #a65a12;
+  --c-danger: #b3361b;
+  --c-danger-soft: #8f2a12;
+  --c-danger-line: #d9481f;
+  --c-ok: #0f7a4a;
+  --c-ok-soft: #0b6b40;
+  /* Warm, soft shadows instead of black pools */
+  --shade: rgb(74 52 30 / 0.3);
+  --card-top: #ffffff;
+  --card-bot: #f3efe8;
+  --glass-a: rgb(255 255 255 / 0.78);
+  --glass-b: rgb(255 255 255 / 0.55);
+  --glass-line: rgb(26 22 18 / 0.09);
+  --glass-solid: rgb(255 255 255 / 0.94);
+  --warm-card: #fbebdc;
+  --tint-mix: 45%;
 }
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color: var(--color-bone);
+    background: var(--c-ink);
+    color: var(--c-bone);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
   body {
-    background: var(--color-ink);
+    background: var(--c-ink);
+    color: var(--c-bone);
     font-family: var(--font-sans);
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-ember);
-    color: var(--color-ink);
+    background: #ff7a1a;
+    color: #0a0a0b;
   }
   :focus-visible {
-    outline: 2px solid var(--color-ember);
+    /* ember on dark; the darker text ember on light so the ring keeps 3:1 against off-white */
+    outline: 2px solid var(--c-ember-fg);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -93,24 +200,28 @@
       -webkit-backdrop-filter: none !important;
     }
     .glass {
-      background: rgb(22 22 24 / 0.92);
+      background: var(--glass-solid);
     }
   }
 
   .glass {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
-    border: 1px solid rgb(255 255 255 / 0.08);
+    background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+    border: 1px solid var(--glass-line);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 
   .hairline {
-    border-color: rgb(255 255 255 / 0.08);
+    border-color: var(--glass-line);
+  }
+  /* Light glass also lifts off the page with a soft shadow (dark glass glows instead) */
+  [data-theme='light'] .glass:not([data-theme='dark'] .glass) {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 12px 32px -18px rgb(74 52 30 / 0.28);
   }
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgb(236 231 222 / 0.12);
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--c-fg) 12%, transparent);
   }
 
   .eyebrow {
@@ -118,11 +229,17 @@
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-mist);
+    color: var(--c-mist);
   }
 
   .section-pad {
     padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  /* Theme toggle: the icon for the mode a click switches to, decided before paint */
+  html[data-theme='light'] .theme-icon-sun,
+  html:not([data-theme='light']) .theme-icon-moon {
+    display: none;
   }
 
   .no-scrollbar {
@@ -191,6 +308,14 @@
 .aurora-a { top: 8%; background: linear-gradient(90deg, transparent 10%, rgba(255,122,26, 0.55), rgba(245,158,11, 0.45), transparent 90%); transform: rotate(-14deg); }
 .aurora-b { top: 34%; background: linear-gradient(90deg, transparent 5%, rgba(255,179,92, 0.4), rgba(255,122,26, 0.35), transparent 85%); transform: rotate(9deg); opacity: 0.22; }
 .aurora-c { top: 58%; background: linear-gradient(90deg, transparent 15%, rgba(201,201,207, 0.5), rgba(255,179,92, 0.3), transparent 95%); transform: rotate(-6deg); opacity: 0.24; }
+/* On a light page "screen" would wash out to nothing: the ribbons tint the paper instead */
+[data-theme='light'] .aurora-ribbon {
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+}
+[data-theme='light'] .aurora-c {
+  opacity: 0.1;
+}
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .aurora-a { animation: aurora-a 22s ease-in-out infinite alternate; }
   .aurora-b { animation: aurora-b 28s ease-in-out infinite alternate; }
@@ -283,6 +408,11 @@
   background-clip: text;
   color: transparent;
 }
+/* Light: dark graphite metal with a copper sheen (white chrome would vanish on paper) */
+[data-theme='light'] .chrome-text {
+  background-image: linear-gradient(105deg, transparent 42%, rgba(214, 102, 24, 0.95) 50%, transparent 58%),
+    linear-gradient(180deg, #2a2723 20%, #46423c 62%, #6d675f);
+}
 @media (prefers-reduced-motion: no-preference) {
   .chrome-text { animation: sheen 9s 1.2s ease-in-out infinite; }
 }
@@ -309,8 +439,19 @@
 /* ---- Footer wordmark lit from inside by the pointer ---- */
 .spot-text {
   background-image: radial-gradient(24vw circle at var(--mx, 50%) var(--my, 55%), rgba(255, 122, 26, 0.9), rgba(255, 122, 26, 0) 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 85%);
+    linear-gradient(180deg, color-mix(in srgb, var(--c-fg) 16%, transparent), color-mix(in srgb, var(--c-fg) 2%, transparent) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
+/* Unlayered on purpose: these must beat the utility classes they correct */
+/* Light paper: faded muted text (mist/60…80) would drop under 4.5:1, so it keeps the full muted tone there;
+   placeholders stay a step lighter than typed text but above 4:1 */
+[data-theme='light'] :is(.text-mist\/60, .text-mist\/70, .text-mist\/80) {
+  color: var(--c-mist);
+}
+[data-theme='light'] ::placeholder {
+  color: color-mix(in srgb, var(--c-mist) 88%, transparent);
+}
+

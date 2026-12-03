@@ -45,7 +45,7 @@ export function RegisterForm({ next, prefill }: { next: string; prefill?: { name
       footer={
         <>
           Already have an account?{' '}
-          <Link href={`/account/login${withNext}`} className="font-medium text-bone underline-offset-4 hover:text-ember hover:underline">
+          <Link href={`/account/login${withNext}`} className="font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
             Sign in
           </Link>
         </>

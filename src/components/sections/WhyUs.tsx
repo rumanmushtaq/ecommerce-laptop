@@ -32,13 +32,13 @@ function Tile({
       whileHover={{ y: -4 }}
       className={`spotlight group relative flex flex-col overflow-hidden rounded-[28px] border border-transparent p-6 ${className}`}
       style={{
-        background: `radial-gradient(90% 70% at 100% 0%, ${tint}38, transparent 65%), linear-gradient(165deg, #18181a, #0d0d0e) padding-box, linear-gradient(150deg, ${tint}, rgba(255,255,255,0.05) 45%, ${tint}55) border-box`,
+        background: `radial-gradient(90% 70% at 100% 0%, ${tint}38, transparent 65%), linear-gradient(165deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(150deg, ${tint}, color-mix(in srgb, var(--c-fg) 5%, transparent) 45%, ${tint}55) border-box`,
       }}
     >
       <span aria-hidden className="holo-edge" />
       <div className="relative min-h-[150px] flex-1">{children}</div>
       <div className="relative mt-5 flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: `${tint}22`, color: tint }}>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: `${tint}22`, color: `color-mix(in srgb, ${tint}, var(--c-bone) var(--tint-mix))` }}>
           <Icon className="h-5 w-5" strokeWidth={1.7} />
         </span>
         <div>
@@ -59,14 +59,14 @@ function DeliveryMap({ reduce }: { reduce: boolean }) {
         <defs>
           <linearGradient id="route" x1="0" x2="1">
             <stop offset="0" stopColor="#ff7a1a" />
-            <stop offset="1" stopColor="#c9c9cf" />
+            <stop offset="1" style={{ stopColor: 'var(--c-ice)' }} />
           </linearGradient>
         </defs>
         {/* city grid dots */}
         {Array.from({ length: 70 }, (_, i) => (
-          <circle key={i} cx={20 + (i % 14) * 40} cy={18 + Math.floor(i / 14) * 32} r="1.4" fill="rgba(255,255,255,0.12)" />
+          <circle key={i} cx={20 + (i % 14) * 40} cy={18 + Math.floor(i / 14) * 32} r="1.4" fill="currentColor" fillOpacity={0.12} />
         ))}
-        <path d={path} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" strokeLinecap="round" />
+        <path d={path} fill="none" stroke="currentColor" strokeOpacity={0.08} strokeWidth="6" strokeLinecap="round" />
         <motion.path
           d={path}
           fill="none"
@@ -79,16 +79,16 @@ function DeliveryMap({ reduce }: { reduce: boolean }) {
           transition={{ duration: 2, ease: EASE }}
         />
         <circle cx="30" cy="120" r="7" fill="#ff7a1a" />
-        <circle cx="520" cy="96" r="9" fill="none" stroke="#c9c9cf" strokeWidth="2" />
-        <circle cx="520" cy="96" r="4" fill="#c9c9cf" />
+        <circle cx="520" cy="96" r="9" fill="none" strokeWidth="2" style={{ stroke: 'var(--c-ice)' }} />
+        <circle cx="520" cy="96" r="4" style={{ fill: 'var(--c-ice)' }} />
         {!reduce && (
-          <circle r="6" fill="#f5f3f0">
+          <circle r="6" style={{ fill: 'var(--c-bone)' }}>
             <animateMotion dur="4.5s" repeatCount="indefinite" path={path} />
           </circle>
         )}
       </svg>
       <div className="absolute left-0 top-0 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider">
-        <span className="rounded-full bg-ember/15 px-2.5 py-1 text-ember">Lab · dispatched 18:04</span>
+        <span className="rounded-full bg-ember/15 px-2.5 py-1 text-ember-fg">Lab · dispatched 18:04</span>
         <span className="rounded-full bg-ice/15 px-2.5 py-1 text-ice">Your door · in 48h</span>
       </div>
     </div>
@@ -106,7 +106,7 @@ function Chat() {
   return (
     <div className="flex h-full flex-col justify-end gap-2.5">
       <div className="mb-1 flex items-center gap-2">
-        <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-ember to-ice text-xs font-semibold text-ink">
+        <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-ember to-ice text-xs font-semibold text-night">
           SA
           <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-coal bg-emerald-400" />
         </span>
@@ -123,13 +123,13 @@ function Chat() {
           viewport={{ once: true }}
           transition={{ delay: 0.3 + i * 0.55, duration: 0.5, ease: EASE }}
           className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${
-            m.me ? 'self-end rounded-br-md bg-ember text-ink' : 'self-start rounded-bl-md border border-white/10 bg-white/[0.06] text-bone'
+            m.me ? 'self-end rounded-br-md bg-ember text-night' : 'self-start rounded-bl-md border border-fg/10 bg-fg/[0.06] text-bone'
           }`}
         >
           {m.text}
         </motion.div>
       ))}
-      <div className="flex w-14 items-center justify-center gap-1 self-start rounded-2xl rounded-bl-md bg-white/[0.06] py-2.5" aria-hidden>
+      <div className="flex w-14 items-center justify-center gap-1 self-start rounded-2xl rounded-bl-md bg-fg/[0.06] py-2.5" aria-hidden>
         {[0, 1, 2].map((d) => (
           <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-bone/60" style={{ animationDelay: `${d * 0.15}s` }} />
         ))}
@@ -164,10 +164,10 @@ export function WhyUs() {
 
         <Tile tint="#ffb35c" icon={BadgeCheck} title="Genuine, always" copy="Authorised stock only, serial-verified before it ships." delay={0.12}>
           <div className="relative grid h-full place-items-center">
-            <div className="relative w-full max-w-[210px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 font-mono text-[11px] text-bone/80">
+            <div className="relative w-full max-w-[210px] overflow-hidden rounded-xl border border-fg/10 bg-fg/[0.04] px-3 py-3 font-mono text-[11px] text-bone/80">
               <p className="text-mist">SERIAL</p>
               <p className="tracking-widest">NX-7Q4-29KD-11</p>
-              <p className="mt-2 flex items-center gap-1.5 text-emerald-400">
+              <p className="mt-2 flex items-center gap-1.5 text-ok">
                 <BadgeCheck className="h-3.5 w-3.5" /> Verified with maker
               </p>
               {!reduce && <span aria-hidden className="absolute inset-x-0 top-0 h-6 animate-[scan_2.6s_ease-in-out_infinite] bg-gradient-to-b from-plasma/40 to-transparent" />}
@@ -186,7 +186,7 @@ export function WhyUs() {
                   <textPath href="#seal-ring">Noctis care · Noctis care · Noctis care ·</textPath>
                 </text>
               </svg>
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-volt to-ember text-ink">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-volt to-ember text-night">
                 <span className="text-center font-semibold leading-none">
                   2<span className="block font-mono text-[9px] tracking-wider">YEARS</span>
                 </span>
@@ -204,14 +204,14 @@ export function WhyUs() {
                 whileInView={{ rotate: (i - 1) * 9, x: (i - 1) * 26 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.9, ease: EASE }}
-                className="absolute h-20 w-32 rounded-xl border border-white/15 p-2.5 shadow-xl"
+                className="absolute h-20 w-32 rounded-xl border border-fg/15 p-2.5 shadow-xl"
                 style={{ background: `linear-gradient(135deg, ${c}, ${c}55)`, zIndex: i }}
               >
                 <span className="block h-3 w-5 rounded-sm bg-white/60" />
-                <span className="mt-6 block font-mono text-[9px] tracking-widest text-ink/80">•••• 42{i}9</span>
+                <span className="mt-6 block font-mono text-[9px] tracking-widest text-night/80">•••• 42{i}9</span>
               </motion.div>
             ))}
-            <span className="absolute -bottom-1 right-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-ink/80 text-emerald-400 ring-1 ring-white/10">
+            <span className="absolute -bottom-1 right-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-ink/80 text-ok ring-1 ring-fg/10">
               <Lock className="h-4 w-4" />
             </span>
           </div>

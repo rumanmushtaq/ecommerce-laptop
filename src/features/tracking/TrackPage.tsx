@@ -91,14 +91,14 @@ export function TrackPage() {
 
       {loading ? (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_460px]" aria-busy="true" aria-label="Loading your order">
-          <div className="h-[30rem] animate-pulse rounded-[26px] bg-white/[0.04]" />
-          <div className="h-80 animate-pulse rounded-[26px] bg-white/[0.04]" />
+          <div className="h-[30rem] animate-pulse rounded-[26px] bg-fg/[0.04]" />
+          <div className="h-80 animate-pulse rounded-[26px] bg-fg/[0.04]" />
         </div>
       ) : query && track.data && !track.isError ? (
         <TrackingDetails view={track.data} phone={query.phone} />
       ) : !query && !rawNumber ? (
-        <div className="flex flex-col items-center rounded-[26px] border border-dashed border-white/10 px-6 py-14 text-center" data-testid="track-idle">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-mist">
+        <div className="flex flex-col items-center rounded-[26px] border border-dashed border-fg/10 px-6 py-14 text-center" data-testid="track-idle">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-fg/10 bg-fg/[0.03] text-mist">
             <PackageSearch className="h-6 w-6" />
           </span>
           <p className="mt-4 text-[15px] font-medium text-bone">Your order&apos;s journey shows here</p>

@@ -44,8 +44,9 @@ export function Gaming() {
   const skew = useVelocitySkew(10)
   const titleX = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['6%', '-6%'])
 
+  // Always a night scene: the RGB glow needs the dark, so this section keeps the dark theme on light pages too
   return (
-    <section id="gaming" ref={ref} className="relative overflow-hidden bg-black py-24 md:py-36" aria-label="Gaming laptops and PCs">
+    <section id="gaming" ref={ref} data-theme="dark" className="relative overflow-hidden bg-black py-24 text-bone md:py-36" aria-label="Gaming laptops and PCs">
       <div aria-hidden className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(50%_45%_at_70%_55%,rgba(255,77,31,0.28),transparent_70%),radial-gradient(40%_40%_at_20%_30%,rgba(245,158,11,0.22),transparent_70%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[55%] [perspective:500px]">

@@ -44,9 +44,9 @@ export function MagneticButton({ variant = 'primary', size = 'md', className = '
 
   const styles = {
     primary:
-      'bg-[linear-gradient(110deg,#ff7a1a,#ffb020_55%,#ff4d1f)] bg-[length:160%_100%] bg-left text-ink shadow-[0_10px_40px_-10px_rgba(255,122,26,0.8),0_0_0_1px_rgba(255,255,255,0.12)_inset] transition-[background-position,box-shadow] duration-500 hover:bg-right hover:shadow-[0_14px_50px_-8px_rgba(255,122,26,0.95)]',
-    ghost: 'glass text-bone hover:bg-white/10',
-    light: 'bg-bone text-ink hover:bg-white',
+      'bg-[linear-gradient(110deg,#ff7a1a,#ffb020_55%,#ff4d1f)] bg-[length:160%_100%] bg-left text-night shadow-[0_10px_40px_-10px_rgba(255,122,26,0.8),0_0_0_1px_rgba(255,255,255,0.12)_inset] transition-[background-position,box-shadow] duration-500 hover:bg-right hover:shadow-[0_14px_50px_-8px_rgba(255,122,26,0.95)]',
+    ghost: 'glass text-bone hover:bg-fg/10',
+    light: 'bg-bone text-ink hover:bg-bone-hi',
   }[variant]
   const sizes = size === 'lg' ? 'h-14 px-7 text-[0.95rem]' : 'h-11 px-5 text-sm'
 
@@ -208,7 +208,7 @@ export function Tilt({ children, className = '', max = 8 }: { children: ReactNod
   const ry = useSpring(useTransform(px, [0, 1], [-max, max]), { stiffness: 160, damping: 18 })
   const gx = useTransform(px, (v) => `${v * 100}%`)
   const gy = useTransform(py, (v) => `${v * 100}%`)
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, rgba(255,255,255,0.10), transparent 45%)`
+  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, color-mix(in srgb, var(--c-fg) 10%, transparent), transparent 45%)`
 
   return (
     <motion.div
@@ -245,7 +245,7 @@ export function Stars({ value, size = 14 }: { value: number; size?: number }) {
           key={i}
           width={size}
           height={size}
-          className={i < Math.round(value) ? 'fill-ember text-ember' : 'fill-white/10 text-white/10'}
+          className={i < Math.round(value) ? 'fill-ember text-ember-fg' : 'fill-fg/10 text-fg/10'}
           strokeWidth={0}
         />
       ))}
@@ -287,7 +287,7 @@ export function Logo({ className = '' }: { className?: string }) {
             <stop offset="1" stopColor="#ff7a1a" />
           </linearGradient>
         </defs>
-        <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="rgba(255,255,255,.14)" />
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" strokeOpacity={0.14} />
         <path d="M10 22V10l12 12V10" fill="none" stroke="url(#lg-n)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="text-[1.05rem] font-semibold tracking-[0.32em] max-[359px]:hidden">NOCTIS</span>

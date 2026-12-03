@@ -23,7 +23,7 @@ function CategoryList({ filters, facets, categories, onNavigate }: { filters: Sh
   const counts = new Map(facets?.categories.map((c) => [c.slug, c]))
   const go = (category?: string, subcategory?: string) => ({ ...filters, category, subcategory, specs: category === filters.category ? filters.specs : {}, page: 1 })
   const row = (active: boolean) =>
-    `flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors ${active ? 'bg-white/[0.07] text-bone' : 'text-bone/75 hover:bg-white/[0.04] hover:text-bone'}`
+    `flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors ${active ? 'bg-fg/[0.07] text-bone' : 'text-bone/75 hover:bg-fg/[0.04] hover:text-bone'}`
   return (
     <ul className="space-y-0.5">
       <li>
@@ -41,7 +41,7 @@ function CategoryList({ filters, facets, categories, onNavigate }: { filters: Sh
               <span className="font-mono text-[11px] tabular-nums text-mist">{fc ? fc.count : c.productCount}</span>
             </FilterLink>
             {active && c.subcategories.length > 1 && (
-              <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-white/[0.08] pl-2">
+              <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-fg/[0.08] pl-2">
                 {c.subcategories.map((s) => {
                   const subActive = filters.subcategory === s.slug
                   const count = fc?.subcategories.find((x) => x.slug === s.slug)?.count ?? s.productCount
@@ -70,7 +70,7 @@ function BrandList({ filters, facets, update }: { filters: ShopFilters; facets: 
   return (
     <>
       {brands.length > 8 && (
-        <label className="mb-2 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 focus-within:border-ember/60">
+        <label className="mb-2 flex items-center gap-2 rounded-xl border border-fg/10 bg-fg/[0.03] px-2.5 focus-within:border-ember/60 light:focus-within:border-ember-fg">
           <Search className="h-3.5 w-3.5 text-mist" aria-hidden />
           <span className="sr-only">Search brands</span>
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search brands" className="h-9 w-full bg-transparent text-sm outline-none placeholder:text-mist/60" />
@@ -168,13 +168,13 @@ export function FilterPanel({ filters, facets, facetsError, categories, api, onN
             const count = r ? facets?.ratings.find((x) => x.rating === r)?.count : undefined
             const on = filters.rating === r
             return (
-              <label key={r ?? 0} className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-white/[0.04] ${on ? 'text-bone' : 'text-bone/80'}`}>
+              <label key={r ?? 0} className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-fg/[0.04] ${on ? 'text-bone' : 'text-bone/80'}`}>
                 <input type="radio" name={ratingName} checked={on} onChange={() => update({ rating: r })} className="h-4 w-4 accent-[#ff7a1a]" />
                 <span className="flex flex-1 items-center gap-1">
                   {r ? (
                     <>
                       {r}
-                      <Star className="h-3.5 w-3.5 fill-ember text-ember" aria-hidden />
+                      <Star className="h-3.5 w-3.5 fill-ember text-ember-fg" aria-hidden />
                       <span>&amp; up</span>
                     </>
                   ) : (

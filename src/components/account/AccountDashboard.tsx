@@ -31,7 +31,7 @@ function Card({ title, icon, children, action, className = '', delay = 0 }: { ti
       <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-ember/40 to-transparent" />
       <div className="mb-6 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-3 text-lg font-medium tracking-tight">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-graphite to-ink text-ember">{icon}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-xl border border-fg/10 bg-gradient-to-br from-graphite to-ink text-ember-fg">{icon}</span>
           {title}
         </h2>
         {action}
@@ -43,7 +43,7 @@ function Card({ title, icon, children, action, className = '', delay = 0 }: { ti
 
 function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3.5 border-b border-white/[0.06] py-3.5 last:border-0">
+    <div className="flex gap-3.5 border-b border-fg/[0.06] py-3.5 last:border-0">
       <span className="mt-0.5 text-mist">{icon}</span>
       <div className="min-w-0 flex-1">
         <p className="eyebrow !text-[10px]">{label}</p>
@@ -117,7 +117,7 @@ function ProfileCard({ customer }: { customer: SessionCustomer }) {
             setSaved(false)
           }}
           data-cursor="hover"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-[13px] text-bone/80 transition-colors hover:border-white/20 hover:text-bone"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-fg/10 px-3.5 text-[13px] text-bone/80 transition-colors hover:border-fg/20 hover:text-bone"
         >
           {editing ? <X className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
           {editing ? 'Close' : 'Edit'}
@@ -144,11 +144,11 @@ function ProfileCard({ customer }: { customer: SessionCustomer }) {
               <span className="flex flex-wrap items-center gap-2">
                 <span data-testid="profile-email">{customer.email}</span>
                 {customer.emailVerified ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-ember/30 bg-ember/10 px-2 py-0.5 text-[11px] font-medium text-ember">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-ember/30 bg-ember/10 px-2 py-0.5 text-[11px] font-medium text-ember-fg">
                     <BadgeCheck className="h-3.5 w-3.5" /> Verified
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-mist">Not verified</span>
+                  <span className="inline-flex items-center rounded-full border border-fg/10 bg-fg/[0.04] px-2 py-0.5 text-[11px] text-mist">Not verified</span>
                 )}
               </span>
               {!customer.emailVerified && (
@@ -158,7 +158,7 @@ function ProfileCard({ customer }: { customer: SessionCustomer }) {
                     onClick={() => resend.mutate()}
                     disabled={resend.isPending || resend.isSuccess}
                     data-cursor="hover"
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-white/[0.06] px-4 text-[13px] font-medium text-bone transition-colors hover:bg-white/10 disabled:opacity-60"
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-fg/[0.06] px-4 text-[13px] font-medium text-bone transition-colors hover:bg-fg/10 disabled:opacity-60"
                   >
                     {resend.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     {resend.isSuccess ? 'Link sent' : 'Resend verification'}
@@ -234,10 +234,10 @@ function OrdersCard() {
 function Skeleton() {
   return (
     <div className="mx-auto w-full max-w-[1100px] space-y-8" aria-busy="true" aria-label="Loading your account">
-      <div className="h-24 w-72 animate-pulse rounded-3xl bg-white/[0.04]" />
+      <div className="h-24 w-72 animate-pulse rounded-3xl bg-fg/[0.04]" />
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="h-80 animate-pulse rounded-[26px] bg-white/[0.04]" />
-        <div className="h-80 animate-pulse rounded-[26px] bg-white/[0.04]" />
+        <div className="h-80 animate-pulse rounded-[26px] bg-fg/[0.04]" />
+        <div className="h-80 animate-pulse rounded-[26px] bg-fg/[0.04]" />
       </div>
     </div>
   )
@@ -264,7 +264,7 @@ export function AccountDashboard() {
     if (me.isError && !(isApiError(me.error) && me.error.status === 401)) {
       return (
         <div className="glass rise-in mx-auto w-full max-w-[480px] rounded-[28px] p-7 sm:p-9" data-testid="account-unavailable">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-bone/80">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-fg/10 bg-fg/[0.04] text-bone/80">
             <CloudOff className="h-6 w-6" />
           </span>
           <h1 className="mt-6 text-[2rem] font-medium leading-tight tracking-[-0.04em]">

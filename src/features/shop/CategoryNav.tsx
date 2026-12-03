@@ -40,7 +40,7 @@ export function CategoryNav({
                   to={{ ...filters, category: c.slug, subcategory: undefined, specs: {}, page: 1 }}
                   onNavigate={onNavigate}
                   data-testid={`category-tile-${c.slug}`}
-                  className="group relative flex h-[118px] overflow-hidden rounded-[22px] border border-white/[0.08] bg-[radial-gradient(120%_120%_at_100%_0%,rgba(255,122,26,0.28),transparent_55%),linear-gradient(160deg,#1c1c1f,#0f0f10)] p-4 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-ember/40"
+                  className="group relative flex h-[118px] overflow-hidden rounded-[22px] border border-fg/[0.08] bg-[radial-gradient(120%_120%_at_100%_0%,rgba(255,122,26,0.28),transparent_55%),linear-gradient(160deg,var(--card-top),var(--card-bot))] p-4 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-ember/40"
                 >
                   <span className="relative z-10 flex flex-col justify-between">
                     <span className="text-base font-medium tracking-tight">{c.name}</span>
@@ -55,10 +55,10 @@ export function CategoryNav({
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="pointer-events-none absolute -right-4 bottom-[-12%] h-[105%] w-[62%] object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.5)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
+                      className="pointer-events-none absolute -right-4 bottom-[-12%] h-[105%] w-[62%] object-contain drop-shadow-[0_14px_18px_color-mix(in_srgb,var(--shade)_50%,transparent)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
                     />
                   )}
-                  <ArrowUpRight className="absolute right-3 top-3 h-4 w-4 text-mist transition-colors group-hover:text-ember" aria-hidden />
+                  <ArrowUpRight className="absolute right-3 top-3 h-4 w-4 text-mist transition-colors group-hover:text-ember-fg" aria-hidden />
                 </FilterLink>
               </li>
             )
@@ -73,7 +73,7 @@ export function CategoryNav({
   const fc = counts.get(cat.slug)
   const pill = (active: boolean) =>
     `inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors ${
-      active ? 'border-ember/60 bg-ember/15 text-bone' : 'border-white/10 text-bone/75 hover:border-white/25 hover:text-bone'
+      active ? 'border-ember/60 bg-ember/15 text-bone' : 'border-fg/10 text-bone/75 hover:border-fg/25 hover:text-bone'
     }`
   return (
     <nav aria-label={`${cat.name} types`} className="-mx-4 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">

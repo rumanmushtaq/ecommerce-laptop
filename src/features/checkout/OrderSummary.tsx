@@ -46,7 +46,7 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
         <button
           type="button"
           onClick={() => open('cart')}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-[13px] text-bone/80 transition-colors hover:border-white/20 hover:text-bone"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-fg/10 px-3.5 text-[13px] text-bone/80 transition-colors hover:border-fg/20 hover:text-bone"
           data-cursor="hover"
         >
           <Pencil className="h-3.5 w-3.5" /> Edit bag
@@ -59,7 +59,7 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
           items={items.map((i) => ({
             ...i,
             note: stockNotes[i.key] ? (
-              <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-[#ff9a6b]" data-testid="summary-line-note">
+              <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-danger" data-testid="summary-line-note">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                 {stockNotes[i.key]}
               </p>
@@ -68,11 +68,11 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
         />
       </div>
 
-      <div className="mt-6 border-t border-white/[0.07] pt-5">
+      <div className="mt-6 border-t border-fg/[0.07] pt-5">
         {appliedPromo && quote?.promo ? (
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-ember/25 bg-ember/[0.07] px-4 py-3" data-testid="promo-applied">
             <span className="flex min-w-0 items-center gap-2.5 text-[13.5px]">
-              <Tag className="h-4 w-4 shrink-0 text-ember" />
+              <Tag className="h-4 w-4 shrink-0 text-ember-fg" />
               <span className="min-w-0">
                 <span className="font-mono font-medium text-bone">{quote.promo.code}</span>
                 <span className="block truncate text-[12px] text-mist">{quote.promo.description}</span>
@@ -82,7 +82,7 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
               type="button"
               onClick={onRemovePromo}
               aria-label={`Remove promo code ${quote.promo.code}`}
-              className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12.5px] text-bone/80 transition-colors hover:bg-white/[0.06] hover:text-bone"
+              className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12.5px] text-bone/80 transition-colors hover:bg-fg/[0.06] hover:text-bone"
             >
               <X className="h-3.5 w-3.5" /> Remove
             </button>
@@ -104,7 +104,7 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
               type="button"
               onClick={onApplyPromo}
               disabled={applyingPromo}
-              className="mt-[29px] inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl border border-white/12 bg-white/[0.05] px-4 text-[14px] font-medium text-bone transition-colors hover:bg-white/10 disabled:opacity-60"
+              className="mt-[29px] inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl border border-fg/12 bg-fg/[0.05] px-4 text-[14px] font-medium text-bone transition-colors hover:bg-fg/10 disabled:opacity-60"
               data-cursor="hover"
             >
               {applyingPromo && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -114,9 +114,9 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
         )}
       </div>
 
-      <div className="mt-6 border-t border-white/[0.07] pt-5">
+      <div className="mt-6 border-t border-fg/[0.07] pt-5">
         {quoteError ? (
-          <div role="alert" data-testid="quote-error" className="rounded-2xl border border-[#ff7a59]/25 bg-[#ff7a59]/[0.07] p-4 text-[13.5px] text-[#ffc2a8]">
+          <div role="alert" data-testid="quote-error" className="rounded-2xl border border-danger-line/25 bg-danger-line/[0.07] p-4 text-[13.5px] text-danger-soft">
             <p>We couldn&apos;t confirm today&apos;s prices. {quoteError}</p>
             <button type="button" onClick={onRetry} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-bone underline-offset-4 hover:underline">
               <RotateCw className="h-3.5 w-3.5" /> Try again
@@ -128,19 +128,19 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
             {quote.discount > 0 && <TotalRow label={quote.promo ? `Discount (${quote.promo.code})` : 'Discount'} value={`−${formatPKR(quote.discount)}`} testId="summary-discount" />}
             <TotalRow label="Delivery" value={quote.shippingFee === 0 ? 'Free' : formatPKR(quote.shippingFee)} testId="summary-shipping" />
             {quote.freeShippingGap > 0 && (
-              <p className="flex items-center gap-2 rounded-xl bg-white/[0.03] px-3 py-2 text-[12.5px] text-mist" data-testid="free-delivery-hint">
-                <Truck className="h-3.5 w-3.5 shrink-0 text-ember" />
+              <p className="flex items-center gap-2 rounded-xl bg-fg/[0.03] px-3 py-2 text-[12.5px] text-mist" data-testid="free-delivery-hint">
+                <Truck className="h-3.5 w-3.5 shrink-0 text-ember-fg" />
                 Add {formatPKR(quote.freeShippingGap)} more for free delivery.
               </p>
             )}
-            <div className="my-1 h-px bg-white/[0.07]" />
+            <div className="my-1 h-px bg-fg/[0.07]" />
             <TotalRow label="Pay on delivery" value={formatPKR(quote.total)} testId="summary-total" strong />
           </dl>
         ) : (
           <div className="space-y-3" aria-label="Confirming prices">
-            <div className="h-4 w-full animate-pulse rounded bg-white/[0.05]" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-white/[0.05]" />
-            <div className="h-6 w-full animate-pulse rounded bg-white/[0.06]" />
+            <div className="h-4 w-full animate-pulse rounded bg-fg/[0.05]" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-fg/[0.05]" />
+            <div className="h-6 w-full animate-pulse rounded bg-fg/[0.06]" />
           </div>
         )}
       </div>

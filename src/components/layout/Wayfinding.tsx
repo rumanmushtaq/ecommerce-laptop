@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { bagCount, bagSubtotal, useBag } from '../../features/bag/store'
 import { scrollToId } from '../../lib/hooks'
 import { useStore } from '../../lib/store'
+import { useResolvedTheme } from '../../lib/theme'
 import { formatPKR } from '../../shared'
 import { EASE } from '../ui/primitives'
 
@@ -33,6 +34,7 @@ function usePastHero() {
 export function SectionRail() {
   const visible = usePastHero()
   const [active, setActive] = useState<string>('collections')
+  const idle = useResolvedTheme() === 'light' ? 'rgba(23,21,18,0.25)' : 'rgba(245,243,240,0.25)'
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -70,7 +72,7 @@ export function SectionRail() {
                 </span>
                 <motion.span
                   className="block h-px rounded-full"
-                  animate={{ width: on ? 28 : 12, backgroundColor: on ? '#ff7a1a' : 'rgba(245,243,240,0.25)' }}
+                  animate={{ width: on ? 28 : 12, backgroundColor: on ? '#ff7a1a' : idle }}
                   transition={{ duration: 0.5, ease: EASE }}
                 />
               </button>
@@ -97,12 +99,12 @@ export function MobileShopBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-ink/80 p-1.5 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-full border border-fg/10 bg-ink/80 p-1.5 shadow-[0_20px_60px_-10px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-xl lg:hidden"
         >
-          <button onClick={() => open('search')} aria-label="Search laptops" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[0.06]">
+          <button onClick={() => open('search')} aria-label="Search laptops" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-fg/[0.06]">
             <Search className="h-[18px] w-[18px]" />
           </button>
-          <Link href="/shop" className="grid h-11 flex-1 place-items-center rounded-full bg-ember text-sm font-medium text-ink">
+          <Link href="/shop" className="grid h-11 flex-1 place-items-center rounded-full bg-ember text-sm font-medium text-night">
             Shop laptops
           </Link>
           <motion.button
@@ -111,7 +113,7 @@ export function MobileShopBar() {
             transition={{ duration: 0.45 }}
             onClick={() => open('cart')}
             aria-label={`Bag, ${count} items`}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/[0.06] px-4 text-sm"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-fg/[0.06] px-4 text-sm"
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
             {count > 0 ? <span className="font-mono text-xs">{formatPKR(subtotal)}</span> : <span className="text-xs text-mist">Bag</span>}

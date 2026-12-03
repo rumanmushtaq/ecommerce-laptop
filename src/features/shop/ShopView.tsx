@@ -31,7 +31,7 @@ export function shopNames(f: Pick<ShopFilters, 'category' | 'subcategory'>, cate
 
 function SortSelect({ value, onChange }: { value: ShopSort; onChange: (s: ShopSort) => void }) {
   return (
-    <label className="relative flex h-11 shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] pl-4 pr-8 text-sm focus-within:border-ember/60">
+    <label className="relative flex h-11 shrink-0 items-center gap-2 rounded-full border border-fg/10 bg-fg/[0.04] pl-4 pr-8 text-sm focus-within:border-ember/60 light:focus-within:border-ember-fg">
       <span className="text-mist max-sm:sr-only">Sort by</span>
       <select value={value} onChange={(e) => onChange(e.target.value as ShopSort)} className="h-full max-w-[9.5rem] cursor-pointer appearance-none bg-transparent text-bone outline-none sm:max-w-none">
         {SHOP_SORTS.map((s) => (
@@ -194,11 +194,11 @@ export function ShopView({ initial }: { initial: ShopInitialData | null }) {
               aria-haspopup="dialog"
               aria-expanded={drawerOpen}
               data-testid="open-filters"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-sm text-bone hover:bg-white/10 lg:hidden"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-fg/15 px-4 text-sm text-bone hover:bg-fg/10 lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden />
               Filters
-              {filterCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ember px-1 font-mono text-[10px] font-semibold text-ink">{filterCount}</span>}
+              {filterCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ember px-1 font-mono text-[10px] font-semibold text-night">{filterCount}</span>}
             </button>
             <ActiveFilters filters={filters} facets={facets.data} onRemove={(patch) => update(patch)} onClearAll={clearAll} />
           </div>

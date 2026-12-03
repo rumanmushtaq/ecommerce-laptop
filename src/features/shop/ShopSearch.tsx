@@ -49,7 +49,7 @@ export function ShopSearch({ q, update }: { q?: string; update: (patch: FilterUp
 
   return (
     <div className="relative w-full" role="search">
-      <div className="flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] pl-4 pr-1.5 transition-colors focus-within:border-ember/60 focus-within:bg-white/[0.06]">
+      <div className="flex h-11 items-center gap-2 rounded-full border border-fg/10 bg-fg/[0.04] pl-4 pr-1.5 transition-colors focus-within:border-ember/60 light:focus-within:border-ember-fg focus-within:bg-fg/[0.06]">
         <Search className="h-4 w-4 shrink-0 text-mist" aria-hidden />
         <input
           ref={input}
@@ -85,7 +85,7 @@ export function ShopSearch({ q, update }: { q?: string; update: (patch: FilterUp
               if (q) update({ q: undefined })
               input.current?.focus()
             }}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-mist hover:bg-white/10 hover:text-bone"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-mist hover:bg-fg/10 hover:text-bone"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>

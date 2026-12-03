@@ -9,7 +9,7 @@ const perks = [
 
 /** Serif italic ember accent word, like the landing page headlines. */
 export function Accent({ children }: { children: ReactNode }) {
-  return <span className="font-serif font-normal italic tracking-[-0.01em] text-ember">{children}</span>
+  return <span className="font-serif font-normal italic tracking-[-0.01em] text-ember-fg">{children}</span>
 }
 
 /**
@@ -44,7 +44,7 @@ export function AuthScreen({
         <ul className="mt-12 space-y-6">
           {perks.map((p, i) => (
             <li key={p.title} className="rise-in flex gap-4" style={{ animationDelay: `${0.25 + i * 0.08}s` }}>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-graphite to-ink text-ember">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-fg/10 bg-gradient-to-br from-graphite to-ink text-ember-fg">
                 <p.icon className="h-5 w-5" />
               </span>
               <span>
@@ -57,7 +57,7 @@ export function AuthScreen({
       </aside>
 
       <section
-        className="glass rise-in relative mx-auto w-full max-w-[480px] overflow-hidden rounded-[28px] p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)] sm:p-9 lg:mx-0 lg:justify-self-end"
+        className="glass rise-in relative mx-auto w-full max-w-[480px] overflow-hidden rounded-[28px] p-6 shadow-[0_40px_120px_-40px_color-mix(in_srgb,var(--shade)_95%,transparent)] sm:p-9 lg:mx-0 lg:justify-self-end"
         style={{ animationDelay: '0.08s' }}
       >
         {/* ember glow bleeding in from the top corner */}
@@ -71,7 +71,7 @@ export function AuthScreen({
           <h1 className="text-[clamp(2rem,6vw,2.7rem)] font-medium leading-[1.02] tracking-[-0.04em]">{title}</h1>
           {subtitle && <p className="mt-3 text-[15px] leading-relaxed text-mist">{subtitle}</p>}
           <div className="mt-8">{children}</div>
-          {footer && <div className="mt-7 border-t border-white/[0.07] pt-6 text-center text-sm text-mist">{footer}</div>}
+          {footer && <div className="mt-7 border-t border-fg/[0.07] pt-6 text-center text-sm text-mist">{footer}</div>}
         </div>
       </section>
     </div>

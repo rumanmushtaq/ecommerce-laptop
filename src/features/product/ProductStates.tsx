@@ -1,10 +1,10 @@
 import { ArrowLeft, CloudOff, SearchX } from 'lucide-react'
 import Link from 'next/link'
 
-function Panel({ icon, title, body, children, testId }: { icon: React.ReactNode; title: string; body: string; children: React.ReactNode; testId: string }) {
+export function Panel({ icon, title, body, children, testId }: { icon: React.ReactNode; title: string; body: string; children: React.ReactNode; testId: string }) {
   return (
     <div className="mx-auto flex min-h-[80svh] max-w-[620px] flex-col items-center justify-center section-pad pb-20 pt-32 text-center" data-testid={testId}>
-      <div className="grid h-16 w-16 place-items-center rounded-full border border-white/10 text-mist">{icon}</div>
+      <div className="grid h-16 w-16 place-items-center rounded-full border border-fg/10 text-mist">{icon}</div>
       <h1 className="mt-6 font-serif text-[clamp(2.2rem,5vw,3.4rem)] italic leading-tight">{title}</h1>
       <p className="mt-3 max-w-[440px] leading-relaxed text-mist">{body}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>
@@ -12,8 +12,8 @@ function Panel({ icon, title, body, children, testId }: { icon: React.ReactNode;
   )
 }
 
-const primary = 'inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 text-sm font-medium text-ink transition-colors hover:bg-ember-soft'
-const ghost = 'inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm text-bone/85 transition-colors hover:bg-white/5'
+export const primary = 'inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 text-sm font-medium text-night transition-colors hover:bg-ember-hi'
+export const ghost = 'inline-flex h-12 items-center gap-2 rounded-full border border-fg/15 px-6 text-sm text-bone/85 transition-colors hover:bg-fg/5'
 
 /** 404: the product doesn't exist or isn't for sale any more. */
 export function ProductNotFound() {

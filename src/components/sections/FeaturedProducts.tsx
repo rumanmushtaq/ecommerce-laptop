@@ -25,7 +25,7 @@ function WishButton({ product }: { product: Product }) {
       whileTap={{ scale: 0.8 }}
       aria-pressed={on}
       aria-label={on ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-      className="relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-ink/40 backdrop-blur transition-colors hover:border-white/25"
+      className="relative grid h-10 w-10 place-items-center rounded-full border border-fg/10 bg-ink/40 backdrop-blur transition-colors hover:border-fg/25"
       data-cursor="hover"
     >
       <motion.span key={String(on)} initial={{ scale: on ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 14 }}>
@@ -78,7 +78,7 @@ export function AddButton({ product, compact = false, config }: { product: Produ
       aria-label={`Add ${product.brand} ${product.name} to bag`}
       data-cursor="hover"
       className={`relative flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full text-sm font-medium transition-colors ${
-        state === 'done' ? 'bg-emerald-400 text-ink' : 'bg-bone text-ink hover:bg-ember'
+        state === 'done' ? 'bg-emerald-400 text-night' : 'bg-bone text-ink hover:bg-ember hover:text-night'
       } ${compact ? 'w-11' : 'px-5'}`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -111,7 +111,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
           feature ? 'md:grid md:grid-cols-[1.25fr_1fr] md:gap-6' : ''
         }`}
         style={{
-          background: `linear-gradient(180deg, #1a1a1c, #0e0e0f) padding-box, linear-gradient(150deg, ${p.glow}, rgba(255,255,255,0.06) 42%, ${p.glow}66) border-box`,
+          background: `linear-gradient(180deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(150deg, ${p.glow}, color-mix(in srgb, var(--c-fg) 6%, transparent) 42%, ${p.glow}66) border-box`,
           boxShadow: `0 30px 80px -50px ${p.glow}`,
         }}
       >
@@ -121,7 +121,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
         <div
           className={`relative rounded-[22px] p-3.5 ${feature ? 'md:row-span-2 md:min-h-[460px]' : ''}`}
           style={{
-            background: `radial-gradient(120% 80% at 50% -5%, ${p.glow}f2 0%, ${p.glow}80 34%, transparent 70%), linear-gradient(175deg, ${p.glow}55, #1a1a1c 82%)`,
+            background: `radial-gradient(120% 80% at 50% -5%, ${p.glow}f2 0%, ${p.glow}80 34%, transparent 70%), linear-gradient(175deg, ${p.glow}55, var(--card-top) 82%)`,
           }}
         >
           {/* studio texture (clipped to the stage): dot grid + soft highlight + hover light sweep */}
@@ -133,7 +133,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
           <div className="relative z-40 flex items-start justify-between">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-black/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">{p.brand}</span>
-              {p.badge && <span className="rounded-full bg-white px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
+              {p.badge && <span className="rounded-full bg-bone px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
             </div>
             <span className={feature ? 'md:hidden' : ''}>
               <WishButton product={p} />
@@ -147,7 +147,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
             {/* floor shadow: tightens and fades as the laptop lifts off its stage */}
             <div
               aria-hidden
-              className="absolute inset-x-[18%] bottom-[8%] h-[11%] rounded-[50%] bg-black/55 blur-xl transition-all duration-700 ease-out group-hover:inset-x-[26%] group-hover:opacity-60"
+              className="absolute inset-x-[18%] bottom-[8%] h-[11%] rounded-[50%] bg-[color-mix(in_srgb,var(--shade)_55%,transparent)] blur-xl transition-all duration-700 ease-out group-hover:inset-x-[26%] group-hover:opacity-60"
             />
             <button
               onClick={() => openQuick(p.id)}
@@ -161,11 +161,11 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
                   alt={`${p.brand} ${p.name}`}
                   className="h-full w-full"
                   sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 92vw"
-                  imgClassName="drop-shadow-[0_22px_28px_rgba(0,0,0,0.45)] transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-5 group-hover:scale-[1.07] group-hover:-rotate-1"
+                  imgClassName="drop-shadow-[0_22px_28px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-5 group-hover:scale-[1.07] group-hover:-rotate-1"
                 />
               </motion.div>
               <span className="glass absolute bottom-2 left-1/2 flex -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 max-md:translate-y-0 max-md:opacity-100">
-                <Rotate3d className="h-3.5 w-3.5 text-ember" /> View in 3D
+                <Rotate3d className="h-3.5 w-3.5 text-ember-fg" /> View in 3D
               </span>
             </button>
           </div>
@@ -175,12 +175,12 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
         <div className={`relative flex flex-1 flex-col px-2.5 pb-2 ${feature ? 'pt-4 md:pt-2' : 'pt-4'}`}>
           {feature && (
             <div className="relative z-30 mb-4 hidden items-center justify-between md:flex">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ember">Editor’s pick</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ember-fg">Editor’s pick</span>
               <WishButton product={p} />
             </div>
           )}
           <h3 className={`font-medium leading-tight tracking-[-0.02em] ${feature ? 'text-[1.9rem]' : 'text-xl'}`}>
-            <Link href={productHref(p.id)} prefetch={false} className="relative z-30 transition-colors hover:text-ember" data-testid="landing-product-link">
+            <Link href={productHref(p.id)} prefetch={false} className="relative z-30 transition-colors hover:text-ember-fg" data-testid="landing-product-link">
               {p.name}
             </Link>
           </h3>
@@ -196,7 +196,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
             </span>
           </div>
 
-          <dl className={`mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.06] ${feature ? '' : 'text-[11px]'}`}>
+          <dl className={`mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/[0.06] bg-fg/[0.06] ${feature ? '' : 'text-[11px]'}`}>
             {p.specs.map((s) => (
               <div key={s.label} className="bg-coal px-3 py-2.5">
                 <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist">{s.label}</dt>
@@ -207,7 +207,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
 
           <div className="mt-auto flex items-end justify-between gap-3 pt-6">
             <div>
-              {save > 0 && <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-ember">Save {formatPrice(save)}</p>}
+              {save > 0 && <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-ember-fg">Save {formatPrice(save)}</p>}
               <p className="flex items-baseline gap-2">
                 <span className="text-2xl font-medium tracking-tight">{formatPrice(p.price)}</span>
                 {p.compareAt && <span className="text-sm text-mist line-through">{formatPrice(p.compareAt)}</span>}
@@ -237,13 +237,13 @@ export function FeaturedProducts() {
     <section id="products" className="relative mx-auto max-w-[1520px] scroll-mt-20 section-pad py-24 md:py-32">
       <SectionIntro
         eyebrow="02 — Featured laptops"
-        title={[{ text: 'The 2026' }, { text: 'edit.', className: 'font-serif italic font-normal text-ember' }]}
+        title={[{ text: 'The 2026' }, { text: 'edit.', className: 'font-serif italic font-normal text-ember-fg' }]}
         aside={`Laptops, desktops, displays and the gear around them — every piece one we would buy ourselves. Every price includes ${included}.`}
       />
 
       <LayoutGroup>
         <div className="no-scrollbar -mx-4 mt-10 flex gap-1 overflow-x-auto px-4 md:mx-0 md:px-0" role="tablist" aria-label="Filter by category">
-          <div className="flex gap-1 rounded-full border border-white/[0.07] bg-white/[0.02] p-1">
+          <div className="flex gap-1 rounded-full border border-fg/[0.07] bg-fg/[0.02] p-1">
             {tabs.map((t) => (
               <button
                 key={t.id}

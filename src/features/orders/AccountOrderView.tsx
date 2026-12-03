@@ -19,7 +19,7 @@ export function AccountOrderView({ number }: { number: string }) {
     const missing = isApiError(order.error) && order.error.status === 404
     body = (
       <div className="glass mx-auto max-w-[520px] rounded-[28px] p-8 text-center" data-testid={missing ? 'account-order-not-found' : 'account-order-unavailable'} role="status">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-bone/80">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-fg/10 bg-fg/[0.04] text-bone/80">
           {missing ? <SearchX className="h-6 w-6" /> : <CloudOff className="h-6 w-6" />}
         </span>
         <h1 className="mt-5 text-[1.6rem] font-medium tracking-tight">{missing ? 'Order not found' : 'Taking a breather'}</h1>
@@ -36,8 +36,8 @@ export function AccountOrderView({ number }: { number: string }) {
   } else if (!order.data) {
     body = (
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_460px]" aria-busy="true" aria-label="Loading your order">
-        <div className="h-[30rem] animate-pulse rounded-[26px] bg-white/[0.04]" />
-        <div className="h-80 animate-pulse rounded-[26px] bg-white/[0.04]" />
+        <div className="h-[30rem] animate-pulse rounded-[26px] bg-fg/[0.04]" />
+        <div className="h-80 animate-pulse rounded-[26px] bg-fg/[0.04]" />
       </div>
     )
   } else {

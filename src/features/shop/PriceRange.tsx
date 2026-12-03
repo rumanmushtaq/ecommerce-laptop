@@ -74,7 +74,7 @@ export function PriceRange({
       </div>
       {bounds && highBound > lowBound && (
         <div className="relative mx-2 mt-5 h-5">
-          <div aria-hidden className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/10" />
+          <div aria-hidden className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-fg/10" />
           <div aria-hidden className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-gradient-to-r from-ember to-peach" style={{ left: `${pct(loVal)}%`, right: `${100 - pct(hiVal)}%` }} />
           <input
             type="range"

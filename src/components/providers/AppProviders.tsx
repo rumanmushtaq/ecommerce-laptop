@@ -3,9 +3,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
 import type { SiteContentMap } from '../../shared/schemas/content'
+import { useThemeSync } from '../../lib/theme'
 import { SiteContentProvider } from './SiteContent'
 
 export function AppProviders({ content, children }: { content: SiteContentMap; children: ReactNode }) {
+  useThemeSync()
   // One client per browser tab (and per server render), never shared between visitors
   const [client] = useState(
     () =>

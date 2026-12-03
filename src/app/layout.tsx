@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { AppProviders } from '../components/providers/AppProviders'
 import { getSiteContent } from '../lib/site-content'
+import { THEME_COLOR, THEME_SCRIPT } from '../lib/theme-script'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
 }
 
+// theme-color is rendered in <head> below so the theme script can set it per theme before paint
 export const viewport: Viewport = {
-  themeColor: '#0a0a0b',
+  colorScheme: 'dark light',
 }
 
 // Site content (announcement, hero, deal, reviews, delivery fees) is admin-edited: re-read at most every 60 s, or at once
@@ -27,12 +29,13 @@ export const revalidate = 60
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getSiteContent()
   return (
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
-      style={{ backgroundColor: '#0a0a0b', colorScheme: 'dark' }}
-    >
-      <body style={{ backgroundColor: '#0a0a0b', color: '#f5f3f0' }}>
+    // The head script sets data-theme + color-scheme on <html> before hydration: React must not "fix" them back
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content={THEME_COLOR.dark} suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
         <AppProviders content={content}>{children}</AppProviders>
       </body>
     </html>

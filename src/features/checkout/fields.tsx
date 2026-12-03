@@ -14,7 +14,7 @@ interface Props<TIn extends FieldValues, TOut> {
   disabled?: boolean
 }
 
-const borderFor = (error: boolean) => (error ? 'border-[#ff7a59]/60' : 'border-white/10 hover:border-white/20 focus:border-ember/70')
+const borderFor = (error: boolean) => (error ? 'border-danger-line/60' : 'border-fg/10 hover:border-fg/20 focus:border-ember/70 light:focus:border-ember-fg')
 
 /** A native select (best on phones) bound through a Controller, styled like the account text fields. */
 export function SelectField<TIn extends FieldValues, TOut>({

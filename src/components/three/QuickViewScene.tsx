@@ -3,6 +3,7 @@ import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { useRef } from 'react'
 import { Group, MathUtils } from 'three'
 import { framing, ProductModel, type ModelKind } from './ProductModel'
+import { useResolvedTheme } from '../../lib/theme'
 import { StudioLights } from './StudioLights'
 
 function Model({ model, variant, body, reduced }: { model: ModelKind; variant: string; body: string; reduced: boolean }) {
@@ -44,11 +45,13 @@ export default function QuickViewScene({
 }) {
   const f = framing[model]
   const dist = Math.hypot(...f.cam)
+  // The canvas is transparent: on a light dialog a softer, warm contact shadow reads as a real floor shadow
+  const light = useResolvedTheme() === 'light'
   return (
     <Canvas dpr={[1, 1.5]} camera={{ position: f.cam, fov: 30 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady?.()}>
       <StudioLights mood={model === 'tower' || model === 'keyboard' ? 'neon' : 'brand'} />
       <Model model={model} variant={variant} body={body} reduced={reduced} />
-      <ContactShadows position={[0, model === 'laptop' ? -0.32 : 0, 0]} opacity={0.65} scale={dist * 1.3} blur={2.6} far={2.5} resolution={256} />
+      <ContactShadows position={[0, model === 'laptop' ? -0.32 : 0, 0]} opacity={light ? 0.42 : 0.65} color={light ? '#3d2a18' : '#000000'} scale={dist * 1.3} blur={2.6} far={2.5} resolution={256} />
       <OrbitControls
         enablePan={false}
         enableDamping

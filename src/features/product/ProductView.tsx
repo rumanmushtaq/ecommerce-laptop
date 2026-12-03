@@ -67,7 +67,7 @@ function PriceBlock({ v, big = true }: { v: StoreVariant | null; big?: boolean }
         )}
       </p>
       {big && save > 0 && (
-        <p className="mt-2 inline-flex rounded-full bg-ember/12 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ember" data-testid="product-savings">
+        <p className="mt-2 inline-flex rounded-full bg-ember/12 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ember-fg" data-testid="product-savings">
           Save {formatPKR(save)} · {Math.round((save / v.compareAtPrice!) * 100)}% off
         </p>
       )}
@@ -91,7 +91,7 @@ function StockLine({ v }: { v: StoreVariant | null }) {
 function QuantityStepper({ value, max, onChange, compact = false }: { value: number; max: number; onChange: (n: number) => void; compact?: boolean }) {
   const disabled = max === 0
   return (
-    <div className={`flex items-center rounded-full border border-white/10 ${compact ? 'h-11' : 'h-14'}`} role="group" aria-label="Quantity">
+    <div className={`flex items-center rounded-full border border-fg/10 ${compact ? 'h-11' : 'h-14'}`} role="group" aria-label="Quantity">
       <button type="button" onClick={() => onChange(value - 1)} disabled={disabled || value <= 1} aria-label="Decrease quantity" className="grid h-full w-11 place-items-center text-mist hover:text-bone disabled:opacity-30">
         <Minus className="h-4 w-4" />
       </button>
@@ -196,7 +196,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
           className="min-w-0"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={brandHref(p.brand.slug)} className="rounded-full bg-white/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/85 hover:text-ember">
+            <Link href={brandHref(p.brand.slug)} className="rounded-full bg-fg/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/85 hover:text-ember-fg">
               {p.brand.name}
             </Link>
             {p.badge && <span className="rounded-full bg-bone px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
@@ -238,8 +238,8 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
                         if (next) selectVariant(next)
                       }}
                       title={state === 'unavailable' ? 'Not available with your other choices' : state === 'soldout' ? 'Sold out' : undefined}
-                      className={`relative h-11 rounded-full border px-4 text-sm transition-colors disabled:cursor-not-allowed disabled:border-white/[0.05] disabled:text-mist/40 disabled:line-through ${
-                        state === 'selected' ? 'border-ember bg-ember/10 text-bone' : 'border-white/10 text-bone/80 hover:border-white/25'
+                      className={`relative h-11 rounded-full border px-4 text-sm transition-colors disabled:cursor-not-allowed disabled:border-fg/[0.05] disabled:text-mist/40 disabled:line-through ${
+                        state === 'selected' ? 'border-ember bg-ember/10 text-bone' : 'border-fg/10 text-bone/80 hover:border-fg/25'
                       } ${state === 'soldout' ? 'text-mist' : ''}`}
                       data-testid={`option-${g.key}`}
                       data-state={state}
@@ -262,7 +262,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
             <button
               type="submit"
               disabled={soldOut}
-              className="flex h-14 min-w-[180px] flex-1 items-center justify-center gap-2 rounded-full bg-ember font-medium text-ink transition-colors hover:bg-ember-soft disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-mist"
+              className="flex h-14 min-w-[180px] flex-1 items-center justify-center gap-2 rounded-full bg-ember font-medium text-night transition-colors hover:bg-ember-hi disabled:cursor-not-allowed disabled:bg-fg/10 disabled:text-mist"
               data-cursor="hover"
               data-testid="add-to-bag"
             >
@@ -272,23 +272,23 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
               type="button"
               onClick={() => addToBag(true)}
               disabled={soldOut}
-              className="flex h-14 items-center justify-center gap-2 rounded-full border border-white/15 px-6 font-medium text-bone transition-colors hover:border-white/30 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 max-sm:flex-1"
+              className="flex h-14 items-center justify-center gap-2 rounded-full border border-fg/15 px-6 font-medium text-bone transition-colors hover:border-fg/30 hover:bg-fg/5 disabled:cursor-not-allowed disabled:opacity-40 max-sm:flex-1"
               data-testid="buy-now"
             >
-              <Zap className="h-4 w-4 text-ember" /> Buy now
+              <Zap className="h-4 w-4 text-ember-fg" /> Buy now
             </button>
           </div>
           {max > 0 && max < MAX_PER_LINE && <p className="mt-2 text-xs text-mist">Up to {max} per order while stock lasts.</p>}
 
-          <ul className="mt-8 grid gap-2.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm text-bone/75" data-testid="delivery-notes">
+          <ul className="mt-8 grid gap-2.5 rounded-2xl border border-fg/[0.06] bg-fg/[0.02] p-4 text-sm text-bone/75" data-testid="delivery-notes">
             <li className="flex gap-3">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> {deliveryNote} · insured, 48 hours in major cities
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> {deliveryNote} · insured, 48 hours in major cities
             </li>
             <li className="flex gap-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> 2-year Noctis warranty on top of the maker&apos;s cover
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> 2-year Noctis warranty on top of the maker&apos;s cover
             </li>
             <li className="flex gap-3">
-              <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> 30-day free returns, picked up from your door
+              <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> 30-day free returns, picked up from your door
             </li>
           </ul>
         </form>
@@ -300,9 +300,9 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
             Specifications
           </h2>
           {p.specs.length ? (
-            <dl className="mt-5 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.07]" data-testid="specs">
+            <dl className="mt-5 divide-y divide-fg/[0.06] overflow-hidden rounded-2xl border border-fg/[0.07]" data-testid="specs">
               {p.specs.map((s) => (
-                <div key={s.key} className="grid grid-cols-[minmax(110px,0.8fr)_1.4fr] gap-4 bg-white/[0.015] px-4 py-3 text-sm">
+                <div key={s.key} className="grid grid-cols-[minmax(110px,0.8fr)_1.4fr] gap-4 bg-fg/[0.015] px-4 py-3 text-sm">
                   <dt className="text-mist">{s.name}</dt>
                   <dd className="text-bone/90">{specText(s)}</dd>
                 </div>
@@ -348,7 +348,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
       )}
 
       {/* Mobile: price and the main action stay under the thumb */}
-      <div className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-3 rounded-full border border-white/10 bg-ink/85 p-1.5 pl-5 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden" data-testid="sticky-bar">
+      <div className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-3 rounded-full border border-fg/10 bg-ink/85 p-1.5 pl-5 shadow-[0_20px_60px_-10px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-xl lg:hidden" data-testid="sticky-bar">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs text-mist">{variant?.name ?? p.name}</p>
           {variant && <p className="font-mono text-sm">{formatPKR(variant.price)}</p>}
@@ -357,7 +357,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
           type="button"
           onClick={() => addToBag(false)}
           disabled={soldOut}
-          className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ember px-5 text-sm font-medium text-ink disabled:bg-white/10 disabled:text-mist"
+          className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ember px-5 text-sm font-medium text-night disabled:bg-fg/10 disabled:text-mist"
           data-testid="sticky-add"
         >
           <ShoppingBag className="h-4 w-4" /> {addLabel}

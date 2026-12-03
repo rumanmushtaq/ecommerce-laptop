@@ -16,10 +16,10 @@ const QuickViewScene = dynamic(() => import('../three/QuickViewScene'), { ssr: f
 
 function Segmented({ id, options, value, onChange, extra }: { id: string; options: string[]; value: number; onChange: (i: number) => void; extra: number }) {
   return (
-    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] p-1">
+    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-fg/[0.04] p-1">
       {options.map((o, i) => (
         <button key={o} onClick={() => onChange(i)} aria-pressed={i === value} className="relative rounded-xl px-3 py-2.5 text-left" data-cursor="hover">
-          {i === value && <motion.span layoutId={id} className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-ember/50" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+          {i === value && <motion.span layoutId={id} className="absolute inset-0 rounded-xl bg-fg/10 ring-1 ring-ember/50" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
           <span className="relative block text-sm font-medium">{o}</span>
           <span className="relative block font-mono text-[10px] text-mist">{i === 0 ? 'Included' : `+ ${formatPrice(extra)}`}</span>
         </button>
@@ -80,7 +80,7 @@ export function QuickView() {
       {visible && product && (
         <motion.div
           key="qv"
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-scrim/70 backdrop-blur-md sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35 } }}
@@ -95,7 +95,7 @@ export function QuickView() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="relative grid max-h-[94svh] w-full max-w-[1240px] overflow-hidden rounded-t-[28px] border border-white/10 bg-coal/95 shadow-[0_80px_200px_-40px_rgba(0,0,0,1)] sm:rounded-[32px] lg:grid-cols-[1.25fr_1fr]"
+            className="relative grid max-h-[94svh] w-full max-w-[1240px] overflow-hidden rounded-t-[28px] border border-fg/10 bg-coal/95 shadow-[0_80px_200px_-40px_color-mix(in_srgb,var(--shade)_100%,transparent)] sm:rounded-[32px] lg:grid-cols-[1.25fr_1fr]"
           >
             {/* Viewer */}
             <div
@@ -124,7 +124,7 @@ export function QuickView() {
                       />
                     </motion.div>
                   </>
-                  <p className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-bone/70 backdrop-blur">
+                  <p className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-bone/70 backdrop-blur">
                     <Hand className="h-3.5 w-3.5" /> Drag to rotate · scroll to zoom
                   </p>
                 </>
@@ -134,7 +134,7 @@ export function QuickView() {
             </div>
 
             {/* Details */}
-            <div className="flex max-h-[52svh] flex-col overflow-y-auto border-white/[0.07] p-6 pb-0 sm:p-8 sm:pb-0 lg:max-h-[640px] lg:border-l" data-lenis-prevent>
+            <div className="flex max-h-[52svh] flex-col overflow-y-auto border-fg/[0.07] p-6 pb-0 sm:p-8 sm:pb-0 lg:max-h-[640px] lg:border-l" data-lenis-prevent>
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">{product.brand}</p>
@@ -143,12 +143,12 @@ export function QuickView() {
                     <Stars value={product.rating} size={12} /> {product.rating} · {product.reviews.toLocaleString()} reviews
                   </p>
                 </div>
-                <button onClick={close} aria-label="Close quick view" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 hover:bg-white/10" data-cursor="hover">
+                <button onClick={close} aria-label="Close quick view" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-fg/10 hover:bg-fg/10" data-cursor="hover">
                   <X className="h-5 w-5" />
                 </button>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-bone/65">{product.blurb}</p>
-              <Link href={productHref(product.id)} prefetch={false} onClick={close} className="mt-3 inline-flex items-center gap-1.5 text-xs text-ember hover:text-ember-soft">
+              <Link href={productHref(product.id)} prefetch={false} onClick={close} className="mt-3 inline-flex items-center gap-1.5 text-xs text-ember-fg hover:text-ember-soft">
                 Full details and specs <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
 
@@ -167,7 +167,7 @@ export function QuickView() {
                       data-cursor="hover"
                     >
                       {config.finish === i && <motion.span layoutId="finish-ring" className="absolute inset-0 rounded-full border-2 border-ember" transition={{ type: 'spring', stiffness: 420, damping: 30 }} />}
-                      <span className="h-8 w-8 rounded-full border border-white/20 shadow-inner" style={{ background: `linear-gradient(135deg, ${f.color}, ${f.color}aa)` }} />
+                      <span className="h-8 w-8 rounded-full border border-fg/20 shadow-inner" style={{ background: `linear-gradient(135deg, ${f.color}, ${f.color}aa)` }} />
                     </button>
                   ))}
                 </div>
@@ -182,7 +182,7 @@ export function QuickView() {
                 )}
               </LayoutGroup>
 
-              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.06] text-[12px]">
+              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/[0.06] bg-fg/[0.06] text-[12px]">
                 {product.specs.map((s) => (
                   <div key={s.label} className="bg-coal px-3 py-2.5">
                     <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist">{s.label}</dt>
@@ -203,7 +203,7 @@ export function QuickView() {
                 </p>
               </div>
 
-              <div className="sticky bottom-0 -mx-6 mt-auto flex items-end justify-between gap-4 border-t border-white/[0.07] bg-coal/95 px-6 pb-1 pt-5 backdrop-blur-xl sm:-mx-8 sm:px-8">
+              <div className="sticky bottom-0 -mx-6 mt-auto flex items-end justify-between gap-4 border-t border-fg/[0.07] bg-coal/95 px-6 pb-1 pt-5 backdrop-blur-xl sm:-mx-8 sm:px-8">
                 <div>
                   {product.compareAt && <p className="text-sm text-mist line-through">{formatPrice(product.compareAt + (price - product.price))}</p>}
                   <div className="relative h-9 overflow-hidden text-3xl font-medium tracking-tight">
@@ -219,7 +219,7 @@ export function QuickView() {
                     onClick={() => toggleWish(product)}
                     aria-pressed={wished}
                     aria-label={wished ? 'Remove from wishlist' : 'Save to wishlist'}
-                    className={`h-11 rounded-full border px-4 text-sm transition-colors ${wished ? 'border-plasma text-plasma' : 'border-white/15 text-bone/80 hover:border-white/30'}`}
+                    className={`h-11 rounded-full border px-4 text-sm transition-colors ${wished ? 'border-plasma text-plasma' : 'border-fg/15 text-bone/80 hover:border-fg/30'}`}
                   >
                     {wished ? 'Saved' : 'Save'}
                   </button>

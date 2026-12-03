@@ -37,7 +37,8 @@ export default defineConfig({
         ]
       : []),
     {
-      command: `npm run build && npm run start -- --port ${PORT}`,
+      // E2E_SKIP_BUILD=1 reuses the last `next build` (handy when running the suite in batches)
+      command: process.env.E2E_SKIP_BUILD ? `npm run start -- --port ${PORT}` : `npm run build && npm run start -- --port ${PORT}`,
       url: `http://127.0.0.1:${PORT}/account/login`,
       timeout: 600_000,
       reuseExistingServer: false,

@@ -48,9 +48,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       onClick={copy}
       aria-label={label}
       data-testid="copy-tracking"
-      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-[13px] text-bone/85 transition-colors hover:border-white/20 hover:text-bone"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-fg/10 px-3.5 text-[13px] text-bone/85 transition-colors hover:border-fg/20 hover:text-bone"
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-ember" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check className="h-3.5 w-3.5 text-ember-fg" /> : <Copy className="h-3.5 w-3.5" />}
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
     </button>
   )
@@ -102,17 +102,17 @@ export function TrackingDetails({ view, phone, defaultPhone }: Props) {
             </div>
             <StatusBadge status={view.status} className="!px-3.5 !py-1.5 !text-[13px]" />
           </div>
-          <p className={`mt-5 text-[15px] leading-relaxed ${view.status === 'CANCELLED' ? 'text-[#ffc2a8]' : 'text-bone/90'}`} data-testid="status-headline">
+          <p className={`mt-5 text-[15px] leading-relaxed ${view.status === 'CANCELLED' ? 'text-danger-soft' : 'text-bone/90'}`} data-testid="status-headline">
             <StatusHeadline view={view} />
           </p>
-          <div className="mt-7 border-t border-white/[0.07] pt-7">
+          <div className="mt-7 border-t border-fg/[0.07] pt-7">
             <Timeline view={view} />
           </div>
         </Panel>
 
         {view.courier && view.trackingNumber && (
           <Panel title="Courier" icon={<Truck className="h-[18px] w-[18px]" />} testId="courier">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-fg/[0.07] bg-fg/[0.02] p-4">
               <div className="min-w-0">
                 <p className="text-[13px] text-mist" data-testid="courier-name">
                   {view.courier}
@@ -131,7 +131,7 @@ export function TrackingDetails({ view, phone, defaultPhone }: Props) {
           {view.returns.length > 0 && (
             <ul className="mb-5 space-y-2.5">
               {view.returns.map((r) => (
-                <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[13.5px]" data-testid="return-row" data-status={r.status}>
+                <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-fg/[0.07] bg-fg/[0.02] px-4 py-3 text-[13.5px]" data-testid="return-row" data-status={r.status}>
                   <span className="text-bone">{RETURN_LABELS[r.status]}</span>
                   <span className="font-mono text-[12px] text-mist">
                     {formatDate(r.createdAt)}
@@ -175,11 +175,11 @@ export function TrackingDetails({ view, phone, defaultPhone }: Props) {
           <ItemList
             items={view.items.map((i) => ({ key: i.id, name: i.productName, variant: i.variantName, image: i.image, quantity: i.quantity, unitPrice: i.unitPrice, lineTotal: i.lineTotal }))}
           />
-          <div className="mt-6 border-t border-white/[0.07] pt-5">
+          <div className="mt-6 border-t border-fg/[0.07] pt-5">
             <Totals subtotal={view.subtotal} discount={view.discount} shippingFee={view.shippingFee} total={view.total} totalLabel={toPay ? 'To pay on delivery' : 'Total'} />
           </div>
           <p className="mt-4 flex items-center gap-2 text-[12.5px] text-mist" data-testid="payment-status">
-            <Banknote className="h-3.5 w-3.5 text-ember" /> {PAYMENT_LINE[view.paymentStatus]}
+            <Banknote className="h-3.5 w-3.5 text-ember-fg" /> {PAYMENT_LINE[view.paymentStatus]}
           </p>
         </Panel>
 

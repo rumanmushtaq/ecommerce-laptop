@@ -13,6 +13,7 @@ import { useStore } from '../../lib/store'
 import { useSiteContent } from '../providers/SiteContent'
 import { EASE, Logo } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import { UserMenu } from './UserMenu'
 
 /** `page` links go to their own page; the rest are landing-page sections. */
@@ -57,7 +58,7 @@ function IconButton({
       animate={pulseKey ? { scale: [1, 1.25, 0.92, 1] } : undefined}
       transition={{ duration: 0.5, ease: EASE }}
       whileHover={{ y: -1 }}
-      className="relative grid h-9 w-9 place-items-center rounded-full text-bone/80 sm:h-10 sm:w-10 transition-colors hover:bg-white/8 hover:text-bone"
+      className="relative grid h-9 w-9 place-items-center rounded-full text-bone/80 sm:h-10 sm:w-10 transition-colors hover:bg-fg/8 hover:text-bone"
     >
       {children}
       <AnimatePresence>
@@ -66,7 +67,7 @@ function IconButton({
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
-            className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ember px-1 font-mono text-[10px] font-medium text-ink"
+            className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ember px-1 font-mono text-[10px] font-medium text-night"
           >
             {badge}
           </motion.span>
@@ -94,7 +95,7 @@ function PromoBar({ messages, onClose }: { messages: { text: string; target: str
       animate={{ height: 34, opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}
       transition={{ duration: 0.5, ease: EASE }}
-      className="relative overflow-hidden border-b border-white/[0.06] bg-gradient-to-r from-ember/[0.12] via-peach/[0.10] to-ice/[0.10]"
+      className="relative overflow-hidden border-b border-fg/[0.06] bg-gradient-to-r from-ember/[0.12] via-peach/[0.10] to-ice/[0.10]"
     >
       <button onClick={go} data-testid="announcement" data-target={p.target} className="flex h-[34px] w-full items-center justify-center gap-2 px-10 text-[12px] text-bone/85 hover:text-bone" data-cursor="hover">
         <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-ember" />
@@ -110,7 +111,7 @@ function PromoBar({ messages, onClose }: { messages: { text: string; target: str
             {p.text}
           </motion.span>
         </AnimatePresence>
-        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ember" />
+        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ember-fg" />
       </button>
       <button onClick={onClose} aria-label="Dismiss announcement" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-mist hover:text-bone">
         <X className="h-3.5 w-3.5" />
@@ -166,7 +167,7 @@ export function Navbar() {
       <div
         className={`mx-3 mt-3 flex h-16 max-w-[1520px] items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 md:mx-5 min-[1560px]:mx-auto ${
           solid || mega
-            ? 'border border-white/[0.07] bg-ink/95 lg:bg-ink/70 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+            ? 'border border-fg/[0.07] bg-ink/95 lg:bg-ink/70 shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-xl'
             : 'border border-transparent'
         }`}
       >
@@ -186,7 +187,7 @@ export function Navbar() {
             data-cursor="hover"
           >
             {hovered === 'collections' && (
-              <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+              <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
             )}
             <span className="relative">Categories</span>
             <ChevronDown className={`relative h-3.5 w-3.5 transition-transform duration-300 ${mega ? 'rotate-180' : ''}`} />
@@ -203,7 +204,7 @@ export function Navbar() {
               className="relative px-4 py-2 text-sm text-bone/75 transition-colors hover:text-bone"
             >
               {hovered === l.id && (
-                <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+                <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
               )}
               <span className="relative">{l.label}</span>
             </Link>
@@ -214,11 +215,11 @@ export function Navbar() {
           <button
             onClick={() => open('search')}
             data-cursor="hover"
-            className="mr-1 hidden h-10 items-center gap-2.5 rounded-full border border-white/10 pl-3.5 pr-2 text-sm text-mist transition-colors hover:border-white/20 hover:text-bone md:flex"
+            className="mr-1 hidden h-10 items-center gap-2.5 rounded-full border border-fg/10 pl-3.5 pr-2 text-sm text-mist transition-colors hover:border-fg/20 hover:text-bone md:flex"
           >
             <Search className="h-4 w-4" />
             <span className="pr-6">Search laptops</span>
-            <kbd className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+            <kbd className="rounded-md bg-fg/[0.07] px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
           </button>
           <span className="md:hidden">
             <IconButton label="Search" onClick={() => open('search')}>
@@ -231,6 +232,7 @@ export function Navbar() {
           <IconButton label={`Bag, ${count} items`} onClick={() => open('cart')} badge={count} pulseKey={cartPulse}>
             <ShoppingBag className="h-[18px] w-[18px]" />
           </IconButton>
+          <ThemeToggle className="relative hidden h-10 w-10 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone sm:grid" />
           <UserMenu />
           <span className="lg:hidden">
             <IconButton label="Open menu" onClick={() => open('menu')}>
@@ -248,7 +250,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="mx-auto mt-2 hidden max-w-[1100px] rounded-3xl border border-white/[0.07] bg-ink/85 p-3 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] backdrop-blur-2xl lg:block"
+            className="mx-auto mt-2 hidden max-w-[1100px] rounded-3xl border border-fg/[0.07] bg-ink/85 p-3 shadow-[0_40px_120px_-40px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-2xl lg:block"
           >
             <div className="grid grid-cols-4 gap-2">
               {categories.map((c, i) => (
@@ -258,7 +260,7 @@ export function Navbar() {
                   prefetch={false}
                   onClick={() => setMega(false)}
                   data-cursor="hover"
-                  className="group relative block overflow-hidden rounded-2xl bg-white/[0.03] p-4 text-left transition-colors hover:bg-white/[0.06]"
+                  className="group relative block overflow-hidden rounded-2xl bg-fg/[0.03] p-4 text-left transition-colors hover:bg-fg/[0.06]"
                 >
                   <div
                     className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-50"

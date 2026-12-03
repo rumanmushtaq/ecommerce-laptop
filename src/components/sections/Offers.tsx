@@ -92,10 +92,10 @@ const conditions = [
 
 function Chips({ items, value, set, id }: { items: { label: string }[]; value: number; set: (i: number) => void; id: string }) {
   return (
-    <div className="flex gap-1 rounded-full bg-white/[0.04] p-1">
+    <div className="flex gap-1 rounded-full bg-fg/[0.04] p-1">
       {items.map((it, i) => (
         <button key={it.label} onClick={() => set(i)} aria-pressed={i === value} className="relative flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs">
-          {i === value && <motion.span layoutId={id} className="absolute inset-0 rounded-full bg-white/12" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+          {i === value && <motion.span layoutId={id} className="absolute inset-0 rounded-full bg-fg/12" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
           <span className={`relative ${i === value ? 'text-bone' : 'text-mist'}`}>{it.label}</span>
         </button>
       ))}
@@ -114,7 +114,7 @@ function TradeIn() {
       className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-transparent p-6 sm:p-7"
       style={{
         background:
-          'radial-gradient(90% 70% at 100% 0%, rgba(201,201,207,0.28), transparent 65%), linear-gradient(160deg, #1c1c1f, #0d0d0e) padding-box, linear-gradient(150deg, #c9c9cf, rgba(255,255,255,0.05) 50%, #c9c9cf55) border-box',
+          'radial-gradient(90% 70% at 100% 0%, rgba(201,201,207,0.28), transparent 65%), linear-gradient(160deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(150deg, #c9c9cf, color-mix(in srgb, var(--c-fg) 5%, transparent) 50%, #c9c9cf55) border-box',
       }}
     >
       <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ice">
@@ -162,7 +162,7 @@ export function Offers() {
         <button
           onClick={() => shop('creative')}
           data-cursor="hover"
-          className="spotlight group relative flex h-full min-h-[280px] w-full flex-col overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-br from-[#1f1712] to-coal p-6 text-left sm:p-7"
+          className="spotlight group relative flex h-full min-h-[280px] w-full flex-col overflow-hidden rounded-[28px] border border-fg/[0.07] bg-gradient-to-br from-[var(--warm-card)] to-coal p-6 text-left sm:p-7"
         >
           <LazyImage
             src="/renders/silver-side.webp"
@@ -173,7 +173,7 @@ export function Offers() {
           />
           <p className="relative font-mono text-[10px] uppercase tracking-[0.2em] text-ember-soft">Creator bundle</p>
           <h3 className="relative mt-3 max-w-[60%] text-2xl font-medium leading-tight tracking-tight">
-            Save <span className="font-serif text-3xl italic text-ember">Rs 70,000</span> on the full desk setup.
+            Save <span className="font-serif text-3xl italic text-ember-fg">Rs 70,000</span> on the full desk setup.
           </h3>
           <ul className="relative mt-5 space-y-2 text-sm">
             {[
@@ -181,7 +181,7 @@ export function Offers() {
               ['Thunderbolt 5 dock', 249],
               ['Wireless precision mouse', 99],
             ].map(([n, v]) => (
-              <li key={n} className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-2">
+              <li key={n} className="flex items-center justify-between gap-3 border-b border-fg/[0.06] pb-2">
                 <span className="flex items-center gap-2 text-bone/85">
                   <Check className="h-3.5 w-3.5 text-ice" /> {n}
                 </span>
@@ -210,10 +210,10 @@ export function Offers() {
     <section id="offers" className="relative mx-auto max-w-[1520px] scroll-mt-16 section-pad py-24 md:py-36">
       <SectionIntro
         eyebrow="05 — The Night Sale"
-        title={[{ text: 'Rare prices,' }, { text: 'after dark.', className: 'font-serif italic font-normal text-ember' }]}
+        title={[{ text: 'Rare prices,' }, { text: 'after dark.', className: 'font-serif italic font-normal text-ember-fg' }]}
         aside={
           <span className="flex items-center gap-2">
-            <Timer className="h-4 w-4 text-ember" /> {saleNote}No codes, no catches — every discount is already in the price.
+            <Timer className="h-4 w-4 text-ember-fg" /> {saleNote}No codes, no catches — every discount is already in the price.
           </span>
         }
       />
@@ -223,12 +223,12 @@ export function Offers() {
         {week.enabled && (
           <Reveal className="h-full">
             <Tilt max={3} className="h-full rounded-[32px]">
-              <div data-testid="deal-of-week" className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-white/[0.08] bg-[radial-gradient(80%_70%_at_70%_40%,rgba(161,161,170,0.25),transparent_70%),linear-gradient(160deg,#18181a,#0f0f10)] p-6 sm:p-9">
+              <div data-testid="deal-of-week" className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-fg/[0.08] bg-[radial-gradient(80%_70%_at_70%_40%,rgba(161,161,170,0.25),transparent_70%),linear-gradient(160deg,var(--card-top),var(--card-bot))] p-6 sm:p-9">
                 <div className="flex flex-wrap items-start justify-between gap-6">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ember">Deal of the week</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ember-fg">Deal of the week</p>
                     <h3 className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em]">
-                      <Link href={productHref(deal.id)} prefetch={false} className="transition-colors hover:text-ember">
+                      <Link href={productHref(deal.id)} prefetch={false} className="transition-colors hover:text-ember-fg">
                         {deal.brand} {deal.name}
                       </Link>
                     </h3>
@@ -240,7 +240,7 @@ export function Offers() {
                 </div>
 
                 <div className="relative my-4 flex-1">
-                  <div className="absolute -top-2 right-2 z-10 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-ember text-center font-medium leading-tight text-ink shadow-[0_20px_50px_-10px_rgba(255,122,26,0.7)] transition-transform duration-700 group-hover:rotate-0 sm:h-28 sm:w-28">
+                  <div className="absolute -top-2 right-2 z-10 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-ember text-center font-medium leading-tight text-night shadow-[0_20px_50px_-10px_rgba(255,122,26,0.7)] transition-transform duration-700 group-hover:rotate-0 sm:h-28 sm:w-28">
                     <span>
                       <span className="block text-2xl tracking-tight sm:text-3xl" data-testid="deal-percent">−{week.percentOff}%</span>
                       <span className="font-mono text-[9px] uppercase tracking-wider">this week</span>
@@ -260,7 +260,7 @@ export function Offers() {
                         <span>{claimed}% claimed</span>
                         <span>41 left</span>
                       </div>
-                      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.08]">
+                      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-fg/[0.08]">
                         <motion.div
                           className="h-full rounded-full bg-gradient-to-r from-ember to-volt"
                           initial={{ width: 0 }}

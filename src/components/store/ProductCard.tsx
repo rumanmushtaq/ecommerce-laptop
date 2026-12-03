@@ -74,7 +74,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
       data-slug={p.slug}
       className={`spotlight group relative flex h-full flex-col rounded-[26px] border border-transparent p-2.5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 ${className}`}
       style={{
-        background: `linear-gradient(180deg, #19191b, #0e0e0f) padding-box, linear-gradient(150deg, ${glow}aa, rgba(255,255,255,0.06) 42%, ${glow}44) border-box`,
+        background: `linear-gradient(180deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(150deg, ${glow}aa, color-mix(in srgb, var(--c-fg) 6%, transparent) 42%, ${glow}44) border-box`,
         boxShadow: `0 30px 70px -50px ${glow}`,
       }}
     >
@@ -83,7 +83,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
       {/* Product shot on a colour-lit stage */}
       <div
         className="relative aspect-[4/3] overflow-hidden rounded-[20px]"
-        style={{ background: `radial-gradient(120% 85% at 50% -5%, ${glow}e6 0%, ${glow}70 34%, transparent 72%), linear-gradient(175deg, ${glow}4d, #1a1a1c 84%)` }}
+        style={{ background: `radial-gradient(120% 85% at 50% -5%, ${glow}e6 0%, ${glow}70 34%, transparent 72%), linear-gradient(175deg, ${glow}4d, var(--card-top) 84%)` }}
       >
         <span aria-hidden className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[130%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-[420%]" />
@@ -99,7 +99,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
               fetchPriority={priority ? 'high' : 'auto'}
               decoding="async"
               draggable={false}
-              className={`absolute inset-0 h-full w-full object-contain p-3 drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] ${p.hoverImage ? 'group-hover:opacity-0' : ''}`}
+              className={`absolute inset-0 h-full w-full object-contain p-3 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] ${p.hoverImage ? 'group-hover:opacity-0' : ''}`}
             />
             {p.hoverImage && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -112,15 +112,15 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="absolute inset-0 h-full w-full object-contain p-3 opacity-0 drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:opacity-100"
+                className="absolute inset-0 h-full w-full object-contain p-3 opacity-0 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:opacity-100"
               />
             )}
           </>
         ) : (
-          <span className="absolute inset-0 grid place-items-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{p.brand.name}</span>
+          <span className="absolute inset-0 grid place-items-center font-mono text-[10px] uppercase tracking-[0.2em] text-fg/50">{p.brand.name}</span>
         )}
         <div className="absolute inset-x-2.5 top-2.5 flex flex-wrap items-start gap-1.5">
-          {p.badge && <span className="rounded-full bg-white px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
+          {p.badge && <span className="rounded-full bg-bone px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
           {!p.inStock ? (
             <span data-testid="badge-out" className="rounded-full bg-ink/80 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-bone">
               Out of stock
@@ -144,7 +144,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
         </h3>
         <ul className="mt-2 flex h-[22px] flex-wrap gap-1 overflow-hidden" aria-label="Highlights">
           {p.highlights.map((h) => (
-            <li key={h} className="rounded-md border border-white/[0.07] bg-white/[0.03] px-1.5 py-0.5 text-[11px] leading-4 text-bone/75">
+            <li key={h} className="rounded-md border border-fg/[0.07] bg-fg/[0.03] px-1.5 py-0.5 text-[11px] leading-4 text-bone/75">
               {h}
             </li>
           ))}
@@ -165,14 +165,14 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
             <span className="text-lg font-medium tracking-tight">{formatPKR(p.price)}</span>
             {save > 0 && <span className="text-xs text-mist line-through">{formatPKR(p.compareAtPrice!)}</span>}
           </p>
-          <p className="h-4 font-mono text-[10px] uppercase tracking-wider text-ember">{save > 0 ? `Save ${formatPKR(save)}` : ''}</p>
+          <p className="h-4 font-mono text-[10px] uppercase tracking-wider text-ember-fg">{save > 0 ? `Save ${formatPKR(save)}` : ''}</p>
           <button
             type="button"
             onClick={onAdd}
             disabled={!p.inStock}
             aria-label={p.inStock ? `Add ${label} to bag` : `${label} is out of stock`}
             className={`relative z-10 mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors disabled:cursor-not-allowed ${
-              !p.inStock ? 'bg-white/[0.06] text-mist' : added ? 'bg-emerald-400 text-ink' : 'bg-bone text-ink hover:bg-ember'
+              !p.inStock ? 'bg-fg/[0.06] text-mist' : added ? 'bg-emerald-400 text-night' : 'bg-bone text-ink hover:bg-ember hover:text-night'
             }`}
           >
             {!p.inStock ? (
@@ -199,19 +199,19 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
 /** Same footprint as ProductCard, for loading states (no layout shift when real cards arrive). */
 export function ProductCardSkeleton({ className = '' }: { className?: string }) {
   return (
-    <div data-testid="product-card-skeleton" aria-hidden className={`flex h-full flex-col rounded-[26px] border border-white/[0.06] bg-[#141416] p-2.5 ${className}`}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-white/[0.04]">
-        <span className="absolute inset-0 -translate-x-full animate-[shimmer_1.6s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+    <div data-testid="product-card-skeleton" aria-hidden className={`flex h-full flex-col rounded-[26px] border border-fg/[0.06] bg-coal p-2.5 ${className}`}>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-fg/[0.04]">
+        <span className="absolute inset-0 -translate-x-full animate-[shimmer_1.6s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-fg/[0.06] to-transparent" />
       </div>
       <div className="flex flex-1 flex-col px-1.5 pb-1 pt-3.5">
-        <span className="h-3 w-16 rounded bg-white/[0.06]" />
-        <span className="mt-2 h-[2.6em] w-4/5 rounded bg-white/[0.06] text-[15px]" />
-        <span className="mt-2 h-[22px] w-3/5 rounded bg-white/[0.04]" />
-        <span className="mt-2.5 h-4 w-24 rounded bg-white/[0.04]" />
+        <span className="h-3 w-16 rounded bg-fg/[0.06]" />
+        <span className="mt-2 h-[2.6em] w-4/5 rounded bg-fg/[0.06] text-[15px]" />
+        <span className="mt-2 h-[22px] w-3/5 rounded bg-fg/[0.04]" />
+        <span className="mt-2.5 h-4 w-24 rounded bg-fg/[0.04]" />
         <div className="mt-auto pt-3">
-          <span className="block h-7 w-28 rounded bg-white/[0.06]" />
+          <span className="block h-7 w-28 rounded bg-fg/[0.06]" />
           <span className="mt-0 block h-4" />
-          <span className="mt-2.5 block h-10 w-full rounded-full bg-white/[0.06]" />
+          <span className="mt-2.5 block h-10 w-full rounded-full bg-fg/[0.06]" />
         </div>
       </div>
     </div>
