@@ -5,6 +5,7 @@ const PORT = 5191
 // directly, so the mocked suite starts e2e/mocks/store-server.ts there (shop + product fixtures). REAL_API=1 runs set API_URL to a live API.
 const MOCK_STORE = !process.env.API_URL
 const API_URL = process.env.API_URL ?? 'http://127.0.0.1:4200'
+export const REVALIDATE_SECRET = process.env.REVALIDATE_SECRET ?? 'e2e-revalidate-secret'
 
 export default defineConfig({
   testDir: './e2e',
@@ -40,7 +41,8 @@ export default defineConfig({
       url: `http://127.0.0.1:${PORT}/account/login`,
       timeout: 600_000,
       reuseExistingServer: false,
-      env: { API_URL },
+      // REVALIDATE_SECRET: content specs refresh the cached site content through POST /api/revalidate
+      env: { API_URL, REVALIDATE_SECRET },
       stdout: 'ignore',
       stderr: 'pipe',
     },

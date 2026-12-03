@@ -2,8 +2,10 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
+import type { SiteContentMap } from '../../shared/schemas/content'
+import { SiteContentProvider } from './SiteContent'
 
-export function AppProviders({ children }: { children: ReactNode }) {
+export function AppProviders({ content, children }: { content: SiteContentMap; children: ReactNode }) {
   // One client per browser tab (and per server render), never shared between visitors
   const [client] = useState(
     () =>
@@ -14,5 +16,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
         },
       }),
   )
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  return (
+    <QueryClientProvider client={client}>
+      <SiteContentProvider value={content}>{children}</SiteContentProvider>
+    </QueryClientProvider>
+  )
 }

@@ -9,10 +9,13 @@ import { createServer } from 'node:http'
 import { handleStoreRequest } from './store-api'
 import { BROKEN_SLUG, DOWN_SLUG, PRODUCTS, quoteFor } from './product-fixtures'
 import { createOrdersState, handleOrdersRequest } from './orders-api'
+import { createContentState, handleContentRequest } from './content-api'
 
 const port = Number(process.env.MOCK_STORE_PORT ?? 4200)
 // Checkout, tracking, returns and shopper orders (orders-api.ts); the HTTP transport counts as signed in
 const orders = createOrdersState()
+// Site content (announcement, hero, deal, reviews, delivery fees); specs change it via /__mock/content (content-api.ts)
+const content = createContentState()
 const ownVariants = new Set(Object.values(PRODUCTS).flatMap((p) => p.variants.map((v) => v.id)))
 
 const server = createServer((req, res) => {
@@ -32,6 +35,9 @@ const server = createServer((req, res) => {
       return send(400, { statusCode: 400, code: 'VALIDATION', message: 'Bad body' })
     }
     if (url.pathname === '/health') return send(200, { ok: true })
+
+    const site = handleContentRequest(content, method, url.pathname, body)
+    if (site) return send(site.status, site.body)
 
     const product = method === 'GET' && url.pathname.match(/^\/store\/products\/([^/]+)$/)
     if (product) {

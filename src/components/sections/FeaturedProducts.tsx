@@ -8,6 +8,8 @@ import { productHref } from '../../lib/shop-links'
 import { useStore, type Filter } from '../../lib/store'
 import { EASE, SectionIntro, Stars, Tilt } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
+import { deliveryTerms } from '../../lib/delivery-copy'
+import { useSiteContent } from '../providers/SiteContent'
 
 // Wide editorial cards at these positions keep the 3- and 2-column grids complete
 const FEATURED = new Set(['noctis-studio-16', 'noctis-forge-x', 'odyssey-oled-g9'])
@@ -223,13 +225,20 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
 export function FeaturedProducts() {
   const { filter, setFilter } = useStore()
   const list = filter === 'all' ? products : products.filter((p) => p.category === filter)
+  const terms = deliveryTerms(useSiteContent('shipping'))
+  const included =
+    terms.kind === 'over'
+      ? `our 2-year warranty, free express delivery over ${terms.amount} and 30-day returns`
+      : terms.kind === 'always'
+        ? 'our 2-year warranty, free express delivery and 30-day returns'
+        : 'our 2-year warranty and 30-day returns'
 
   return (
     <section id="products" className="relative mx-auto max-w-[1520px] scroll-mt-20 section-pad py-24 md:py-32">
       <SectionIntro
         eyebrow="02 — Featured laptops"
         title={[{ text: 'The 2026' }, { text: 'edit.', className: 'font-serif italic font-normal text-ember' }]}
-        aside="Laptops, desktops, displays and the gear around them — every piece one we would buy ourselves. Every price includes our 2-year warranty, free express delivery over Rs 100,000 and 30-day returns."
+        aside={`Laptops, desktops, displays and the gear around them — every piece one we would buy ourselves. Every price includes ${included}.`}
       />
 
       <LayoutGroup>

@@ -597,49 +597,6 @@ export const categories: {
 
 export const categoryLabel = (c: Category) => categories.find((x) => x.id === c)!.title
 
-export const testimonials = [
-  {
-    name: 'Amara Okafor',
-    role: 'Colourist, Lagos',
-    product: 'MacBook Pro 16″ M4 Max',
-    rating: 5,
-    quote:
-      'The machine arrived calibrated, with a printed Delta-E report in the box. I graded a feature on it the same week. Nobody else does that.',
-  },
-  {
-    name: 'Daniel Reyes',
-    role: 'Competitive FPS player',
-    product: 'Razer Blade 16',
-    rating: 5,
-    quote:
-      'Ordered at midnight, it was on my desk 31 hours later. Their team even re-pasted the CPU before shipping — temps are 7°C lower than my old one.',
-  },
-  {
-    name: 'Hannah Lindqvist',
-    role: 'CTO, Northwind Labs',
-    product: 'ThinkPad X1 Carbon Gen 13',
-    rating: 5,
-    quote:
-      'We rolled out forty units through their business desk. Imaged, asset-tagged and delivered per office. It felt like having an extra IT team.',
-  },
-  {
-    name: 'Kenji Watanabe',
-    role: 'Architect, Osaka',
-    product: 'Noctis Studio 16',
-    rating: 5,
-    quote:
-      'The Graphite Edition is the quietest 16-inch I have ever rendered on. The copper edge catches the light in a way photos do not show.',
-  },
-  {
-    name: 'Priya Raman',
-    role: 'Medical student',
-    product: 'Surface Laptop 7',
-    rating: 4,
-    quote:
-      'Student pricing plus the trade-in on my old laptop took almost Rs 112,000 off. Battery easily lasts a full hospital shift.',
-  },
-]
-
 export const shortReviews = [
   { name: 'Leo M.', text: 'Packaging felt like unboxing jewellery.', rating: 5 },
   { name: 'Sofia K.', text: 'Swapped my order at 2am — support answered in 4 minutes.', rating: 5 },

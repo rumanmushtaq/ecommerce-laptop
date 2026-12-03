@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { BadgeCheck, CreditCard, Headphones, Lock, RotateCcw, ShieldCheck, Truck } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { deliveryTerms } from '../../lib/delivery-copy'
+import { useSiteContent } from '../providers/SiteContent'
 import { EASE, SectionIntro } from '../ui/primitives'
 
 /** One bento tile: its own tinted glass, gradient edge and a live illustration on top. */
@@ -138,6 +140,10 @@ function Chat() {
 
 export function WhyUs() {
   const reduce = !!useReducedMotion()
+  const terms = deliveryTerms(useSiteContent('shipping'))
+  const deliveryCopy = `Tracked and signature-on-delivery. ${
+    terms.kind === 'over' ? `Free on orders over ${terms.amount}.` : terms.kind === 'always' ? 'Free on every order.' : `${terms.fee} flat, anywhere we deliver.`
+  }`
   return (
     <section id="why" className="relative mx-auto max-w-[1520px] scroll-mt-16 section-pad py-24 md:py-36">
       <SectionIntro
@@ -148,7 +154,7 @@ export function WhyUs() {
 
       {/* Bento: 4×2 on desktop — delivery (wide), live chat (tall), four single tiles */}
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4 lg:grid-rows-[310px_310px]">
-        <Tile tint="#ff7a1a" icon={Truck} title="48h express, insured" copy="Tracked and signature-on-delivery. Free on orders over Rs 100,000." className="sm:col-span-2" delay={0}>
+        <Tile tint="#ff7a1a" icon={Truck} title="48h express, insured" copy={deliveryCopy} className="sm:col-span-2" delay={0}>
           <DeliveryMap reduce={reduce} />
         </Tile>
 

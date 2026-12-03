@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { categories, formatPrice, products } from '../../data/catalog'
-import { bagCount, bagSubtotal, describeChanges, FREE_SHIPPING_FROM, hasChanges, MAX_PER_LINE, useAddBySlug, useBag, useBagQuote, type BagLine } from '../../features/bag'
+import { bagCount, bagSubtotal, describeChanges, hasChanges, MAX_PER_LINE, useAddBySlug, useBag, useBagQuote, type BagLine } from '../../features/bag'
 import { SUGGEST_MIN_CHARS, useSuggest, type SuggestItem } from '../../features/search'
 import { scrollToId } from '../../lib/hooks'
 import { productHref, shopHref } from '../../lib/shop-links'
@@ -15,6 +15,7 @@ import { useStore } from '../../lib/store'
 import { encodeShopFilters, formatPKR } from '../../shared'
 import { EASE, Logo } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
+import { useSiteContent } from '../providers/SiteContent'
 
 function useEscape(active: boolean, close: () => void) {
   useEffect(() => {
@@ -172,7 +173,10 @@ export function BagDrawer() {
 
   const available = useMemo(() => new Map(quote.data?.quote.lines.map((q) => [q.variantId, q.available]) ?? []), [quote.data])
   const changes = quote.data?.changes
-  const freeShipLeft = Math.max(0, FREE_SHIPPING_FROM - subtotal)
+  // Admin-set delivery terms; freeOver 0 = never free (no progress bar), a 0 flat fee = always free (nothing to unlock)
+  const { flatFee, freeOver } = useSiteContent('shipping')
+  const showFreeShipping = freeOver > 0 && flatFee > 0
+  const freeShipLeft = Math.max(0, freeOver - subtotal)
   const wished = wishlist.filter((id) => products.some((p) => p.id === id))
 
   const checkout = () => {
@@ -231,7 +235,7 @@ export function BagDrawer() {
               </motion.div>
             )}
 
-            {panel === 'cart' && lines.length > 0 && (
+            {panel === 'cart' && lines.length > 0 && showFreeShipping && (
               <div className="mx-6 mb-2 rounded-2xl bg-white/[0.03] p-3.5" data-testid="free-shipping">
                 <p className="text-xs text-mist">
                   {freeShipLeft > 0 ? (
@@ -245,7 +249,7 @@ export function BagDrawer() {
                 <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                   <motion.div
                     className="h-full rounded-full bg-gradient-to-r from-ember to-ember-soft"
-                    animate={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_FROM) * 100)}%` }}
+                    animate={{ width: `${Math.min(100, (subtotal / freeOver) * 100)}%` }}
                     transition={{ duration: 0.8, ease: EASE }}
                   />
                 </div>

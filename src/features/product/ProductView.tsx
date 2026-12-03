@@ -15,6 +15,8 @@ import { brandHref, categoryHref } from '../../lib/shop-links'
 import { useStore } from '../../lib/store'
 import { formatPKR, type StoreProductDetail, type StoreVariant } from '../../shared'
 import { Gallery } from './Gallery'
+import { deliveryTerms } from '../../lib/delivery-copy'
+import { useSiteContent } from '../../components/providers/SiteContent'
 import {
   chipState,
   chooseOption,
@@ -106,6 +108,13 @@ function QuantityStepper({ value, max, onChange, compact = false }: { value: num
 export function ProductView({ product: p, initialSku }: { product: StoreProductDetail; initialSku?: string }) {
   const { toast, open } = useStore()
   const add = useBag((s) => s.add)
+  const terms = deliveryTerms(useSiteContent('shipping'))
+  const deliveryNote =
+    terms.kind === 'over'
+      ? `Free express delivery on orders over ${terms.amount}`
+      : terms.kind === 'always'
+        ? 'Free express delivery on every order'
+        : `Express delivery for ${terms.fee}`
   const groups = useMemo(() => optionGroups(p.variants), [p.variants])
   const images = useMemo(() => galleryImages(p), [p])
   const start = initialVariant(p, initialSku)
@@ -273,7 +282,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
 
           <ul className="mt-8 grid gap-2.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm text-bone/75" data-testid="delivery-notes">
             <li className="flex gap-3">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> Free express delivery on orders over Rs 100,000 · insured, 48 hours in major cities
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> {deliveryNote} · insured, 48 hours in major cities
             </li>
             <li className="flex gap-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember" /> 2-year Noctis warranty on top of the maker&apos;s cover

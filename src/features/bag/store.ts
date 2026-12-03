@@ -19,8 +19,6 @@ export interface BagLine {
 }
 
 export const MAX_PER_LINE = 9
-/** Orders at or above this subtotal ship free (paisa): Rs 100,000. */
-export const FREE_SHIPPING_FROM = 10_000_000
 
 interface BagState {
   lines: BagLine[]

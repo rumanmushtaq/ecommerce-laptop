@@ -12,6 +12,7 @@ import { LazyImage } from '../ui/LazyImage'
 import { CompanionSlot } from '../companion/CompanionSlot'
 import type { VariantKey } from '../three/variants'
 import { useCompanion } from '../companion/context'
+import { useSiteContent } from '../providers/SiteContent'
 
 // The hero laptop cycles through these designs; the travelling 3D companion morphs between them
 const CYCLE: { variant: VariantKey; id: string; tag: string }[] = [
@@ -56,6 +57,7 @@ export function Hero() {
   // Once the visitor picks a finish, stop auto-cycling so their choice stays on screen
   const [locked, setLocked] = useState(false)
   const { active: live3D } = useCompanion()
+  const copy = useSiteContent('hero')
   const addBySlug = useAddBySlug()
   const router = useRouter()
   const current = CYCLE[ci]
@@ -127,7 +129,7 @@ export function Hero() {
             <span className="flex items-center gap-1.5 rounded-full bg-ember px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-ink">
               <Sparkles className="h-3 w-3" /> New
             </span>
-            <span className="text-bone/80">Studio 16 Graphite Edition — only at Noctis</span>
+            <span className="text-bone/80" data-testid="hero-badge">{copy.badge}</span>
           </div>
 
           <h1 className="text-[clamp(3rem,7.6vw,7.4rem)] font-medium leading-[0.92] tracking-[-0.05em]">
@@ -143,9 +145,8 @@ export function Hero() {
             </Word>
           </h1>
 
-          <p {...rise(0.3)} className="rise-in mt-7 max-w-[470px] text-[1.02rem] leading-relaxed text-bone/65 md:text-[1.08rem]">
-            Hand-picked laptops, desktops and displays from the world’s finest makers — tuned, tested and delivered in 48 hours.
-            Gaming towers, 49″ OLEDs and featherweight ultrabooks, curated for people who notice the details.
+          <p {...rise(0.3)} className="rise-in mt-7 max-w-[470px] text-[1.02rem] leading-relaxed text-bone/65 md:text-[1.08rem]" data-testid="hero-subtitle">
+            {copy.subtitle}
           </p>
 
           <div {...rise(0.4)} className="rise-in mt-9 flex flex-wrap items-center gap-3">

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { BadgeCheck, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { shortReviews, testimonials } from '../../data/catalog'
+import { shortReviews } from '../../data/catalog'
+import { useSiteContent } from '../providers/SiteContent'
 import { EASE, SectionIntro, Stars } from '../ui/primitives'
 
 const DURATION = 7000
@@ -26,7 +27,8 @@ function ReviewColumn({ items, reverse = false }: { items: typeof shortReviews; 
 export function Testimonials() {
   const [[index, dir], setIndex] = useState<[number, number]>([0, 1])
   const [paused, setPaused] = useState(false)
-  const t = testimonials[index]
+  const { items: testimonials } = useSiteContent('testimonials')
+  const t = testimonials[index % testimonials.length]
 
   const go = (d: number) => setIndex(([i]) => [(i + d + testimonials.length) % testimonials.length, d])
 
@@ -73,7 +75,7 @@ export function Testimonials() {
                 exit={{ opacity: 0, x: dir * -40 }}
                 transition={{ duration: 0.6, ease: EASE }}
               >
-                <blockquote className="font-serif text-[clamp(1.5rem,2.8vw,2.5rem)] leading-[1.18] text-bone/95">“{t.quote}”</blockquote>
+                <blockquote data-testid="testimonial-quote" className="font-serif text-[clamp(1.5rem,2.8vw,2.5rem)] leading-[1.18] text-bone/95">“{t.quote}”</blockquote>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-ember to-volt text-sm font-semibold text-ink">
                     {t.name.split(' ').map((n) => n[0]).join('')}
