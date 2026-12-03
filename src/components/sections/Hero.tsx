@@ -100,7 +100,7 @@ export function Hero() {
         </div>
         {/* ghost wordmark */}
         <motion.div style={{ y: ghostY, scale: ghostScale }} className="fade-in absolute inset-x-0 top-[12%] select-none text-center max-lg:top-[58%]">
-          <span className="block bg-gradient-to-b from-ember/[0.16] via-fg/[0.05] to-fg/0 bg-clip-text text-[27vw] font-semibold leading-none tracking-[-0.06em] text-transparent">
+          <span className="block bg-gradient-to-b from-ember/[0.16] via-fg/[0.05] to-fg/0 bg-clip-text light:from-ember/[0.07] light:via-fg/[0.022] text-[27vw] font-semibold leading-none tracking-[-0.06em] text-transparent">
             NOCTIS
           </span>
         </motion.div>
@@ -114,7 +114,7 @@ export function Hero() {
         pose="hero"
         priority
         sizes="(min-width: 1024px) 58vw, 92vw"
-        className={`pointer-events-none absolute right-[1%] top-1/2 w-[58%] -translate-y-1/2 max-lg:bottom-[5%] max-lg:left-[4%] max-lg:top-auto max-lg:w-[92%] max-lg:translate-y-0 ${
+        className={`pointer-events-none absolute right-[1%] top-1/2 w-[58%] -translate-y-1/2 max-lg:inset-x-0 max-lg:bottom-[5%] max-lg:top-auto max-lg:mx-auto max-lg:w-[min(92%,60svh)] max-lg:translate-y-0 ${
           reduce ? '' : 'lg:animate-[float-y_7s_ease-in-out_infinite]'
         }`}
       />
@@ -159,7 +159,7 @@ export function Hero() {
             </MagneticButton>
           </div>
 
-          <div {...rise(0.5)} className="rise-in mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-mist max-sm:hidden">
+          <div {...rise(0.5)} className="rise-in mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-mist max-sm:hidden lg:max-xl:gap-x-5">
             <span className="flex items-center gap-2">
               <Stars value={5} size={12} /> <span className="text-bone">4.9</span> from 38,200 reviews
             </span>
@@ -172,7 +172,7 @@ export function Hero() {
       </motion.div>
 
       {/* -------- Bottom rail -------- */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-[1520px] items-end justify-between section-pad pb-7">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto flex max-w-[1520px] items-end justify-between section-pad pb-7">
         <motion.button
           {...rise(0.7)}
           onClick={() => scrollToId('trust')}
@@ -191,7 +191,7 @@ export function Hero() {
           {...rise(0.8)}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="rise-in glass pointer-events-auto ml-auto hidden w-[400px] flex-col gap-3 rounded-2xl p-3 lg:flex"
+          className="rise-in glass pointer-events-auto ml-auto hidden w-[400px] flex-col gap-3 rounded-2xl p-3 lg:flex lg:max-xl:w-[360px]"
         >
           <div className="flex items-center gap-4">
             <div className="relative h-14 w-[74px] shrink-0 overflow-hidden rounded-xl" style={{ background: `radial-gradient(circle at 50% 40%, ${featured.glow}55, transparent 70%)` }}>
@@ -208,7 +208,7 @@ export function Hero() {
                 >
                   <p className="font-mono text-[10px] uppercase tracking-wider text-mist">Now showing · {current.tag}</p>
                   <p className="truncate text-sm font-medium">
-                    <Link href={productHref(featured.id)} prefetch={false} className="hover:text-ember-fg">
+                    <Link href={productHref(featured.id)} prefetch={false} className="tap-area hover:text-ember-fg">
                       {featured.brand} {featured.name}
                     </Link>
                   </p>
@@ -237,7 +237,7 @@ export function Hero() {
                 aria-selected={i === ci}
                 aria-label={c.tag}
                 onClick={() => setCi(i)}
-                className="group h-5 flex-1"
+                className="group h-5 flex-1 pointer-coarse:h-10"
                 data-cursor="hover"
               >
                 <span className="block h-[3px] overflow-hidden rounded-full bg-fg/10 transition-colors group-hover:bg-fg/20">
@@ -255,7 +255,7 @@ export function Hero() {
             ))}
           </div>
           {live3D && (
-            <div className="flex items-center gap-2 border-t border-fg/[0.07] pt-2.5">
+            <div className="flex flex-wrap items-center gap-2 border-t border-fg/[0.07] pt-2.5">
               <span className="font-mono text-[10px] uppercase tracking-wider text-mist">
                 Finish · <span className="text-bone">{FINISHES[finish].name}</span>
               </span>
@@ -270,7 +270,7 @@ export function Hero() {
                       setFinish(i)
                       setLocked(true)
                     }}
-                    className="relative grid h-7 w-7 place-items-center"
+                    className="relative grid h-7 w-7 place-items-center pointer-coarse:h-9 pointer-coarse:w-9"
                     data-cursor="hover"
                   >
                     {i === finish && (

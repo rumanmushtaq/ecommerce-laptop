@@ -66,7 +66,7 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
       subtitle={state === 'form' ? 'Make it at least 8 characters. You’ll be signed out everywhere else.' : undefined}
       footer={
         state !== 'done' && (
-          <Link href="/account/login" className="font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
+          <Link href="/account/login" className="font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline pointer-coarse:inline-flex pointer-coarse:min-h-10 pointer-coarse:items-center">
             Back to sign in
           </Link>
         )

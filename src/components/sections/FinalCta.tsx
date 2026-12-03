@@ -68,12 +68,12 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
           placeholder="you@studio.com"
           autoComplete="email"
           aria-invalid={state === 'error'}
-          className={`min-w-0 flex-1 bg-transparent outline-none placeholder:text-mist/60 ${compact ? 'text-sm' : 'text-base'}`}
+          className={`w-0 min-w-0 flex-1 self-stretch bg-transparent outline-none placeholder:text-mist/60 ${compact ? 'text-sm' : 'text-base'}`}
         />
         <button
           type="submit"
           disabled={state === 'loading'}
-          className={`flex shrink-0 items-center gap-2 rounded-full bg-ember font-medium text-night transition-colors hover:bg-ember-hi ${compact ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-sm'}`}
+          className={`flex shrink-0 items-center gap-2 rounded-full bg-ember font-medium text-night transition-colors hover:bg-ember-hi ${compact ? 'h-9 px-4 text-xs pointer-coarse:h-10' : 'h-12 px-6 text-sm'}`}
           data-cursor="hover"
         >
           {state === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" /> : compact ? 'Join' : <>Get 10% off <ArrowRight className="h-4 w-4" /></>}

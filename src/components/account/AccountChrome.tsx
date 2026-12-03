@@ -16,7 +16,7 @@ export function AccountChrome({ children }: { children: ReactNode }) {
         </span>
       </div>
       <header className="mx-auto flex h-20 w-full max-w-[1520px] items-center justify-between section-pad">
-        <Link href="/" aria-label="Noctis home" data-cursor="hover">
+        <Link href="/" aria-label="Noctis home" data-cursor="hover" className="flex h-10 min-w-10 items-center">
           <Logo />
         </Link>
         <Link

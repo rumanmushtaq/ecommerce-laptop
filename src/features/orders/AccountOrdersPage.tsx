@@ -12,7 +12,7 @@ export function AccountOrdersPage() {
   const { status } = useRequireShopper('/account/orders')
   return (
     <div className="mx-auto w-full max-w-[900px]">
-      <Link href="/account" className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-bone">
+      <Link href="/account" className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-bone pointer-coarse:min-h-10">
         <ArrowLeft className="h-4 w-4" /> My account
       </Link>
       <h1 className="mb-8 text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1] tracking-[-0.045em]">

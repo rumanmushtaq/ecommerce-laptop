@@ -149,7 +149,7 @@ export function PasswordField<TIn extends FieldValues, TOut>({
               aria-label={shown ? 'Hide password' : 'Show password'}
               aria-pressed={shown}
               data-cursor="hover"
-              className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone"
+              className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl pointer-coarse:right-1 pointer-coarse:h-10 pointer-coarse:w-10 text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone"
             >
               {shown ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
             </button>

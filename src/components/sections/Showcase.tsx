@@ -89,7 +89,7 @@ export function Showcase() {
           </AnimatePresence>
         </motion.div>
 
-        <div className="relative mx-auto grid h-full w-full max-w-[1520px] grid-rows-[1fr_auto] section-pad pt-24 pb-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:pb-0">
+        <div className="relative mx-auto grid h-full w-full max-w-[1520px] grid-rows-[minmax(0,1fr)_auto] section-pad pt-24 pb-6 max-lg:h-auto max-lg:min-h-0 max-lg:flex-1 max-lg:pt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:pb-0">
           {/* Copy */}
           <div className="relative z-10 order-2 lg:order-1">
             <p className="eyebrow mb-4 flex items-center gap-3 max-lg:hidden">
@@ -135,8 +135,8 @@ export function Showcase() {
           {/* 3D */}
           <div className="relative order-1 min-h-0 lg:order-2 lg:h-[78svh]">
             {/* The travelling laptop docks here and turns through the four chapters as you scroll */}
-            <div className="flex h-full items-center justify-center">
-              <CompanionSlot id="showcase" variant="noctis" pose="showcase" sizes="(min-width: 1024px) 55vw, 92vw" className="h-auto max-h-full w-full max-w-full" />
+            <div className="flex h-full items-center justify-center max-lg:[container-type:size]">
+              <CompanionSlot id="showcase" variant="noctis" pose="showcase" sizes="(min-width: 1024px) 55vw, 92vw" className="h-auto max-h-full w-full max-w-full max-lg:w-[min(100%,133.33cqh)]" />
             </div>
             {/* Spec callout */}
             <AnimatePresence mode="wait">
@@ -158,9 +158,9 @@ export function Showcase() {
         </div>
 
         {/* Chapter rail */}
-        <div className="relative mx-auto mb-5 grid w-full max-w-[1520px] grid-cols-4 gap-2 section-pad lg:mb-8">
+        <div className="relative mx-auto mb-5 grid w-full max-w-[1520px] grid-cols-4 gap-2 section-pad max-lg:mb-[84px] lg:mb-8">
           {chapters.map((ch, i) => (
-            <button key={ch.label} onClick={() => jump(i)} className="group text-left" data-cursor="hover">
+            <button key={ch.label} onClick={() => jump(i)} className="group text-left pointer-coarse:min-h-10" data-cursor="hover">
               <div className="h-[2px] overflow-hidden rounded-full bg-fg/10">
                 <motion.div
                   className="h-full origin-left"

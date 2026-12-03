@@ -42,7 +42,7 @@ export function FilterSection({ title, children, defaultOpen = true, testId }: {
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center justify-between gap-3 text-left text-sm font-medium text-bone"
+          className="flex w-full items-center justify-between gap-3 text-left text-sm font-medium text-bone pointer-coarse:-my-2.5 pointer-coarse:py-2.5"
         >
           {title}
           <ChevronDown className={`h-4 w-4 text-mist transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden />
@@ -58,7 +58,7 @@ export function FilterSection({ title, children, defaultOpen = true, testId }: {
 /** Checkbox row: label, count on the right. */
 export function CheckRow({ label, count, checked, onChange, testId }: { label: ReactNode; count?: number; checked: boolean; onChange: (checked: boolean) => void; testId?: string }) {
   return (
-    <label className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-sm text-bone/85 transition-colors hover:bg-fg/[0.04] hover:text-bone" data-testid={testId}>
+    <label className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 pointer-coarse:py-2.5 text-sm text-bone/85 transition-colors hover:bg-fg/[0.04] hover:text-bone" data-testid={testId}>
       <span className="relative grid h-[18px] w-[18px] shrink-0 place-items-center">
         <input
           type="checkbox"
@@ -82,7 +82,7 @@ export function Toggle({ label, checked, onChange, detail }: { label: string; ch
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 text-left text-sm text-bone/85 hover:bg-fg/[0.04]"
+      className="flex w-full items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 text-left text-sm text-bone/85 hover:bg-fg/[0.04] pointer-coarse:py-2"
     >
       <span>
         {label}

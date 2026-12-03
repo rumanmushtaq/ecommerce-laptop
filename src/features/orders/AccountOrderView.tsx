@@ -46,7 +46,7 @@ export function AccountOrderView({ number }: { number: string }) {
 
   return (
     <div className="mx-auto w-full max-w-[1180px] self-start">
-      <Link href="/account" className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-bone">
+      <Link href="/account" className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-bone pointer-coarse:min-h-10">
         <ArrowLeft className="h-4 w-4" /> My orders
       </Link>
       {body}

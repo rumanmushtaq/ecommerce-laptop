@@ -70,7 +70,7 @@ function BagRow({ line, max, onNavigate }: { line: BagLine; max: number; onNavig
         <Thumb src={line.image} sizes="96px" className="h-full w-full" />
       </Link>
       <div className="min-w-0 flex-1">
-        <Link href={productHref(line.slug)} onClick={onNavigate} prefetch={false} className="block truncate text-sm font-medium hover:text-ember-fg" data-testid="bag-line-name">
+        <Link href={productHref(line.slug)} onClick={onNavigate} prefetch={false} className="block truncate text-sm font-medium hover:text-ember-fg pointer-coarse:-my-2.5 pointer-coarse:py-2.5" data-testid="bag-line-name">
           {line.productName}
         </Link>
         <p className="truncate text-xs text-ember-fg">{line.variantName}</p>
@@ -84,7 +84,7 @@ function BagRow({ line, max, onNavigate }: { line: BagLine; max: number; onNavig
               onClick={() => setQuantity(line.variantId, line.quantity - 1)}
               disabled={line.quantity <= 1}
               aria-label="Decrease quantity"
-              className="grid h-8 w-8 place-items-center text-mist hover:text-bone disabled:opacity-30"
+              className="grid h-8 w-8 place-items-center text-mist hover:text-bone disabled:opacity-30 pointer-coarse:h-10 pointer-coarse:w-10"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
@@ -95,7 +95,7 @@ function BagRow({ line, max, onNavigate }: { line: BagLine; max: number; onNavig
               onClick={() => setQuantity(line.variantId, line.quantity + 1)}
               disabled={line.quantity >= max}
               aria-label="Increase quantity"
-              className="grid h-8 w-8 place-items-center text-mist hover:text-bone disabled:opacity-30"
+              className="grid h-8 w-8 place-items-center text-mist hover:text-bone disabled:opacity-30 pointer-coarse:h-10 pointer-coarse:w-10"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
@@ -105,7 +105,7 @@ function BagRow({ line, max, onNavigate }: { line: BagLine; max: number; onNavig
           </p>
         </div>
       </div>
-      <button onClick={() => remove(line.variantId)} aria-label={`Remove ${line.productName}`} className="self-start p-1 text-mist hover:text-plasma">
+      <button onClick={() => remove(line.variantId)} aria-label={`Remove ${line.productName}`} className="-m-2 grid h-10 w-10 shrink-0 place-items-center self-start text-mist hover:text-plasma">
         <Trash2 className="h-4 w-4" />
       </button>
     </motion.div>
@@ -139,13 +139,13 @@ function WishRow({ id }: { id: string }) {
           <button
             onClick={() => addBySlug.mutate({ slug: p.id, label: p.name }, { onSuccess: () => toggleWish(p) })}
             disabled={addBySlug.isPending}
-            className="flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-xs font-medium text-ink hover:bg-bone-hi disabled:opacity-70"
+            className="flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-xs font-medium text-ink hover:bg-bone-hi disabled:opacity-70 pointer-coarse:h-10 pointer-coarse:px-4"
           >
             <ShoppingBag className="h-3.5 w-3.5" /> Move to bag
           </button>
         </div>
       </div>
-      <button onClick={() => toggleWish(p)} aria-label={`Remove ${p.name} from wishlist`} className="self-start p-1 text-mist hover:text-plasma">
+      <button onClick={() => toggleWish(p)} aria-label={`Remove ${p.name} from wishlist`} className="-m-2 grid h-10 w-10 shrink-0 place-items-center self-start text-mist hover:text-plasma">
         <X className="h-4 w-4" />
       </button>
     </motion.div>
@@ -198,12 +198,12 @@ export function BagDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-y-0 right-0 z-[80] flex w-full max-w-[460px] flex-col border-l border-fg/[0.07] bg-coal/95 backdrop-blur-2xl"
+            className="fixed inset-y-0 right-0 z-[80] flex w-full max-w-[460px] flex-col border-l border-fg/[0.07] bg-coal/95 backdrop-blur-2xl light:bg-coal"
           >
             <div className="flex items-center justify-between px-6 pb-4 pt-6">
               <div className="flex gap-1 rounded-full bg-fg/[0.04] p-1">
                 {(['cart', 'wishlist'] as const).map((tab) => (
-                  <button key={tab} onClick={() => open(tab)} className="relative rounded-full px-4 py-1.5 text-sm" data-cursor="hover">
+                  <button key={tab} onClick={() => open(tab)} className="relative rounded-full px-4 py-1.5 text-sm pointer-coarse:py-2.5" data-cursor="hover">
                     {panel === tab && (
                       <motion.span layoutId="drawer-tab" className="absolute inset-0 rounded-full bg-fg/10" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
                     )}
@@ -306,7 +306,7 @@ export function BagDrawer() {
                   <Lock className="h-4 w-4" />
                   Checkout · {formatPKR(subtotal)}
                 </button>
-                <p className="mt-3 text-center text-[11px] text-mist">Prices confirmed at checkout · 30-day returns · 2-year warranty</p>
+                <p className="mt-3 text-center text-[11px] text-mist max-sm:text-xs">Prices confirmed at checkout · 30-day returns · 2-year warranty</p>
               </div>
             )}
           </motion.aside>
@@ -426,7 +426,7 @@ export function SearchOverlay() {
                 maxLength={100}
                 enterKeyHint="search"
               />
-              <button type="button" onClick={close} className="rounded-md bg-fg/[0.06] px-2 py-1 font-mono text-[10px] text-mist hover:text-bone">
+              <button type="button" onClick={close} className="rounded-md bg-fg/[0.06] px-2 py-1 font-mono text-[10px] text-mist hover:text-bone pointer-coarse:h-10 pointer-coarse:rounded-full pointer-coarse:px-3">
                 ESC
               </button>
             </form>
@@ -439,7 +439,7 @@ export function SearchOverlay() {
                     setActive(-1)
                     input.current?.focus()
                   }}
-                  className={`rounded-full border px-3 py-1 text-xs transition-colors ${q === s ? 'border-ember text-ember-fg' : 'border-fg/10 text-mist hover:border-fg/25 hover:text-bone'}`}
+                  className={`rounded-full border px-3 py-1 text-xs transition-colors pointer-coarse:px-3.5 pointer-coarse:py-3 ${q === s ? 'border-ember text-ember-fg' : 'border-fg/10 text-mist hover:border-fg/25 hover:text-bone'}`}
                 >
                   {s}
                 </button>
@@ -503,7 +503,7 @@ export function SearchOverlay() {
 /* ------------------------------------------------------------------ */
 
 export function MobileMenu() {
-  const { panel, close, open } = useStore()
+  const { panel, close, open, wishlist } = useStore()
   const router = useRouter()
   const customer = useSessionCustomer((s) => s.customer)
   const visible = panel === 'menu'
@@ -566,13 +566,16 @@ export function MobileMenu() {
             <p className="eyebrow mb-3">Categories</p>
             <div className="flex flex-wrap gap-2">
               {categories.map((c) => (
-                <button key={c.id} onClick={() => goTo(shopHref(c.id))} className="rounded-full border border-fg/10 px-4 py-2 text-sm text-bone/80">
+                <button key={c.id} onClick={() => goTo(shopHref(c.id))} className="rounded-full border border-fg/10 px-4 py-2.5 text-sm text-bone/80">
                   {c.title}
                 </button>
               ))}
             </div>
             <button onClick={() => open('search')} className="mt-8 flex h-12 w-full items-center gap-3 rounded-full border border-fg/10 px-5 text-mist">
               <Search className="h-4 w-4" /> Search laptops
+            </button>
+            <button onClick={() => open('wishlist')} className="mt-3 flex h-12 w-full items-center gap-3 rounded-full border border-fg/10 px-5 text-bone/90">
+              <Heart className="h-4 w-4 text-ember-fg" /> Wishlist{wishlist.length > 0 && <span className="font-mono text-xs text-mist">· {wishlist.length}</span>}
             </button>
             <Link
               href={customer ? '/account' : '/account/login'}

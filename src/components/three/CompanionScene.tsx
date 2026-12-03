@@ -135,7 +135,10 @@ function Traveller({ reduced }: { reduced: boolean }) {
     let pw = MathUtils.lerp(a.w, b.w, e)
     px = MathUtils.lerp(px, size.width * 0.95, travel)
     py = MathUtils.lerp(py, vh * 0.74, travel)
-    pw = MathUtils.lerp(pw, Math.min(pw, size.width * 0.13), travel)
+    // Below 1280px there is no margin beside the content for it to glide in, so it shrinks away between distant
+    // slots instead of sitting on top of cards and prices, and grows back as the next slot arrives
+    const parked = size.width < 1280 ? 0.001 : Math.min(pw, size.width * 0.13)
+    pw = MathUtils.lerp(pw, parked, travel)
     const slot = t < 0.5 ? a : b
 
     toWorld(px, py, v.p)

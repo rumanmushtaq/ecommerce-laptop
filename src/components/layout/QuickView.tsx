@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Clock, Hand, RotateCcw, ShieldCheck, Truck, X } from 'lucide-react'
+import { ArrowUpRight, Clock, Hand, Heart, RotateCcw, ShieldCheck, Truck, X } from 'lucide-react'
 import Link from 'next/link'
 import { productHref } from '../../lib/shop-links'
 import { useEffect, useRef, useState } from 'react'
@@ -148,7 +148,7 @@ export function QuickView() {
                 </button>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-bone/65">{product.blurb}</p>
-              <Link href={productHref(product.id)} prefetch={false} onClick={close} className="mt-3 inline-flex items-center gap-1.5 text-xs text-ember-fg hover:text-ember-soft">
+              <Link href={productHref(product.id)} prefetch={false} onClick={close} className="mt-3 inline-flex items-center gap-1.5 text-xs text-ember-fg hover:text-ember-soft tap-area">
                 Full details and specs <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
 
@@ -203,10 +203,10 @@ export function QuickView() {
                 </p>
               </div>
 
-              <div className="sticky bottom-0 -mx-6 mt-auto flex items-end justify-between gap-4 border-t border-fg/[0.07] bg-coal/95 px-6 pb-1 pt-5 backdrop-blur-xl sm:-mx-8 sm:px-8">
-                <div>
+              <div className="sticky bottom-0 -mx-6 mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 border-t border-fg/[0.07] bg-coal/95 px-6 pb-1 pt-5 backdrop-blur-xl sm:-mx-8 sm:flex-nowrap sm:gap-4 sm:px-8">
+                <div className="min-w-0">
                   {product.compareAt && <p className="text-sm text-mist line-through">{formatPrice(product.compareAt + (price - product.price))}</p>}
-                  <div className="relative h-9 overflow-hidden text-3xl font-medium tracking-tight">
+                  <div className="relative h-9 overflow-hidden whitespace-nowrap text-3xl font-medium tracking-tight max-sm:h-8 max-sm:text-[1.375rem] max-sm:leading-8">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span key={price} className="block" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
                         {formatPrice(price)}
@@ -214,16 +214,18 @@ export function QuickView() {
                     </AnimatePresence>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-[359px]:w-full">
                   <button
                     onClick={() => toggleWish(product)}
                     aria-pressed={wished}
                     aria-label={wished ? 'Remove from wishlist' : 'Save to wishlist'}
-                    className={`h-11 rounded-full border px-4 text-sm transition-colors ${wished ? 'border-plasma text-plasma' : 'border-fg/15 text-bone/80 hover:border-fg/30'}`}
+                    className={`flex h-11 shrink-0 items-center justify-center rounded-full border px-4 text-sm transition-colors max-sm:w-11 max-sm:px-0 ${wished ? 'border-plasma text-plasma' : 'border-fg/15 text-bone/80 hover:border-fg/30'}`}
                   >
-                    {wished ? 'Saved' : 'Save'}
+                    {/* phones: just the heart, so price and both buttons share one row */}
+                    <Heart className={`h-4 w-4 sm:hidden ${wished ? 'fill-current' : ''}`} aria-hidden />
+                    <span className="max-sm:sr-only">{wished ? 'Saved' : 'Save'}</span>
                   </button>
-                  <AddButton product={product} config={config} />
+                  <AddButton product={product} config={config} className="max-[359px]:flex-1" />
                 </div>
               </div>
             </div>

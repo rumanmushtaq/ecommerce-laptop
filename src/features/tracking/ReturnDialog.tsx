@@ -159,7 +159,7 @@ function ReturnDialogBody({ view, phone, defaultPhone, onClose, onDone }: Props)
             </h2>
             <p className="mt-1 text-[13.5px] text-mist">Choose what you&apos;re sending back. We&apos;ll call to arrange a free pickup.</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone">
+          <button type="button" onClick={onClose} aria-label="Close" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-mist transition-colors hover:bg-fg/[0.06] hover:text-bone">
             <X className="h-[18px] w-[18px]" />
           </button>
         </div>
@@ -192,7 +192,7 @@ function ReturnDialogBody({ view, phone, defaultPhone, onClose, onDone }: Props)
           <TextAreaField control={control} name="reason" label="What went wrong?" placeholder="The screen has a dead pixel near the top-left corner…" maxLength={1000} rows={4} />
           <FormAlert message={formState.errors.root?.server?.message} testId="return-error" />
           <SubmitButton pending={request.isPending}>{request.isPending ? 'Sending…' : 'Send return request'}</SubmitButton>
-          <p className="text-center text-[11.5px] text-mist">Returns are open for {RETURN_WINDOW_DAYS} days after delivery. Refunds go out once we receive the item.</p>
+          <p className="text-center text-[11.5px] text-mist max-sm:text-xs">Returns are open for {RETURN_WINDOW_DAYS} days after delivery. Refunds go out once we receive the item.</p>
         </form>
       </motion.div>
     </motion.div>

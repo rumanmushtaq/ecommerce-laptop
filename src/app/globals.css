@@ -242,6 +242,20 @@
     display: none;
   }
 
+  /* Touch screens: small text links and chips get a 40px hit area without changing how they look */
+  @media (pointer: coarse) {
+    .tap-area,
+    nav[aria-label='Breadcrumb'] a {
+      position: relative;
+    }
+    .tap-area::after,
+    nav[aria-label='Breadcrumb'] a::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc(50% - 20px));
+    }
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }

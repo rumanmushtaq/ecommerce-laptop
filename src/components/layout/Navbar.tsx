@@ -58,7 +58,7 @@ function IconButton({
       animate={pulseKey ? { scale: [1, 1.25, 0.92, 1] } : undefined}
       transition={{ duration: 0.5, ease: EASE }}
       whileHover={{ y: -1 }}
-      className="relative grid h-9 w-9 place-items-center rounded-full text-bone/80 sm:h-10 sm:w-10 transition-colors hover:bg-fg/8 hover:text-bone"
+      className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone"
     >
       {children}
       <AnimatePresence>
@@ -92,12 +92,12 @@ function PromoBar({ messages, onClose }: { messages: { text: string; target: str
   return (
     <motion.div
       initial={{ height: 0, opacity: 0 }}
-      animate={{ height: 34, opacity: 1 }}
+      animate={{ height: 'auto', opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}
       transition={{ duration: 0.5, ease: EASE }}
       className="relative overflow-hidden border-b border-fg/[0.06] bg-gradient-to-r from-ember/[0.12] via-peach/[0.10] to-ice/[0.10]"
     >
-      <button onClick={go} data-testid="announcement" data-target={p.target} className="flex h-[34px] w-full items-center justify-center gap-2 px-10 text-[12px] text-bone/85 hover:text-bone" data-cursor="hover">
+      <button onClick={go} data-testid="announcement" data-target={p.target} className="flex h-[34px] w-full items-center justify-center gap-2 px-10 text-[12px] pointer-coarse:h-10 pointer-coarse:px-12 text-bone/85 hover:text-bone" data-cursor="hover">
         <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-ember" />
         <AnimatePresence mode="wait">
           <motion.span
@@ -113,7 +113,7 @@ function PromoBar({ messages, onClose }: { messages: { text: string; target: str
         </AnimatePresence>
         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ember-fg" />
       </button>
-      <button onClick={onClose} aria-label="Dismiss announcement" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-mist hover:text-bone">
+      <button onClick={onClose} aria-label="Dismiss announcement" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-mist hover:text-bone pointer-coarse:right-1 pointer-coarse:h-10 pointer-coarse:w-10">
         <X className="h-3.5 w-3.5" />
       </button>
     </motion.div>
@@ -136,6 +136,7 @@ export function Navbar() {
   const [mega, setMega] = useState(false)
   const [promoClosed, setPromoClosed] = useState(false)
   const announcement = useSiteContent('announcement')
+  const promo = announcement.enabled && !solid && !promoClosed
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -163,21 +164,21 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50"
       onMouseLeave={() => setMega(false)}
     >
-      <AnimatePresence initial={false}>{announcement.enabled && !solid && !promoClosed && <PromoBar messages={announcement.messages} onClose={() => setPromoClosed(true)} />}</AnimatePresence>
+      <AnimatePresence initial={false}>{promo && <PromoBar messages={announcement.messages} onClose={() => setPromoClosed(true)} />}</AnimatePresence>
       <div
-        className={`mx-3 mt-3 flex h-16 max-w-[1520px] items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 md:mx-5 min-[1560px]:mx-auto ${
+        className={`mx-3 mt-3 flex h-16 max-w-[1520px] ${promo ? 'pointer-coarse:mt-1.5' : ''} items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 md:mx-5 min-[1560px]:mx-auto ${
           solid || mega
             ? 'border border-fg/[0.07] bg-ink/95 lg:bg-ink/70 shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-xl'
             : 'border border-transparent'
         }`}
       >
-        <Link href={home ? '#top' : '/'} aria-label="Noctis home" data-cursor="hover" className="pl-2">
+        <Link href={home ? '#top' : '/'} aria-label="Noctis home" data-cursor="hover" className="flex h-10 min-w-10 shrink-0 items-center pl-2">
           <Logo />
         </Link>
 
         <nav className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)} aria-label="Primary">
           <button
-            className="relative flex items-center gap-1 px-4 py-2 text-sm text-bone/75 transition-colors hover:text-bone"
+            className="relative flex items-center gap-1 whitespace-nowrap px-4 py-2 text-sm text-bone/75 transition-colors hover:text-bone lg:max-xl:px-2.5 pointer-coarse:py-2.5"
             onMouseEnter={() => {
               setHovered('collections')
               setMega(true)
@@ -201,7 +202,7 @@ export function Navbar() {
                 setMega(false)
               }}
               data-cursor="hover"
-              className="relative px-4 py-2 text-sm text-bone/75 transition-colors hover:text-bone"
+              className="relative whitespace-nowrap px-4 py-2 text-sm text-bone/75 transition-colors hover:text-bone lg:max-xl:px-2.5 pointer-coarse:py-2.5"
             >
               {hovered === l.id && (
                 <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
@@ -215,24 +216,27 @@ export function Navbar() {
           <button
             onClick={() => open('search')}
             data-cursor="hover"
-            className="mr-1 hidden h-10 items-center gap-2.5 rounded-full border border-fg/10 pl-3.5 pr-2 text-sm text-mist transition-colors hover:border-fg/20 hover:text-bone md:flex"
+            aria-label="Search laptops"
+            className="mr-1 hidden h-10 items-center gap-2.5 whitespace-nowrap rounded-full border border-fg/10 pl-3.5 pr-2 text-sm text-mist transition-colors hover:border-fg/20 hover:text-bone md:flex lg:max-xl:w-10 lg:max-xl:justify-center lg:max-xl:px-0"
           >
             <Search className="h-4 w-4" />
-            <span className="pr-6">Search laptops</span>
-            <kbd className="rounded-md bg-fg/[0.07] px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+            <span className="pr-6 lg:max-xl:hidden">Search laptops</span>
+            <kbd className="rounded-md bg-fg/[0.07] px-1.5 py-0.5 font-mono text-[10px] lg:max-xl:hidden">⌘K</kbd>
           </button>
           <span className="md:hidden">
             <IconButton label="Search" onClick={() => open('search')}>
               <Search className="h-[18px] w-[18px]" />
             </IconButton>
           </span>
-          <IconButton label={`Wishlist, ${wishlist.length} items`} onClick={() => open('wishlist')} badge={wishlist.length}>
-            <Heart className="h-[18px] w-[18px]" />
-          </IconButton>
+          <span className="max-sm:hidden">
+            <IconButton label={`Wishlist, ${wishlist.length} items`} onClick={() => open('wishlist')} badge={wishlist.length}>
+              <Heart className="h-[18px] w-[18px]" />
+            </IconButton>
+          </span>
           <IconButton label={`Bag, ${count} items`} onClick={() => open('cart')} badge={count} pulseKey={cartPulse}>
             <ShoppingBag className="h-[18px] w-[18px]" />
           </IconButton>
-          <ThemeToggle className="relative hidden h-10 w-10 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone sm:grid" />
+          <ThemeToggle className="relative hidden h-10 w-10 shrink-0 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone sm:grid" />
           <UserMenu />
           <span className="lg:hidden">
             <IconButton label="Open menu" onClick={() => open('menu')}>

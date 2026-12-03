@@ -246,7 +246,7 @@ export function Offers() {
                       <span className="font-mono text-[9px] uppercase tracking-wider">this week</span>
                     </span>
                   </div>
-                  <CompanionSlot id="offers" variant="eclipse" pose="float" sizes="(min-width: 1024px) 640px, 92vw" className="mx-auto w-full max-w-[640px]" />
+                  <CompanionSlot id="offers" variant="eclipse" pose="float" sizes="(min-width: 1024px) 640px, 92vw" className="mx-auto w-full max-w-[640px] md:max-lg:max-w-[560px]" />
                 </div>
 
                 <div className="flex flex-wrap items-end justify-between gap-5">

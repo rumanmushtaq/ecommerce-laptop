@@ -196,7 +196,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
           className="min-w-0"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={brandHref(p.brand.slug)} className="rounded-full bg-fg/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/85 hover:text-ember-fg">
+            <Link href={brandHref(p.brand.slug)} className="tap-area rounded-full bg-fg/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/85 hover:text-ember-fg">
               {p.brand.name}
             </Link>
             {p.badge && <span className="rounded-full bg-bone px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
@@ -333,7 +333,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
             <h2 id="related-title" className="text-2xl font-medium tracking-tight">
               You might also like
             </h2>
-            <Link href={categoryHref(p.category.slug, p.subcategory.slug)} className="text-sm text-mist hover:text-bone">
+            <Link href={categoryHref(p.category.slug, p.subcategory.slug)} className="tap-area text-sm text-mist hover:text-bone">
               See all {p.subcategory.name}
             </Link>
           </div>

@@ -152,13 +152,13 @@ export function WhyUs() {
         aside="We are a boutique with warehouse prices. Here is what you get with every machine, whatever it costs."
       />
 
-      {/* Bento: 4×2 on desktop — delivery (wide), live chat (tall), four single tiles */}
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4 lg:grid-rows-[310px_310px]">
+      {/* Bento: 4×2 on desktop (xl+), 2 columns below — delivery (wide), live chat (tall), four single tiles */}
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-flow-dense xl:grid-cols-4 xl:grid-rows-[310px_310px]">
         <Tile tint="#ff7a1a" icon={Truck} title="48h express, insured" copy={deliveryCopy} className="sm:col-span-2" delay={0}>
           <DeliveryMap reduce={reduce} />
         </Tile>
 
-        <Tile tint="#c9c9cf" icon={Headphones} title="Humans, 24/7" copy="Real technicians on chat and phone — not bots." className="sm:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-span-2" delay={0.08}>
+        <Tile tint="#c9c9cf" icon={Headphones} title="Humans, 24/7" copy="Real technicians on chat and phone — not bots." className="sm:col-span-2 xl:col-span-1 xl:col-start-3 xl:row-span-2" delay={0.08}>
           <Chat />
         </Tile>
 
@@ -196,7 +196,7 @@ export function WhyUs() {
         </Tile>
 
         <Tile tint="#fb923c" icon={CreditCard} title="Secure payments" copy="PCI-DSS Level 1, 3-D Secure, pay-in-4 at 0% APR." delay={0.2}>
-          <div className="relative grid h-full place-items-center">
+          <div aria-hidden className="relative grid h-full place-items-center">
             {['#ff7a1a', '#c9c9cf', '#ffb35c'].map((c, i) => (
               <motion.div
                 key={c}
@@ -217,7 +217,7 @@ export function WhyUs() {
           </div>
         </Tile>
 
-        <Tile tint="#ffb35c" icon={RotateCcw} title="30-day returns" copy="We collect from your door. No restocking fee." className="lg:col-start-4" delay={0.24}>
+        <Tile tint="#ffb35c" icon={RotateCcw} title="30-day returns" copy="We collect from your door. No restocking fee." className="xl:col-start-4" delay={0.24}>
           <div className="grid h-full place-items-center">
             <div className="relative grid h-24 w-24 place-items-center">
               <RotateCcw className={`h-20 w-20 text-plasma/80 ${reduce ? '' : 'animate-[spin-slow_9s_linear_infinite_reverse]'}`} strokeWidth={1} />

@@ -55,7 +55,7 @@ export function preferenceFor(p: Product, c?: LineConfig): VariantPreference | u
 }
 
 /** Adds the real store product behind a landing card (its slug is the card's id). */
-export function AddButton({ product, compact = false, config }: { product: Product; compact?: boolean; config?: LineConfig }) {
+export function AddButton({ product, compact = false, config, className = '' }: { product: Product; compact?: boolean; config?: LineConfig; className?: string }) {
   const addBySlug = useAddBySlug()
   const [done, setDone] = useState(false)
   const state = addBySlug.isPending ? 'loading' : done ? 'done' : 'idle'
@@ -79,7 +79,7 @@ export function AddButton({ product, compact = false, config }: { product: Produ
       data-cursor="hover"
       className={`relative flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full text-sm font-medium transition-colors ${
         state === 'done' ? 'bg-emerald-400 text-night' : 'bg-bone text-ink hover:bg-ember hover:text-night'
-      } ${compact ? 'w-11' : 'px-5'}`}
+      } ${compact ? 'w-11' : 'px-5'} shrink-0 whitespace-nowrap ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -130,12 +130,12 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
             <span className="absolute -inset-x-10 -top-1/2 h-full rounded-full bg-white/20 opacity-30 blur-3xl transition-opacity duration-700 group-hover:opacity-60" />
             <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-[130%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-[420%]" />
           </span>
-          <div className="relative z-40 flex items-start justify-between">
+          <div className="pointer-events-none relative z-40 flex items-start justify-between">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-black/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">{p.brand}</span>
               {p.badge && <span className="rounded-full bg-bone px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-ink">{p.badge}</span>}
             </div>
-            <span className={feature ? 'md:hidden' : ''}>
+            <span className={`pointer-events-auto ${feature ? 'md:hidden' : ''}`}>
               <WishButton product={p} />
             </span>
           </div>
@@ -205,12 +205,12 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
             ))}
           </dl>
 
-          <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6">
             <div>
               {save > 0 && <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-ember-fg">Save {formatPrice(save)}</p>}
-              <p className="flex items-baseline gap-2">
-                <span className="text-2xl font-medium tracking-tight">{formatPrice(p.price)}</span>
-                {p.compareAt && <span className="text-sm text-mist line-through">{formatPrice(p.compareAt)}</span>}
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="whitespace-nowrap text-2xl font-medium tracking-tight">{formatPrice(p.price)}</span>
+                {p.compareAt && <span className="whitespace-nowrap text-sm text-mist line-through">{formatPrice(p.compareAt)}</span>}
               </p>
               <p className="mt-0.5 font-mono text-[10px] text-mist">or {formatPrice(Math.ceil(p.price / 12))}/mo · 0% APR</p>
             </div>

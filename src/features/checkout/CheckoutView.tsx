@@ -336,7 +336,7 @@ export function CheckoutView() {
                     ? `Place order · ${formatPKR(quote.data.total)}`
                     : 'Place order'}
             </MagneticButton>
-            <p className="flex items-center justify-center gap-2 text-center text-[11.5px] text-mist">
+            <p className="flex items-center justify-center gap-2 text-center text-[11.5px] text-mist max-sm:text-xs">
               <Truck className="h-3.5 w-3.5" /> Delivered in 2–4 days · 30-day returns · 2-year warranty
             </p>
           </OrderSummary>

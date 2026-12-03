@@ -72,7 +72,7 @@ export function LoginForm({ next }: { next: string }) {
           label="Password"
           autoComplete="current-password"
           aside={
-            <Link href="/account/forgot-password" className="text-[13px] text-mist underline-offset-4 hover:text-ember-fg hover:underline">
+            <Link href="/account/forgot-password" className="text-[13px] text-mist underline-offset-4 hover:text-ember-fg hover:underline pointer-coarse:-my-2.5 pointer-coarse:inline-block pointer-coarse:py-2.5">
               Forgot password?
             </Link>
           }

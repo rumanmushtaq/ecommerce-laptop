@@ -38,10 +38,10 @@ export function Footer() {
   const col = (title: string, items: React.ReactNode) => (
     <div>
       <p className="eyebrow mb-5">{title}</p>
-      <ul className="space-y-3 text-sm">{items}</ul>
+      <ul className="space-y-3 text-sm pointer-coarse:space-y-0">{items}</ul>
     </div>
   )
-  const link = 'text-bone/70 transition-colors hover:text-bone'
+  const link = 'text-bone/70 transition-colors hover:text-bone pointer-coarse:inline-flex pointer-coarse:min-h-10 pointer-coarse:items-center'
 
   return (
     <footer className="relative overflow-hidden border-t border-fg/[0.07] bg-coal/70 pt-20">
@@ -125,11 +125,11 @@ export function Footer() {
             <span>© 2026 Noctis Ltd. Prices in USD incl. taxes.</span>
             <button
               onClick={() => (smooth.lenis ? smooth.lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-              className="group flex items-center gap-2 text-bone/80 hover:text-bone"
+              className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-bone/80 hover:text-bone"
               data-cursor="hover"
             >
               Back to top
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-fg/15 transition-transform group-hover:-translate-y-1">
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-fg/15 transition-transform group-hover:-translate-y-1 pointer-coarse:h-10 pointer-coarse:w-10">
                 <ArrowUp className="h-4 w-4" />
               </span>
             </button>

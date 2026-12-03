@@ -8,7 +8,7 @@ import { firstName, useLogout, useMe, useSessionCustomer } from '../../lib/sessi
 import { EASE } from '../ui/primitives'
 
 const iconButton =
-  'relative grid h-9 w-9 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone sm:h-10 sm:w-10'
+  'relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-bone/80 transition-colors hover:bg-fg/8 hover:text-bone'
 
 /**
  * Account entry in the navbar. Renders a plain "Sign in" link straight away (no waiting on the API),

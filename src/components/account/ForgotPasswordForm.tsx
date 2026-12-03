@@ -52,7 +52,7 @@ export function ForgotPasswordForm() {
       }
       subtitle="Enter the email you signed up with and we’ll send you a link to choose a new one."
       footer={
-        <Link href="/account/login" className="inline-flex items-center gap-1.5 font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
+        <Link href="/account/login" className="inline-flex items-center gap-1.5 pointer-coarse:min-h-10 font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to sign in
         </Link>
       }

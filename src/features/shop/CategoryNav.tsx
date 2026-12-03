@@ -72,7 +72,7 @@ export function CategoryNav({
   if (!cat || cat.subcategories.length < 2) return null
   const fc = counts.get(cat.slug)
   const pill = (active: boolean) =>
-    `inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors ${
+    `inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors pointer-coarse:h-10 ${
       active ? 'border-ember/60 bg-ember/15 text-bone' : 'border-fg/10 text-bone/75 hover:border-fg/25 hover:text-bone'
     }`
   return (

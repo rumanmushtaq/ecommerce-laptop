@@ -103,7 +103,7 @@ export function Gaming() {
             <LayoutGroup id="rigs">
               <div className="mt-9 inline-flex flex-wrap gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
                 {rigs.map((r, i) => (
-                  <button key={r.id} onClick={() => setRig(i)} className="relative rounded-full px-4 py-2 text-sm" data-cursor="hover" aria-pressed={i === rig}>
+                  <button key={r.id} onClick={() => setRig(i)} className="relative rounded-full px-4 py-2 text-sm pointer-coarse:py-2.5" data-cursor="hover" aria-pressed={i === rig}>
                     {i === rig && (
                       <motion.span layoutId="rig-pill" className="absolute inset-0 rounded-full bg-gradient-to-r from-plasma to-volt" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
                     )}
@@ -174,7 +174,7 @@ export function Gaming() {
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{product.brand}</p>
                 <p className="text-lg font-semibold">
-                  <Link href={productHref(product.id)} prefetch={false} className="transition-colors hover:text-plasma">
+                  <Link href={productHref(product.id)} prefetch={false} className="tap-area transition-colors hover:text-plasma">
                     {product.name}
                   </Link>
                 </p>
