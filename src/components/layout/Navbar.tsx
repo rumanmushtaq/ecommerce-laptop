@@ -166,7 +166,7 @@ export function Navbar() {
     >
       <AnimatePresence initial={false}>{promo && <PromoBar messages={announcement.messages} onClose={() => setPromoClosed(true)} />}</AnimatePresence>
       <div
-        className={`mx-3 mt-3 flex h-16 max-w-[1520px] ${promo ? 'pointer-coarse:mt-1.5' : ''} items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 md:mx-5 min-[1560px]:mx-auto ${
+        className={`mx-auto mt-3 flex h-16 w-[calc(100%-1.5rem)] max-w-[1520px] md:w-[calc(100%-2.5rem)] ${promo ? 'pointer-coarse:mt-1.5' : ''} items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 ${
           solid || mega
             ? 'border border-fg/[0.07] bg-ink/95 lg:bg-ink/70 shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--shade)_90%,transparent)] backdrop-blur-xl'
             : 'border border-transparent'

@@ -59,10 +59,13 @@ function Traveller({ reduced }: { reduced: boolean }) {
   const morphG = useRef<Group>(null)
   const burst = useRef<Mesh>(null)
   const shadow = useRef<Mesh>(null)
+  const halo = useRef<Group>(null)
   const drive = useRef({ lid: 1.85, power: 1 })
   const [shown, setShown] = useState<{ variant: VariantKey; body?: string }>({ variant: 'noctis' })
   // Designs are compared as "variant|body" keys
   const state = useRef({ shown: 'noctis|', morph: -1, target: 'noctis|', swapped: false, burst: -1, first: true })
+  // Orbit mode (parked between distant slots): turntable angle, smoothed scroll speed and last scroll position
+  const orbit = useRef({ spin: 0, vel: 0, lastY: -1, base: -0.5 })
   const { camera, size } = useThree()
 
   const v = useMemo(() => ({ ndc: new Vector3(), p: new Vector3(), l: new Vector3(), r: new Vector3() }), [])
@@ -133,11 +136,12 @@ function Traveller({ reduced }: { reduced: boolean }) {
     let px = MathUtils.lerp(a.cx, b.cx, e)
     let py = MathUtils.lerp(a.cy, b.cy, e)
     let pw = MathUtils.lerp(a.w, b.w, e)
-    px = MathUtils.lerp(px, size.width * 0.95, travel)
-    py = MathUtils.lerp(py, vh * 0.74, travel)
     // Below 1280px there is no margin beside the content for it to glide in, so it shrinks away between distant
     // slots instead of sitting on top of cards and prices, and grows back as the next slot arrives
     const parked = size.width < 1280 ? 0.001 : Math.min(pw, size.width * 0.13)
+    // Parked fully on screen in the right margin (its spin and orbit ring need the whole footprint visible)
+    px = MathUtils.lerp(px, size.width - parked * 0.72 - 16, travel)
+    py = MathUtils.lerp(py, vh * 0.7, travel)
     pw = MathUtils.lerp(pw, parked, travel)
     const slot = t < 0.5 ? a : b
 
@@ -178,12 +182,36 @@ function Traveller({ reduced }: { reduced: boolean }) {
       rotY = -0.55 + (reduced ? 0 : Math.sin(time * 0.45) * 0.25)
       rotX = 0.18 + (reduced ? 0 : Math.sin(time * 0.6) * 0.04)
     }
-    // A slow tumble while gliding between distant slots
-    rotY += travel * Math.PI * 0.85
-    rotX += travel * 0.35
-    or.rotation.y = MathUtils.damp(or.rotation.y, rotY, 5, dt)
+    // ---- Orbit mode while parked between distant slots: a turntable spin that speeds up and leans with the
+    // scroll, the lid breathing open and shut, and a glowing ring circling it. Reduced motion: still, facing front.
+    const ob = orbit.current
+    const y = window.scrollY
+    const rawVel = ob.lastY < 0 || dt <= 0 ? 0 : (y - ob.lastY) / dt
+    ob.lastY = y
+    ob.vel = MathUtils.damp(ob.vel, MathUtils.clamp(rawVel, -4000, 4000), 6, dt)
+    const parkedIn = travel * travel * travel * travel
+    if (!reduced && travel > 0.98) ob.spin += dt * (0.55 + Math.min(3.2, Math.abs(ob.vel) / 700)) * parkedIn
+    else ob.spin = MathUtils.damp(ob.spin, Math.round(ob.spin / (Math.PI * 2)) * Math.PI * 2, 4, dt)
+    // Wrapped to (-π, π]: the 2π jump at the seam is invisible while fully parked, and the spin unwinds to 0 before it leaves
+    const turn = ob.spin - Math.PI * 2 * Math.round(ob.spin / (Math.PI * 2))
+    const lean = reduced ? 0 : MathUtils.clamp(ob.vel / 2600, -0.35, 0.35)
+    rotY = MathUtils.lerp(rotY, -0.45 + pointer.x * 0.15, travel)
+    rotX = MathUtils.lerp(rotX, 0.22 + lean, travel)
+    if (!reduced) lid = MathUtils.lerp(lid, 1.5 + Math.sin(time * 0.8) * 0.32, travel)
+    ob.base = MathUtils.damp(ob.base, rotY, 5, dt)
+    or.rotation.y = ob.base + turn
     or.rotation.x = MathUtils.damp(or.rotation.x, rotX, 5, dt)
     if (!reduced) or.position.y = Math.sin(time * 0.9) * 0.05
+
+    const orbitRing = halo.current
+    if (orbitRing) {
+      orbitRing.visible = travel > 0.02
+      orbitRing.rotation.z += dt * (reduced ? 0 : 0.9 + Math.abs(ob.vel) / 900)
+      orbitRing.scale.setScalar(0.85 + 0.15 * travel)
+      orbitRing.children.forEach((c, i) => {
+        ;((c as Mesh).material as MeshBasicMaterial).opacity = travel * (i === 0 ? 0.75 : 1)
+      })
+    }
 
     // ---- Design swap: spin a full turn, dip the screen, swap the model at the edge-on moment
     const want = `${slot.variant}|${slot.body ?? ''}`
@@ -234,6 +262,17 @@ function Traveller({ reduced }: { reduced: boolean }) {
 
   return (
     <group ref={outer}>
+      {/* Orbit ring shown while parked: a thin brand-orange loop with a bright comet riding it */}
+      <group ref={halo} rotation-x={1.05} visible={false}>
+        <mesh>
+          <torusGeometry args={[2.35, 0.022, 8, 160]} />
+          <meshBasicMaterial color="#ff7a1a" transparent opacity={0} toneMapped={false} depthWrite={false} />
+        </mesh>
+        <mesh position={[2.35, 0, 0]}>
+          <sphereGeometry args={[0.11, 16, 16]} />
+          <meshBasicMaterial color="#ffb27a" transparent opacity={0} toneMapped={false} depthWrite={false} />
+        </mesh>
+      </group>
       <group ref={orient}>
         <mesh ref={shadow} rotation-x={-Math.PI / 2} position={[0, -0.97, 0.15]}>
           <planeGeometry args={[5.2, 3.4]} />
