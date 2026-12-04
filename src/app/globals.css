@@ -139,6 +139,11 @@
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
     overflow-x: clip;
+    /* Page scrollbar: black thumb on light, a dark grey one on dark so it stays visible against the ink */
+    scrollbar-color: #3a3a3e var(--c-ink);
+  }
+  html[data-theme='light'] {
+    scrollbar-color: #0a0a0b var(--c-ink);
   }
   body {
     background: var(--c-ink);
