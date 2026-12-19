@@ -323,7 +323,7 @@ export function handleOrdersRequest(s: OrdersState, method: string, path: string
       ship: { name: input.name, email: input.email ?? null, address: input.address, city: input.city, province: input.province, postalCode: input.postalCode ?? null, note: input.note ?? null },
       returns: [],
     })
-    return { status: 201, body: { number, total: priced.total, trackUrl: `/track?number=${number}&phone=${encodeURIComponent(input.phone)}` } }
+    return { status: 201, body: { number, total: priced.total, trackUrl: `/track?number=${number}#phone=${encodeURIComponent(input.phone)}` } }
   }
 
   if (method === 'GET' && path === '/track') {

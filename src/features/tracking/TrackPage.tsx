@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, PackageSearch, Search } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { Accent } from '@/components/account/AuthScreen'
@@ -11,6 +11,7 @@ import { FormAlert, TextField } from '@/components/account/fields'
 import { MagneticButton } from '@/components/ui/primitives'
 import { isApiError } from '@/lib/api'
 import { applyServerError } from '@/lib/forms'
+import { rememberPhone, useLinkPhone } from '@/lib/link-phone'
 import { formatPhone } from '@/lib/session'
 import { trackQuerySchema } from '@/shared'
 import { useTrack } from './api'
@@ -26,24 +27,31 @@ export function TrackPage() {
   const pathname = usePathname()
   const params = useSearchParams()
   const rawNumber = params.get('number') ?? ''
-  const rawPhone = params.get('phone') ?? ''
+  // The phone never goes in the query string: a link carries it in #phone=… (read once, then removed from the
+  // address bar) and the form keeps what was typed in memory
+  const link = useLinkPhone(rawNumber)
+  const [typedPhone, setTypedPhone] = useState<string | null>(null)
+  const rawPhone = typedPhone ?? link.phone ?? ''
 
-  // The URL is the query: /track?number=NX-10042&phone=… opens straight onto the result
+  // /track?number=NX-10042#phone=… opens straight onto the result
   const query = useMemo(() => {
     const parsed = trackQuerySchema.safeParse({ number: rawNumber, phone: rawPhone })
     return parsed.success ? parsed.data : null
   }, [rawNumber, rawPhone])
   const track = useTrack(query)
 
-  const { control, handleSubmit, setError, trigger, formState } = useForm<In, unknown, Out>({
+  const { control, handleSubmit, setError, setValue, trigger, formState } = useForm<In, unknown, Out>({
     resolver: zodResolver(trackQuerySchema),
-    defaultValues: { number: rawNumber, phone: rawPhone ? formatPhone(rawPhone) : '' },
+    defaultValues: { number: rawNumber, phone: '' },
   })
+  useEffect(() => {
+    if (link.phone) setValue('phone', formatPhone(link.phone))
+  }, [link.phone, setValue])
 
   // A deep link with a malformed number or phone shows what's wrong straight away
   useEffect(() => {
-    if ((rawNumber || rawPhone) && !query) void trigger()
-  }, [rawNumber, rawPhone, query, trigger])
+    if (link.ready && (rawNumber || rawPhone) && !query) void trigger()
+  }, [link.ready, rawNumber, rawPhone, query, trigger])
 
   // Same calm answer whether the number or the phone was wrong
   const { error, errorUpdatedAt } = track
@@ -56,10 +64,14 @@ export function TrackPage() {
   const onSubmit = handleSubmit((values) => {
     const same = query && query.number === values.number && query.phone === values.phone
     if (same) void track.refetch()
-    else router.replace(`${pathname}?${new URLSearchParams({ number: values.number, phone: values.phone })}`, { scroll: false })
+    else {
+      rememberPhone(values.number, values.phone)
+      setTypedPhone(values.phone)
+      if (values.number !== rawNumber) router.replace(`${pathname}?${new URLSearchParams({ number: values.number })}`, { scroll: false })
+    }
   })
 
-  const loading = !!query && track.isPending
+  const loading = (!!rawNumber && !link.ready) || (!!query && track.isPending)
   const fetching = track.isFetching
 
   return (

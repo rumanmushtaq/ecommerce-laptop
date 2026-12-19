@@ -9,6 +9,7 @@ import { useAccountOrder } from '@/features/orders/api'
 import { deliveryWindow, ItemList, Panel, Totals } from '@/features/orders/ui'
 import { useTrack } from '@/features/tracking/api'
 import { friendlyMessage, isApiError } from '@/lib/api'
+import { phoneFragment, useLinkPhone } from '@/lib/link-phone'
 import { firstName, useMe, useSessionCustomer } from '@/lib/session'
 import { formatPKR, trackQuerySchema, type TrackingView } from '@/shared'
 import { useCheckoutStore } from './store'
@@ -23,19 +24,21 @@ const STEPS = [
 const primary = 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ember px-6 text-sm font-medium text-night transition-colors hover:bg-ember-hi'
 const ghost = 'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-fg/15 px-6 text-sm text-bone/85 transition-colors hover:bg-fg/5'
 
-/** /order/NX-…?phone=… — the thank-you page right after checkout, built from GET /track (or the account copy). */
-export function OrderConfirmation({ number, phone }: { number: string; phone: string | null }) {
+/** /order/NX-…#phone=… — the thank-you page right after checkout, built from GET /track (or the account copy). */
+export function OrderConfirmation({ number }: { number: string }) {
   useMe()
   const { customer, status } = useSessionCustomer()
+  const { phone, ready } = useLinkPhone(number)
   const lookup = useMemo(() => {
     const parsed = trackQuerySchema.safeParse({ number, phone: phone ?? '' })
     return parsed.success ? parsed.data : null
   }, [number, phone])
   const tracked = useTrack(lookup)
-  const own = useAccountOrder(number, !lookup && status === 'signedIn')
+  const own = useAccountOrder(number, ready && !lookup && status === 'signedIn')
   const q = lookup ? tracked : own
-  const trackHref = `/track?${new URLSearchParams(lookup ? { number: lookup.number, phone: lookup.phone } : { number })}`
+  const trackHref = `/track?${new URLSearchParams({ number: lookup?.number ?? number })}${lookup ? phoneFragment(lookup.phone) : ''}`
 
+  if (!ready) return <Skeleton />
   if (!lookup && status === 'signedOut') {
     return (
       <Message icon={<SearchX className="h-6 w-6" />} title="Find your order" body={`To see ${number}, enter the mobile number you checked out with.`} testId="order-need-phone">

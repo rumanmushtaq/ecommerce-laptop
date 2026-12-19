@@ -14,16 +14,30 @@ const steps = (page: Page) => page.getByTestId('timeline-step')
 const step = (page: Page, status: string) => page.locator(`[data-testid="timeline-step"][data-status="${status}"]`)
 
 test.describe('track — lookup', () => {
-  test('the form finds an order (any phone format, lower-case number) and puts it in the URL', async ({ page }) => {
+  test('the form finds an order (any phone format, lower-case number) and puts the number, never the phone, in the URL', async ({ page }) => {
     const orders = await setup(page)
     await page.goto('/track')
     await expect(page.getByTestId('track-idle')).toBeVisible()
     await page.getByLabel('Order number').fill('nx-10040')
     await page.getByLabel('Mobile number').fill('+92 300 123 4567')
     await page.getByRole('button', { name: 'Track order' }).click()
-    await expect(page).toHaveURL(/\/track\?number=NX-10040&phone=%2B923001234567$/)
+    await expect(page).toHaveURL(/\/track\?number=NX-10040$/)
     await expect(page.getByTestId('tracking-number-heading')).toHaveText('NX-10040')
     expect(orders.last('GET /track')?.query.get('phone')).toBe('+923001234567')
+  })
+
+  test('a #phone= link (and an old ?phone= one) opens the order, then the phone leaves the address bar; refresh still works', async ({ page }) => {
+    const orders = await setup(page)
+    await page.goto('/track?number=NX-10040#phone=%2B923001234567')
+    await expect(page.getByTestId('tracking-number-heading')).toHaveText('NX-10040')
+    await expect(page).toHaveURL(/\/track\?number=NX-10040$/)
+    expect(orders.last('GET /track')?.query.get('phone')).toBe('+923001234567')
+    await page.reload()
+    await expect(page.getByTestId('tracking-number-heading')).toHaveText('NX-10040')
+
+    await page.goto('/track?number=NX-10039&phone=03001234567')
+    await expect(page.getByTestId('tracking-number-heading')).toHaveText('NX-10039')
+    await expect(page).toHaveURL(/\/track\?number=NX-10039$/)
   })
 
   test('wrong phone and wrong number get the same calm 404 message', async ({ page }) => {

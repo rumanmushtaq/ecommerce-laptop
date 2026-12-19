@@ -21,7 +21,7 @@ test.describe('checkout — happy paths', () => {
     await fillCheckout(page)
     await page.getByTestId('place-order').click()
 
-    await expect(page).toHaveURL(/\/order\/NX-10042\?phone=%2B923217654321$/)
+    await expect(page).toHaveURL(/\/order\/NX-10042$/)
     await expect(page.getByTestId('order-number')).toHaveText('NX-10042')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Thank you, Bilal.')
     await expect(page.getByTestId('cash-due')).toContainText('Rs 805,000')
@@ -51,7 +51,7 @@ test.describe('checkout — happy paths', () => {
     expect(body.promoCode).toBeUndefined()
 
     await page.getByTestId('track-order-link').click()
-    await expect(page).toHaveURL(/\/track\?number=NX-10042&phone=%2B923217654321/)
+    await expect(page).toHaveURL(/\/track\?number=NX-10042$/)
     await expect(page.getByTestId('tracking-view')).toBeVisible()
     await expect(page.getByTestId('timeline-step').first()).toHaveAttribute('data-state', 'current')
     await expect(page.getByLabel('Mobile number', { exact: true })).toHaveValue('0321 7654321')

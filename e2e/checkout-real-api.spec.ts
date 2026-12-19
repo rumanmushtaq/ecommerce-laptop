@@ -31,7 +31,7 @@ test('seeded product → bag → guest checkout → confirmation → tracking', 
   await page.getByLabel('Province', { exact: true }).selectOption('Punjab')
   await page.getByTestId('place-order').click()
 
-  await expect(page).toHaveURL(/\/order\/NX-\d+\?phone=/)
+  await expect(page).toHaveURL(/\/order\/NX-\d+$/)
   const number = (await page.getByTestId('order-number').textContent())!.trim()
   expect(number).toMatch(/^NX-\d{5,}$/)
   await expect(page.getByTestId('order-item-name').first()).toHaveText(product!.name)

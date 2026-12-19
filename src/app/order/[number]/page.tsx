@@ -1,9 +1,9 @@
 import { OrderConfirmation } from '../../../features/checkout/OrderConfirmation'
 
-type Props = { params: Promise<{ number: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
+type Props = { params: Promise<{ number: string }> }
 
-export default async function OrderPage({ params, searchParams }: Props) {
-  const [{ number }, sp] = await Promise.all([params, searchParams])
-  const phone = typeof sp.phone === 'string' ? sp.phone.slice(0, 20) : null
-  return <OrderConfirmation number={decodeURIComponent(number).toUpperCase().slice(0, 20)} phone={phone} />
+/** /order/NX-…#phone=…: the phone stays in the #fragment and is read in the browser (see useLinkPhone). */
+export default async function OrderPage({ params }: Props) {
+  const { number } = await params
+  return <OrderConfirmation number={decodeURIComponent(number).toUpperCase().slice(0, 20)} />
 }

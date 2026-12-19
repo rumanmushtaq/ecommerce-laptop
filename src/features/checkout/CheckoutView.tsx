@@ -16,6 +16,7 @@ import { useAccountOrder, useAccountOrders } from '@/features/orders/api'
 import { Panel } from '@/features/orders/ui'
 import { friendlyMessage, isApiError } from '@/lib/api'
 import { applyServerError } from '@/lib/forms'
+import { phoneFragment } from '@/lib/link-phone'
 import { formatPhone, useMe, useSessionCustomer } from '@/lib/session'
 import { checkoutSchema, formatPKR, PROVINCES } from '@/shared'
 import { quoteFromError, quoteKey, useApplyPromo, useCheckoutQuote, usePlaceOrder } from './api'
@@ -152,7 +153,7 @@ export function CheckoutView() {
       setLastOrder({ number: result.number, name: values.name, email: values.email ?? customer?.email ?? null })
       useBag.getState().clear()
       void qc.invalidateQueries({ queryKey: ['account', 'orders'] })
-      router.replace(`/order/${encodeURIComponent(result.number)}?phone=${encodeURIComponent(values.phone)}`)
+      router.replace(`/order/${encodeURIComponent(result.number)}${phoneFragment(values.phone)}`)
     } catch (e) {
       submitting.current = false
       onPlaceError(e, values)
