@@ -195,7 +195,7 @@ export function WhyUs() {
           </div>
         </Tile>
 
-        <Tile tint="#fb923c" icon={CreditCard} title="Secure payments" copy="PCI-DSS Level 1, 3-D Secure, pay-in-4 at 0% APR." delay={0.2}>
+        <Tile tint="#fb923c" icon={CreditCard} title="Pay on delivery" copy="Cash on delivery across Pakistan: open the box, check it in front of the rider, then pay." delay={0.2}>
           <div aria-hidden className="relative grid h-full place-items-center">
             {['#ff7a1a', '#c9c9cf', '#ffb35c'].map((c, i) => (
               <motion.div

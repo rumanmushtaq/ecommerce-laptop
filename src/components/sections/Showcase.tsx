@@ -127,7 +127,7 @@ export function Showcase() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </MagneticButton>
               <span className="font-mono text-xs text-mist">
-                or {formatPrice(Math.round(studio.price / 12))}/mo · 0% APR
+                Cash on delivery · pay the rider
               </span>
             </div>
           </div>

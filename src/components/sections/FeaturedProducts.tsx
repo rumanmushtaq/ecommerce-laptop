@@ -212,7 +212,7 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
                 <span className="whitespace-nowrap text-2xl font-medium tracking-tight">{formatPrice(p.price)}</span>
                 {p.compareAt && <span className="whitespace-nowrap text-sm text-mist line-through">{formatPrice(p.compareAt)}</span>}
               </p>
-              <p className="mt-0.5 font-mono text-[10px] text-mist">or {formatPrice(Math.ceil(p.price / 12))}/mo · 0% APR</p>
+              <p className="mt-0.5 font-mono text-[10px] text-mist">Cash on delivery</p>
             </div>
             <AddButton product={p} />
           </div>

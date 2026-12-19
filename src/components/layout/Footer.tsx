@@ -16,7 +16,12 @@ const socials = [
   { label: 'TikTok', href: 'https://tiktok.com', d: 'M16.5 2c.3 2.4 1.7 4 4 4.2v3.3a7.6 7.6 0 0 1-4-1.2v6.6A6.1 6.1 0 1 1 10.4 9v3.4a2.8 2.8 0 1 0 2.8 2.8V2h3.3Z' },
 ]
 
-const payments = ['VISA', 'Mastercard', 'AMEX', 'PayPal', 'Apple Pay', 'G Pay', 'Klarna']
+// Only what checkout really takes today
+const payments = ['Cash on delivery']
+
+// Laptop categories read "Gaming laptops"; the rest are already nouns ("Monitors", not "Monitors laptops")
+const NOT_LAPTOPS = new Set(['ultrabook', 'desktop', 'monitor', 'accessory'])
+const shopLabel = (c: { id: string; title: string }) => (NOT_LAPTOPS.has(c.id) ? c.title : `${c.title} laptops`)
 
 export function Footer() {
   const shop = useShopCategory()
@@ -80,7 +85,7 @@ export function Footer() {
               {categories.map((c) => (
                 <li key={c.id}>
                   <button onClick={() => shop(c.id)} className={link}>
-                    {c.title} laptops
+                    {shopLabel(c)}
                   </button>
                 </li>
               ))}
@@ -114,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-6 border-t border-fg/[0.07] py-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2" aria-label="Accepted payment methods">
+          <div className="flex flex-wrap gap-2" aria-label="Accepted payment methods" data-testid="footer-payments">
             {payments.map((p) => (
               <span key={p} className="rounded-md border border-fg/10 bg-fg/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-wider text-bone/70">
                 {p}
@@ -122,7 +127,7 @@ export function Footer() {
             ))}
           </div>
           <div className="flex items-center justify-between gap-6 text-xs text-mist">
-            <span>© 2026 Noctis Ltd. Prices in USD incl. taxes.</span>
+            <span>© 2026 Noctis Ltd. Prices in Pakistani rupees (Rs), incl. taxes.</span>
             <button
               onClick={() => (smooth.lenis ? smooth.lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
               className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-bone/80 hover:text-bone"
