@@ -134,6 +134,8 @@ export async function setMockCustomer(page: Page, api: MockApi, customer: Sessio
 }
 
 /** Simulates the API being down: every /api request fails at the network level. */
-export async function apiDown(page: Page) {
+export async function apiDown(page: Page, { signedIn = false }: { signedIn?: boolean } = {}) {
+  // A signed-in shopper has session cookies; a guest has none and never asks the API about a session
+  if (signedIn) await syncSessionCookie(page, { customer: AYESHA } as MockApi)
   await page.route('**/api/**', (route) => route.abort('connectionrefused'))
 }

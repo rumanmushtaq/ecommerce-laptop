@@ -46,12 +46,18 @@ test.describe('edge cases', () => {
     expect(errors).toEqual([])
   })
 
-  test('API down: /account shows a calm message with a retry', async ({ page }) => {
-    await apiDown(page)
+  test('API down: /account shows a signed-in shopper a calm message with a retry', async ({ page }) => {
+    await apiDown(page, { signedIn: true })
     await page.goto('/account')
     await expect(page.getByTestId('account-unavailable')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
     await expect(page).toHaveURL(/\/account$/)
+  })
+
+  test('API down: a guest (no session cookie) opening /account goes straight to sign in', async ({ page }) => {
+    await apiDown(page)
+    await page.goto('/account')
+    await expect(page).toHaveURL(/\/account\/login\?next=(\/|%2F)account$/)
   })
 
   test('API down: register, forgot password and verify email still render', async ({ page }) => {
