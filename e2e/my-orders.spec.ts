@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { AYESHA, mockApi } from './mock-api'
+import { AYESHA, mockApi, setMockCustomer } from './mock-api'
 import { mockOrdersApi } from './mocks/orders-api'
 import { expectNoHorizontalScroll, fillCheckout, setupCheckout, waitForQuote } from './mocks/orders-helpers'
 import { MOUSE } from './mocks/product-fixtures'
@@ -55,7 +55,7 @@ test.describe('my orders', () => {
     await page.goto('/account/orders/NX-99999')
     await expect(page.getByTestId('account-order-not-found')).toContainText("We couldn't find NX-99999 on your account.")
 
-    api.customer = null
+    await setMockCustomer(page, api, null)
     await page.goto('/account/orders/NX-10040')
     await expect(page).toHaveURL(/\/account\/login\?next=%2Faccount%2Forders%2FNX-10040/)
   })

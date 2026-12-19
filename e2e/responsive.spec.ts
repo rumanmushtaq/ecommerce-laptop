@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { AYESHA, mockApi } from './mock-api'
+import { AYESHA, mockApi, setMockCustomer } from './mock-api'
 import { setupCheckout } from './mocks/orders-helpers'
 import { mockOrdersApi } from './mocks/orders-api'
 import { mockStore } from './mocks/product-routes'
@@ -539,7 +539,7 @@ for (const theme of THEMES) {
           }
         }
         // signed in
-        api.customer = AYESHA
+        await setMockCustomer(page, api, AYESHA)
         await page.goto('/account')
         await expect(page.getByTestId('order-row')).toHaveCount(5)
         await settle(page)

@@ -82,6 +82,7 @@ export async function mockApi(
     'GET /account/orders': () => (api.customer ? { status: 200, body: { items: [] } } : unauth),
   }
 
+  await syncSessionCookie(page, api)
   await page.route('**/api/**', async (route: Route) => {
     const req = route.request()
     const url = new URL(req.url())
@@ -95,6 +96,7 @@ export async function mockApi(
     }
     api.calls.push({ method: req.method(), path, body, headers: req.headers() })
     const reply = overrides[key]?.(body, api) ?? defaults[key]?.(body, api) ?? err(404, 'NOT_FOUND', 'Not found')
+    await syncSessionCookie(page, api)
     if (reply.delayMs) await new Promise((r) => setTimeout(r, reply.delayMs))
     await route.fulfill({
       status: reply.status,
@@ -103,6 +105,32 @@ export async function mockApi(
     })
   })
   return api
+}
+
+/**
+ * The real API sets an httpOnly nc_rt cookie on sign-in; the site's proxy turns its presence into the readable
+ * nc_session hint that tells the page to ask /account/me. The mock has no real cookies, so it keeps a stand-in
+ * nc_rt in step with its signed-in customer.
+ */
+async function syncSessionCookie(page: Page, api: MockApi) {
+  const context = page.context()
+  const has = (await context.cookies()).some((c) => c.name === 'nc_rt')
+  if (api.customer && !has) {
+    const url = new URL(process.env.E2E_BASE_URL ?? 'http://127.0.0.1:5191')
+    await context.addCookies([
+      { name: 'nc_rt', value: 'mock', domain: url.hostname, path: '/', httpOnly: true },
+      { name: 'nc_session', value: '1', domain: url.hostname, path: '/' },
+    ])
+  } else if (!api.customer && has) {
+    await context.clearCookies({ name: 'nc_rt' })
+    await context.clearCookies({ name: 'nc_session' })
+  }
+}
+
+/** Signs the mock in or out mid-test (before a page.goto), cookies included. */
+export async function setMockCustomer(page: Page, api: MockApi, customer: SessionCustomer | null) {
+  api.customer = customer
+  await syncSessionCookie(page, api)
 }
 
 /** Simulates the API being down: every /api request fails at the network level. */

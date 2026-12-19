@@ -14,6 +14,7 @@ import type {
   VerifyEmailInput,
 } from '@/shared'
 import { apiFetch, isApiError, setSessionLostHandler } from './api'
+import { mayHaveSession } from './session-hint'
 
 /* ------------------------------------------------------------------ */
 /* Session store                                                       */
@@ -55,13 +56,15 @@ export function formatPhone(phone: string) {
 
 /**
  * The signed-in shopper. A 401 is a normal answer ("signed out"), not an error.
- * Runs after hydration only, so it never holds up the first paint.
+ * Runs after hydration only, so it never holds up the first paint. A browser with no session cookie at all
+ * (see session-hint.ts) is signed out without asking the API.
  */
 export function useMe() {
   const setCustomer = useSessionCustomer((s) => s.setCustomer)
   const query = useQuery({
     queryKey: ME_KEY,
     queryFn: async ({ signal }) => {
+      if (!mayHaveSession()) return null
       try {
         return await apiFetch<SessionCustomer>('/account/me', { signal })
       } catch (e) {
@@ -71,6 +74,9 @@ export function useMe() {
     },
     // Only an unreachable API is worth one more try; anything else is a real answer.
     retry: (count, e) => count < 1 && isApiError(e) && e.unavailable,
+    // Every component that shows the shopper calls useMe; one answer serves them all (sign-in, sign-out and
+    // profile edits write the cache directly)
+    staleTime: 60_000,
   })
   useEffect(() => {
     if (query.data !== undefined) setCustomer(query.data)
