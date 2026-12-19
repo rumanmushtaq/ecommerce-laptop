@@ -4,6 +4,7 @@ import './globals.css'
 import { AppProviders } from '../components/providers/AppProviders'
 import { getSiteContent } from '../lib/site-content'
 import { THEME_COLOR, THEME_SCRIPT } from '../lib/theme-script'
+import { SITE_URL } from '../lib/site-url'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
@@ -11,7 +12,7 @@ const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 
 
 export const metadata: Metadata = {
   // Absolute base for canonical and Open Graph URLs (set NEXT_PUBLIC_SITE_URL per environment)
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ecommerce-laptop-three.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Noctis — Premium Laptops, PCs & Displays', template: '%s — Noctis' },
   description: 'Noctis — premium laptops, desktop PCs and monitors for creators, gamers and professionals. Genuine warranty, delivered in 48 hours.',
   icons: { icon: '/favicon.svg' },
