@@ -41,7 +41,10 @@ export function MyOrdersList({ limit }: { limit?: number }) {
           <PackageOpen className="h-6 w-6" />
         </span>
         <p className="mt-4 text-[15px] font-medium text-bone">Orders you place will show here</p>
-        <p className="mt-1 max-w-sm text-sm text-mist">Track deliveries and start returns, all from this page.</p>
+        <p className="mt-1 max-w-sm text-sm text-mist">
+          Track deliveries and start returns, all from this page. Orders you placed as a guest show up once you verify the
+          email you used at checkout.
+        </p>
         <Link href="/shop" className="mt-6 text-sm font-medium text-ember-fg underline-offset-4 hover:underline" data-cursor="hover">
           Browse laptops
         </Link>
