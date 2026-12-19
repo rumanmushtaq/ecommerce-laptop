@@ -98,7 +98,7 @@ export function OrderSummary({ quote, quoteLoading, quoteError, onRetry, bagLine
             }}
           >
             <div className="min-w-0 flex-1">
-              <TextField control={control} name="promoCode" label="Promo code" placeholder="e.g. NIGHT10" autoComplete="off" />
+              <TextField control={control} name="promoCode" label="Promo code" placeholder="e.g. WELCOME5" autoComplete="off" />
             </div>
             <button
               type="button"

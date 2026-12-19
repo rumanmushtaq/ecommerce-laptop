@@ -36,12 +36,12 @@ export function EmailForm({ compact = false }: { compact?: boolean }) {
           You’re on the list. Your code:
           <button
             onClick={() => {
-              navigator.clipboard?.writeText('NIGHT10').catch(() => undefined)
-              toast({ title: 'Code copied', body: 'NIGHT10 — 10% off your first machine' })
+              navigator.clipboard?.writeText('WELCOME5').catch(() => undefined)
+              toast({ title: 'Code copied', body: 'WELCOME5 — 5% off your first order' })
             }}
             className="ml-2 inline-flex items-center gap-1.5 rounded-md border border-dashed border-ember/60 px-2 py-0.5 font-mono text-ember-fg hover:bg-ember/10"
           >
-            NIGHT10 <Copy className="h-3 w-3" />
+            WELCOME5 <Copy className="h-3 w-3" />
           </button>
         </span>
       </motion.div>
