@@ -121,6 +121,14 @@ test.describe('negative cases', () => {
     await expect(page.getByRole('button', { name: 'Sign in to get a new link' })).toBeVisible()
   })
 
+  test('a used link opened again by a verified shopper says so instead of "invalid"', async ({ page }) => {
+    await mockApi(page, { customer: AYESHA, overrides: { 'POST /account/verify-email': () => err(400, 'INVALID_TOKEN', 'This link is no longer valid') } })
+    await page.goto('/account/verify-email?token=tok_abcdefghijklmnopqrstuvwxyz')
+    await expect(page.getByTestId('verify-already')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Already verified.')
+    await expect(page.getByText('expired')).toHaveCount(0)
+  })
+
   test('WRONG_PASSWORD lands on the current-password field', async ({ page }) => {
     await mockApi(page, {
       customer: AYESHA,

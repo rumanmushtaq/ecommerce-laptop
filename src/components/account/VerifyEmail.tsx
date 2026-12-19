@@ -15,6 +15,7 @@ export function VerifyEmail({ token }: { token: string | null }) {
   const router = useRouter()
   useMe()
   const status = useSessionCustomer((s) => s.status)
+  const verified = useSessionCustomer((s) => s.customer?.emailVerified ?? false)
   const verify = useVerifyEmail()
   const resend = useResendVerification()
   const valid = verifyEmailSchema.safeParse({ token: token ?? '' }).success
@@ -29,7 +30,8 @@ export function VerifyEmail({ token }: { token: string | null }) {
 
   const invalid = !valid || (isApiError(verify.error) && verify.error.code === 'INVALID_TOKEN')
   const unavailable = valid && verify.isError && !invalid
-  const state = invalid ? 'invalid' : verify.isSuccess ? 'done' : unavailable ? 'unavailable' : 'pending'
+  // The API answers a used link and an expired one alike; a shopper already verified just opened an old link again
+  const state = invalid ? (verified ? 'already' : 'invalid') : verify.isSuccess ? 'done' : unavailable ? 'unavailable' : 'pending'
 
   return (
     <AuthScreen
@@ -39,9 +41,13 @@ export function VerifyEmail({ token }: { token: string | null }) {
           <>
             Email <Accent>verified.</Accent>
           </>
+        ) : state === 'already' ? (
+          <>
+            Already <Accent>verified.</Accent>
+          </>
         ) : state === 'invalid' ? (
           <>
-            This link has <Accent>expired.</Accent>
+            This link no longer <Accent>works.</Accent>
           </>
         ) : (
           <>
@@ -68,6 +74,19 @@ export function VerifyEmail({ token }: { token: string | null }) {
           <p>Thanks — your email address is confirmed. Order updates and receipts will land in your inbox.</p>
         </StatePanel>
       )}
+      {state === 'already' && (
+        <StatePanel
+          icon={<CheckCircle2 className="h-6 w-6" />}
+          testId="verify-already"
+          actions={
+            <MagneticButton type="button" onClick={() => router.push('/account')} className="w-full sm:w-auto">
+              Go to my account
+            </MagneticButton>
+          }
+        >
+          <p>This link was already used: your email address is confirmed. There&apos;s nothing more to do.</p>
+        </StatePanel>
+      )}
       {state === 'invalid' && (
         <StatePanel
           icon={<MailX className="h-6 w-6" />}
@@ -85,7 +104,10 @@ export function VerifyEmail({ token }: { token: string | null }) {
             )
           }
         >
-          <p>Verification links work for 48 hours and only once. This one is no longer valid.</p>
+          <p>
+            Verification links work once, for 48 hours. If you already used this one, your email is verified: just sign in. Otherwise,
+            get a fresh link.
+          </p>
           <FormAlert tone="success" message={resend.isSuccess ? 'A new link is on its way. Check your inbox.' : undefined} />
           <FormAlert message={resend.isError ? friendlyMessage(resend.error) : undefined} />
         </StatePanel>
