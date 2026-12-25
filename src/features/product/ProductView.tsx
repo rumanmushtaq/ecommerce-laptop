@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'motion/react'
 import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Zap } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import { ProductCard } from '../../components/store/ProductCard'
@@ -13,6 +13,7 @@ import { products as catalog } from '../../data/catalog'
 import { lineFromVariant, MAX_PER_LINE, useBag } from '../bag/store'
 import { brandHref, categoryHref } from '../../lib/shop-links'
 import { useStore } from '../../lib/store'
+import { useEarlySubmit } from '../../lib/use-early-submit'
 import { formatPKR, type StoreProductDetail, type StoreVariant } from '../../shared'
 import { Gallery } from './Gallery'
 import { deliveryTerms } from '../../lib/delivery-copy'
@@ -140,6 +141,9 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
     writeSkuToUrl(v.sku)
   }
 
+  const buyForm = useRef<HTMLFormElement>(null)
+  useEarlySubmit(buyForm)
+
   const addToBag = (buyNow: boolean) =>
     handleSubmit(({ variantId: id, quantity }) => {
       const v = p.variants.find((x) => x.id === id)
@@ -188,6 +192,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
         <Gallery images={images} index={photoIndex} onIndex={(i) => setPhoto({ variantId, index: i })} name={p.name} model={model} />
 
         <form
+          ref={buyForm}
           onSubmit={(e) => {
             e.preventDefault()
             addToBag(false)

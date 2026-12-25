@@ -3,8 +3,9 @@ import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { AppProviders } from '../components/providers/AppProviders'
 import { getSiteContent } from '../lib/site-content'
-import { THEME_COLOR } from '../lib/theme-script'
-import { ThemeScript } from '../components/ThemeScript'
+import { THEME_COLOR, THEME_SCRIPT } from '../lib/theme-script'
+import { EARLY_SUBMIT_SCRIPT } from '../lib/early-submit-script'
+import { InlineScript } from '../components/InlineScript'
 import { SITE_URL } from '../lib/site-url'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
@@ -35,7 +36,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content={THEME_COLOR.dark} suppressHydrationWarning />
-        <ThemeScript />
+        <InlineScript code={THEME_SCRIPT} />
+        <InlineScript code={EARLY_SUBMIT_SCRIPT} />
       </head>
       <body>
         <AppProviders content={content}>{children}</AppProviders>

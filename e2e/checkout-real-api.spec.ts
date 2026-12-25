@@ -17,6 +17,8 @@ test('seeded product → bag → guest checkout → confirmation → tracking', 
 
   await page.goto(`/product/${product!.slug}`)
   await page.getByTestId('add-to-bag').click()
+  // The click can land before the page's scripts do; it is replayed then, so wait for the count before leaving
+  await expect(page.getByRole('button', { name: /^Bag, 1 item/ })).toBeAttached()
   await page.goto('/checkout')
   await expect(page.getByTestId('summary-total')).toBeVisible()
   await expect(page.getByTestId('place-order')).toBeEnabled()
