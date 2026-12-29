@@ -277,20 +277,10 @@ export function CountUp({ to, decimals = 0, suffix = '', prefix = '' }: { to: nu
   )
 }
 
-export function Logo({ className = '' }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden>
-        <defs>
-          <linearGradient id="lg-n" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffb35c" />
-            <stop offset="1" stopColor="#ff7a1a" />
-          </linearGradient>
-        </defs>
-        <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" strokeOpacity={0.14} />
-        <path d="M10 22V10l12 12V10" fill="none" stroke="url(#lg-n)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className="text-[1.05rem] font-semibold tracking-[0.32em] max-[359px]:hidden">NOCTIS</span>
-    </span>
-  )
+/**
+ * The Elite IT Traders logo. The artwork follows the page's light / dark theme (see .brand-logo in globals.css).
+ * `wide`: icon + name for headers (icon only on the narrowest phones). `full`: the stacked logo with the tagline.
+ */
+export function Logo({ variant = 'wide', className = '' }: { variant?: 'wide' | 'full'; className?: string }) {
+  return <span role="img" aria-label="Elite IT Traders" className={`brand-logo ${variant === 'full' ? 'brand-logo-full' : 'brand-logo-wide'} ${className}`} />
 }

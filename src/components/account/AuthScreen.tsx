@@ -34,7 +34,7 @@ export function AuthScreen({
       <aside className="hidden lg:block" aria-hidden>
         <p className="eyebrow rise-in mb-6 flex items-center gap-3" style={{ animationDelay: '0.05s' }}>
           <span className="h-px w-8 bg-ember" />
-          Noctis account
+          Elite IT Traders account
         </p>
         <p className="rise-in text-[clamp(2.8rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.045em]" style={{ animationDelay: '0.12s' }}>
           Your machines,

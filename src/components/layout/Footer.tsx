@@ -53,7 +53,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1520px] section-pad">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <Logo />
+            <Logo variant="full" />
             <p className="mt-5 max-w-[340px] text-sm leading-relaxed text-mist">
               A boutique for exceptional laptops. Authorised partner of ten makers, with our own warranty, lab and humans on call around the clock.
             </p>
@@ -68,7 +68,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Noctis on ${s.label}`}
+                  aria-label={`Elite IT Traders on ${s.label}`}
                   whileHover={{ y: -3 }}
                   className="grid h-10 w-10 place-items-center rounded-full border border-fg/10 text-bone/70 transition-colors hover:border-ember hover:text-ember-fg"
                 >
@@ -127,7 +127,7 @@ export function Footer() {
             ))}
           </div>
           <div className="flex items-center justify-between gap-6 text-xs text-mist">
-            <span>© 2026 Noctis Ltd. Prices in Pakistani rupees (Rs), incl. taxes.</span>
+            <span>© 2026 Elite IT Traders. Prices in Pakistani rupees (Rs), incl. taxes.</span>
             <button
               onClick={() => (smooth.lenis ? smooth.lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
               className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-bone/80 hover:text-bone"
@@ -142,8 +142,8 @@ export function Footer() {
         </div>
       </div>
       <VelocitySkew max={6}>
-        <p aria-hidden className="spot-text -mb-[4.5vw] select-none text-center text-[23vw] font-semibold leading-none tracking-[-0.07em]">
-          NOCTIS
+        <p aria-hidden className="spot-text -mb-[2vw] select-none text-center whitespace-nowrap text-[10.6vw] font-semibold leading-none max-sm:text-[20vw] max-sm:leading-[0.9] tracking-[-0.05em]">
+          <span className="max-sm:block">ELITE IT</span> <span className="max-sm:block">TRADERS</span>
         </p>
       </VelocitySkew>
     </footer>

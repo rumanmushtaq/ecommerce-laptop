@@ -50,7 +50,7 @@ function Tile({
   )
 }
 
-/** Animated route: a parcel travels from the Noctis lab to the customer's door. */
+/** Animated route: a parcel travels from the store to the customer's door. */
 function DeliveryMap({ reduce }: { reduce: boolean }) {
   const path = 'M30 120 C 120 20, 220 150, 310 70 S 470 40, 520 96'
   return (
@@ -111,7 +111,7 @@ function Chat() {
           <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-coal bg-emerald-400" />
         </span>
         <div>
-          <p className="text-sm font-medium">Sara · Noctis tech</p>
+          <p className="text-sm font-medium">Sara · Elite IT tech</p>
           <p className="font-mono text-[10px] text-mist">replies in ~4 min</p>
         </div>
       </div>
@@ -147,7 +147,7 @@ export function WhyUs() {
   return (
     <section id="why" className="relative mx-auto max-w-[1520px] scroll-mt-16 section-pad py-24 md:py-36">
       <SectionIntro
-        eyebrow="06 — Why Noctis"
+        eyebrow="06 — Why us"
         title={[{ text: 'Six promises,' }, { text: 'kept quietly.', className: 'font-serif italic font-normal text-bone/90' }]}
         aside="We are a boutique with warehouse prices. Here is what you get with every machine, whatever it costs."
       />
@@ -183,7 +183,7 @@ export function WhyUs() {
                   <path id="seal-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
                 </defs>
                 <text className="fill-bone/60 font-mono text-[7.5px] uppercase" letterSpacing="2.6">
-                  <textPath href="#seal-ring">Noctis care · Noctis care · Noctis care ·</textPath>
+                  <textPath href="#seal-ring">Elite care · Elite care · Elite care ·</textPath>
                 </text>
               </svg>
               <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-volt to-ember text-night">

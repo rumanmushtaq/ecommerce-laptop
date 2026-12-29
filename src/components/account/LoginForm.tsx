@@ -57,7 +57,7 @@ export function LoginForm({ next }: { next: string }) {
       subtitle="Sign in to track your orders and check out faster."
       footer={
         <>
-          New to Noctis?{' '}
+          New to Elite IT Traders?{' '}
           <Link href={`/account/register${withNext}`} className="font-medium text-bone underline-offset-4 hover:text-ember-fg hover:underline">
             Create an account
           </Link>

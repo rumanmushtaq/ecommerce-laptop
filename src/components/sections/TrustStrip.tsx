@@ -22,7 +22,7 @@ const stats = [
   { icon: Package, value: 120, suffix: 'k+', label: 'Machines delivered', note: 'across 40 countries' },
   { icon: Star, value: 4.9, decimals: 1, suffix: '/5', label: 'Average rating', note: '38,200 verified reviews' },
   { icon: BadgeCheck, value: 100, suffix: '%', label: 'Genuine hardware', note: 'authorised partner of 10 brands' },
-  { icon: ShieldCheck, value: 2, suffix: '-yr', label: 'Noctis warranty', note: 'on top of the maker’s' },
+  { icon: ShieldCheck, value: 2, suffix: '-yr', label: 'Store warranty', note: 'on top of the maker’s' },
 ]
 
 export function TrustStrip() {

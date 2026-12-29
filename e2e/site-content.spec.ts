@@ -52,7 +52,7 @@ test.describe('defaults', () => {
     await revalidate(request)
     const errors = await openHome(page)
     await expect(announcement(page)).toContainText('The Night Sale — up to 12% off until Sunday midnight')
-    await expect(page.getByTestId('hero-badge')).toHaveText('Studio 16 Graphite Edition — only at Noctis')
+    await expect(page.getByTestId('hero-badge')).toHaveText('Studio 16 Graphite Edition — only at Elite IT Traders')
     await expect(page.getByTestId('hero-subtitle')).toHaveText(CONTENT_DEFAULTS.hero.subtitle)
     await expect(page.getByTestId('deal-percent')).toHaveText('−12%')
     await expect(page.locator('#offers')).toContainText('Prices return to normal Sunday at midnight.')
@@ -228,7 +228,7 @@ test.describe('broken content falls back to defaults', () => {
   test('a failing or garbage endpoint: the whole site uses the defaults', async ({ page, request }) => {
     await serveContent(request, { statusCode: 500, code: 'INTERNAL', message: 'boom' }, 500)
     const errors = await openHome(page)
-    await expect(page.getByTestId('hero-badge')).toHaveText('Studio 16 Graphite Edition — only at Noctis')
+    await expect(page.getByTestId('hero-badge')).toHaveText('Studio 16 Graphite Edition — only at Elite IT Traders')
     await expect(announcement(page)).toContainText('The Night Sale')
 
     await serveContent(request, ['not', 'an', 'object'])

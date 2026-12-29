@@ -15,7 +15,7 @@ const sections = [
   ['showcase', 'Studio 16'],
   ['gaming', 'Gaming'],
   ['offers', 'Deals'],
-  ['why', 'Why Noctis'],
+  ['why', 'Why us'],
   ['reviews', 'Reviews'],
 ] as const
 

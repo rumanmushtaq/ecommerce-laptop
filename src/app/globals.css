@@ -474,3 +474,36 @@
   color: color-mix(in srgb, var(--c-mist) 88%, transparent);
 }
 
+/* Brand logo: one image per theme as a background, so only the theme on screen is downloaded and nothing flashes */
+.brand-logo {
+  display: block;
+  flex-shrink: 0;
+  background: var(--logo) center / contain no-repeat;
+}
+.brand-logo-wide {
+  --logo: url('/brand/logo-wide-dark.webp');
+  /* 42px tall, shrinking a little on phones under 390px so it never touches the header icons */
+  width: min(177px, calc(100vw - 213px));
+  aspect-ratio: 741 / 176;
+}
+.brand-logo-full {
+  --logo: url('/brand/logo-full-dark.webp');
+  width: 220px;
+  aspect-ratio: 640 / 506;
+}
+[data-theme='light'] .brand-logo-wide {
+  --logo: url('/brand/logo-wide-light.webp');
+}
+[data-theme='light'] .brand-logo-full {
+  --logo: url('/brand/logo-full-light.webp');
+}
+@media (max-width: 359px) {
+  .brand-logo-wide {
+    --logo: url('/brand/logo-mark-dark.webp');
+    width: 49px;
+    aspect-ratio: 207 / 176;
+  }
+  [data-theme='light'] .brand-logo-wide {
+    --logo: url('/brand/logo-mark-light.webp');
+  }
+}

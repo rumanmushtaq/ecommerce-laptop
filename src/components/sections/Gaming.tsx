@@ -132,7 +132,7 @@ export function Gaming() {
                   </div>
                 </div>
               ))}
-              <p className="font-mono text-[10px] text-white/35">Measured at 1440p, native panel, plugged in. Noctis Lab, Oct 2026.</p>
+              <p className="font-mono text-[10px] text-white/35">Measured at 1440p, native panel, plugged in. Elite IT lab, Oct 2026.</p>
             </div>
           </div>
 

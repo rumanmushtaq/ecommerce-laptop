@@ -42,7 +42,7 @@ test.describe('edge cases', () => {
     await page.getByLabel('Email').fill(AYESHA.email)
     await page.getByLabel('Password', { exact: true }).fill('correct-horse')
     await page.getByRole('button', { name: 'Sign in' }).click()
-    await expect(page.getByTestId('form-error')).toContainText("We can't reach Noctis right now")
+    await expect(page.getByTestId('form-error')).toContainText("We can't reach the store right now")
     expect(errors).toEqual([])
   })
 

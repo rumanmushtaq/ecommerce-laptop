@@ -94,7 +94,7 @@ test.describe('landing → real products', () => {
     await page.goto('/product/noctis-studio-16')
     const nav = page.getByRole('navigation', { name: 'Primary' })
     await expect(nav.getByRole('link', { name: 'Deals' })).toHaveAttribute('href', '/#offers')
-    await expect(page.getByRole('link', { name: 'Noctis home' })).toHaveAttribute('href', '/')
+    await expect(page.getByRole('link', { name: 'Elite IT Traders home' })).toHaveAttribute('href', '/')
   })
 })
 

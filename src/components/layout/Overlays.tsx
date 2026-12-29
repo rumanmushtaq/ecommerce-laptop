@@ -521,7 +521,7 @@ export function MobileMenu() {
     ['showcase', 'Studio 16'],
     ['gaming', 'Gaming'],
     ['offers', 'Deals'],
-    ['why', 'Why Noctis'],
+    ['why', 'Why us'],
     ['reviews', 'Reviews'],
   ]
   return (

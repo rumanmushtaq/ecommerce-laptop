@@ -56,12 +56,12 @@ export async function shopMetadata(path: { category?: string; subcategory?: stri
   const sub = cat?.subcategories.find((s) => s.slug === path.subcategory)
   const title = sub && cat ? (sub.name === cat.name ? cat.name : `${sub.name} ${cat.name}`) : (cat?.name ?? 'Shop all products')
   const description = cat
-    ? `${cat.description ?? `Shop ${title.toLowerCase()} at Noctis.`} Genuine warranty, prices in PKR, delivered in 48 hours.`
-    : 'Shop premium laptops, desktop PCs, monitors and accessories at Noctis. Filter by brand, price and specs — genuine warranty, delivered in 48 hours.'
+    ? `${cat.description ?? `Shop ${title.toLowerCase()} at Elite IT Traders.`} Genuine warranty, prices in PKR, delivered in 48 hours.`
+    : 'Shop premium laptops, desktop PCs, monitors and accessories at Elite IT Traders. Filter by brand, price and specs — genuine warranty, delivered in 48 hours.'
   return {
     title,
     description,
     alternates: { canonical: shopHref({ category: path.category, subcategory: path.subcategory }) },
-    openGraph: { title: `${title} — Noctis`, description },
+    openGraph: { title: `${title} — Elite IT Traders`, description, siteName: 'Elite IT Traders', images: ['/opengraph-image.png'] },
   }
 }

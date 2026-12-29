@@ -92,7 +92,7 @@ export function Hero() {
         <div className="absolute right-[3%] top-[68%] h-[24%] w-[56%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,122,26,0.20),transparent)] max-lg:hidden" />
         {/* editorial spine along the left edge */}
         <p className="absolute left-5 top-1/2 hidden -translate-y-1/2 rotate-180 font-mono text-[10px] uppercase tracking-[0.42em] text-mist/60 [writing-mode:vertical-rl] 2xl:block">
-          Noctis — Curated machines — Est. 2014
+          Elite IT Traders — Curated machines — Est. 2014
         </p>
         {/* rotating light cone behind the product */}
         <div className="absolute left-[68%] top-[46%] h-[120vmax] w-[120vmax] -translate-x-1/2 -translate-y-1/2 opacity-60 max-lg:left-1/2 max-lg:top-[72%]">
@@ -101,7 +101,7 @@ export function Hero() {
         {/* ghost wordmark */}
         <motion.div style={{ y: ghostY, scale: ghostScale }} className="fade-in absolute inset-x-0 top-[12%] select-none text-center max-lg:top-[58%]">
           <span className="block bg-gradient-to-b from-ember/[0.16] via-fg/[0.05] to-fg/0 bg-clip-text light:from-ember/[0.07] light:via-fg/[0.022] text-[27vw] font-semibold leading-none tracking-[-0.06em] text-transparent">
-            NOCTIS
+            ELITE
           </span>
         </motion.div>
       </div>
@@ -166,7 +166,7 @@ export function Hero() {
             <span className="h-3 w-px bg-fg/15" />
             <span>Free 48h express</span>
             <span className="h-3 w-px bg-fg/15" />
-            <span>2-year Noctis warranty</span>
+            <span>2-year store warranty</span>
           </div>
         </div>
       </motion.div>

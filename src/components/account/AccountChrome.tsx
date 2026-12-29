@@ -12,11 +12,11 @@ export function AccountChrome({ children }: { children: ReactNode }) {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_78%_18%,rgba(255,122,26,0.14),transparent_62%),radial-gradient(ellipse_60%_50%_at_8%_92%,rgba(245,158,11,0.07),transparent_60%),radial-gradient(ellipse_50%_40%_at_30%_10%,rgba(201,201,207,0.06),transparent_60%)]" />
         <span className="fade-in absolute inset-x-0 bottom-[-4vw] select-none text-center text-[24vw] font-semibold leading-none tracking-[-0.06em] text-transparent bg-gradient-to-b from-ember/[0.10] via-fg/[0.03] to-transparent bg-clip-text">
-          NOCTIS
+          ELITE
         </span>
       </div>
       <header className="mx-auto flex h-20 w-full max-w-[1520px] items-center justify-between section-pad">
-        <Link href="/" aria-label="Noctis home" data-cursor="hover" className="flex h-10 min-w-10 items-center">
+        <Link href="/" aria-label="Elite IT Traders home" data-cursor="hover" className="flex h-10 min-w-10 items-center">
           <Logo />
         </Link>
         <Link

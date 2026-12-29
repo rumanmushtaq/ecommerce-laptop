@@ -290,7 +290,7 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
               <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> {deliveryNote} · insured, 48 hours in major cities
             </li>
             <li className="flex gap-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> 2-year Noctis warranty on top of the maker&apos;s cover
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> 2-year store warranty on top of the maker&apos;s cover
             </li>
             <li className="flex gap-3">
               <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-ember-fg" /> 30-day free returns, picked up from your door

@@ -29,14 +29,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (p === 'not-found') return { title: 'Product not found', robots: { index: false } }
   if (p === 'unavailable') return { title: 'Product', robots: { index: false } }
   const image = p.images[0]?.url ?? p.variants.find((v) => v.image)?.image ?? null
-  const description = p.blurb || `${p.brand.name} ${p.name} at Noctis.`
+  const description = p.blurb || `${p.brand.name} ${p.name} at Elite IT Traders.`
   return {
     title: `${p.brand.name} ${p.name}`,
     description,
     alternates: { canonical: `/product/${p.slug}` },
     openGraph: {
       type: 'website',
-      title: `${p.brand.name} ${p.name} — Noctis`,
+      title: `${p.brand.name} ${p.name} — Elite IT Traders`,
       description,
       url: `/product/${p.slug}`,
       images: image ? [{ url: image, alt: p.name }] : undefined,

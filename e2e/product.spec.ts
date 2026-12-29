@@ -35,7 +35,7 @@ test.describe('product page — happy path', () => {
     // Breadcrumbs link to the shop's category pages
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Creative Pro' })).toHaveAttribute('href', '/shop/laptops/creative-pro')
 
-    await expect(page).toHaveTitle('Noctis Studio 16 — Graphite Edition — Noctis')
+    await expect(page).toHaveTitle('Noctis Studio 16 — Graphite Edition — Elite IT Traders')
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /house-tuned flagship/)
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/renders\/noctis\.webp$/)
     expect(errors).toEqual([])

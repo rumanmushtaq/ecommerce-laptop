@@ -36,11 +36,11 @@ export function Manifesto() {
   const reduce = !!useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
   return (
-    <section id="manifesto" className="relative overflow-hidden py-28 md:py-44" aria-label="The Noctis way">
+    <section id="manifesto" className="relative overflow-hidden py-28 md:py-44" aria-label="The Elite way">
       <div aria-hidden className="absolute -left-[20%] top-1/2 h-[70%] w-[70%] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,122,26,0.10),transparent)]" />
       <div className="relative mx-auto grid max-w-[1520px] gap-10 section-pad lg:grid-cols-[240px_1fr] lg:gap-16">
         <div className="flex flex-col gap-4 lg:pt-4">
-          <p className="eyebrow">00 — The Noctis way</p>
+          <p className="eyebrow">00 — The Elite way</p>
           <span className="h-px w-16 bg-gradient-to-r from-ember to-transparent" />
           <p className="hidden font-mono text-[11px] leading-relaxed text-mist/80 lg:block">
             Lab · Rotterdam

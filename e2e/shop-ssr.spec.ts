@@ -22,7 +22,7 @@ test.describe('server render', () => {
     await expect(page.getByTestId('result-count')).toHaveText('14 products')
     const expected = queryProducts(new URLSearchParams('category=laptops&subcategory=gaming&sort=price_asc')).items.map((i) => i.slug)
     expect(await page.getByTestId('product-card').evaluateAll((els) => els.map((e) => e.getAttribute('data-slug')))).toEqual(expected)
-    await expect(page).toHaveTitle('Gaming Laptops — Noctis')
+    await expect(page).toHaveTitle('Gaming Laptops — Elite IT Traders')
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/shop\/laptops\/gaming$/)
     await expect(page.getByRole('complementary', { name: 'Filters' }).getByTestId('brand-asus')).toBeVisible()
   })

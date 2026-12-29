@@ -15,9 +15,9 @@ const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 
 export const metadata: Metadata = {
   // Absolute base for canonical and Open Graph URLs (set NEXT_PUBLIC_SITE_URL per environment)
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Noctis — Premium Laptops, PCs & Displays', template: '%s — Noctis' },
-  description: 'Noctis — premium laptops, desktop PCs and monitors for creators, gamers and professionals. Genuine warranty, delivered in 48 hours.',
-  icons: { icon: '/favicon.svg' },
+  title: { default: 'Elite IT Traders — Premium Laptops, PCs & Displays', template: '%s — Elite IT Traders' },
+  description: 'Elite IT Traders — premium laptops, desktop PCs and monitors for creators, gamers and professionals. Genuine warranty, delivered in 48 hours.',
+  openGraph: { siteName: 'Elite IT Traders', type: 'website' },
 }
 
 // theme-color is rendered in <head> below so the theme script can set it per theme before paint

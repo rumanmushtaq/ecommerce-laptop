@@ -78,7 +78,7 @@ test.describe('track — lookup', () => {
     const orders = await setup(page)
     orders.down = true
     await page.goto('/track?number=NX-10040&phone=03001234567')
-    await expect(page.getByTestId('track-error')).toContainText("We can't reach Noctis right now")
+    await expect(page.getByTestId('track-error')).toContainText("We can't reach the store right now")
   })
 })
 

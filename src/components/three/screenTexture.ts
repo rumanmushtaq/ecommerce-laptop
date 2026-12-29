@@ -802,7 +802,7 @@ function browserApp(ctx: Ctx, img: HTMLImageElement, a: string) {
   const h = 860
   windowFrame(ctx, x, y, w, h, '', true)
   // tabs + url
-  ;['The Journal — Noctis', 'Weather · Ghent', 'Inbox (3)'].forEach((t, i) => {
+  ;['The Journal — Elite IT', 'Weather · Ghent', 'Inbox (3)'].forEach((t, i) => {
     fillRR(ctx, x + 100 + i * 230, y + 8, 220, 28, 8, i === 0 ? '#ffffff' : 'rgba(0,0,0,0.05)')
     text(ctx, t, x + 116 + i * 230, y + 27, 13, i === 0 ? '#1b1826' : '#6f6a80', i === 0 ? 600 : 400)
   })

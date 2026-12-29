@@ -329,7 +329,7 @@ test.describe('checkout — stock, prices and failures', () => {
     const { orders } = await setupCheckout(page)
     orders.down = true
     await page.goto('/checkout')
-    await expect(page.getByTestId('quote-error')).toContainText("We can't reach Noctis right now")
+    await expect(page.getByTestId('quote-error')).toContainText("We can't reach the store right now")
     await expect(page.getByTestId('place-order')).toBeDisabled()
     orders.down = false
     await page.getByTestId('quote-error').getByRole('button', { name: 'Try again' }).click()
@@ -345,7 +345,7 @@ test.describe('checkout — stock, prices and failures', () => {
 
     orders.down = true
     await page.getByTestId('place-order').click()
-    await expect(page.getByTestId('checkout-error')).toContainText("We can't reach Noctis right now")
+    await expect(page.getByTestId('checkout-error')).toContainText("We can't reach the store right now")
     await expect(page.getByLabel('Full name', { exact: true })).toHaveValue(GUEST.name)
 
     orders.down = false

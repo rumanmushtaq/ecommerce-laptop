@@ -22,7 +22,7 @@ const links = [
   { id: 'showcase', label: 'Studio 16' },
   { id: 'gaming', label: 'Gaming' },
   { id: 'offers', label: 'Deals' },
-  { id: 'why', label: 'Why Noctis' },
+  { id: 'why', label: 'Why us' },
 ]
 
 /** Opens the storefront listing for a landing-page collection. */
@@ -172,7 +172,7 @@ export function Navbar() {
             : 'border border-transparent'
         }`}
       >
-        <Link href={home ? '#top' : '/'} aria-label="Noctis home" data-cursor="hover" className="flex h-10 min-w-10 shrink-0 items-center pl-2">
+        <Link href={home ? '#top' : '/'} aria-label="Elite IT Traders home" data-cursor="hover" className="flex h-10 min-w-10 shrink-0 items-center pl-2">
           <Logo />
         </Link>
 

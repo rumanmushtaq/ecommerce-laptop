@@ -25,7 +25,7 @@ export class ApiError extends Error {
 
 export const isApiError = (e: unknown): e is ApiError => e instanceof ApiError
 
-const UNAVAILABLE_MESSAGE = "We can't reach Noctis right now. Please try again in a moment."
+const UNAVAILABLE_MESSAGE = "We can't reach the store right now. Please try again in a moment."
 
 /** A calm, human message for any error, for alerts under forms. */
 export function friendlyMessage(e: unknown): string {

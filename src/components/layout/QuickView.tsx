@@ -196,7 +196,7 @@ export function QuickView() {
                   <Clock className="h-3.5 w-3.5 text-ice" /> Order within <span className="text-bone">{delivery.left}</span> — arrives {delivery.day}
                 </p>
                 <p className="flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-ice" /> 2-year Noctis warranty included
+                  <ShieldCheck className="h-3.5 w-3.5 text-ice" /> 2-year store warranty included
                 </p>
                 <p className="flex items-center gap-2">
                   <RotateCcw className="h-3.5 w-3.5 text-ice" /> 30-day free returns · <Truck className="h-3.5 w-3.5 text-ice" /> insured delivery

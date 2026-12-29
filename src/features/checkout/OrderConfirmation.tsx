@@ -15,7 +15,7 @@ import { formatPKR, trackQuerySchema, type TrackingView } from '@/shared'
 import { useCheckoutStore } from './store'
 
 const STEPS = [
-  { icon: PhoneCall, title: 'We call to confirm', body: 'Within a few working hours, from a Noctis number. Nothing ships until you say yes.' },
+  { icon: PhoneCall, title: 'We call to confirm', body: 'Within a few working hours, from our store number. Nothing ships until you say yes.' },
   { icon: PackageCheck, title: 'Checked and packed', body: 'Every machine is inspected, sealed and handed to the courier.' },
   { icon: Truck, title: 'On its way', body: 'You get the courier and tracking number by email and SMS.' },
   { icon: Banknote, title: 'Pay the rider in cash', body: 'Open the box and check it in front of the rider, then pay.' },

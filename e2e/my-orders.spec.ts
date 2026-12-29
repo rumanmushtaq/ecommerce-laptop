@@ -65,7 +65,7 @@ test.describe('my orders', () => {
     const api = await mockApi(page, { customer: AYESHA })
     await mockOrdersApi(page, { api, overrides: { 'GET /account/orders': () => (fail ? { status: 503, body: { statusCode: 503, code: 'UNAVAILABLE', message: 'down' } } : undefined) } })
     await page.goto('/account')
-    await expect(page.getByTestId('orders-error')).toContainText("We can't reach Noctis right now")
+    await expect(page.getByTestId('orders-error')).toContainText("We can't reach the store right now")
     fail = false
     await page.getByTestId('orders-error').getByRole('button', { name: 'Try again' }).click()
     await expect(page.getByTestId('order-row')).toHaveCount(5)
