@@ -40,7 +40,7 @@ export function Gallery({ images, index, onIndex, name, model }: Props) {
   }
 
   return (
-    <div className="lg:sticky lg:top-28">
+    <div className="min-w-0 lg:sticky lg:top-28">
       <div
         role="region"
         aria-roledescription="carousel"

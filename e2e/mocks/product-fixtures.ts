@@ -87,8 +87,12 @@ export const MACBOOK = single('macbook-pro-16', 'MacBook Pro 16″ M4 Max', 'App
 export const SOLD_OUT = single('sold-out-demo', 'Titan 18 HX', 'MSI', 140_000_000, '/renders/titan.webp', { inStock: false })
 /** Under the Rs 100,000 free-delivery line. */
 export const MOUSE = single('mx-master-4', 'MX Master 4', 'Logitech', 2_500_000, '/renders/mouse.webp', { name: 'Graphite', options: { color: 'Graphite' } })
-/** Like the products imported from the supplier sheet: one variant without options, and no spec table. */
-export const PLAIN: StoreProductDetail = { ...single('hdmi-cable-demo', 'HDMI Cable 3m', 'Generic', 56_000, '/renders/mouse.webp', { name: 'Standard', options: {} }), specs: [] }
+/** Like the products imported from the supplier sheet: one variant without options, no spec table, several photos. */
+export const PLAIN: StoreProductDetail = {
+  ...single('hdmi-cable-demo', 'HDMI Cable 3m', 'Generic', 56_000, '/renders/mouse.webp', { name: 'Standard', options: {} }),
+  specs: [],
+  images: ['mouse', 'noctis', 'frost', 'silver', 'titan'].map((f) => ({ url: `/renders/${f}.webp`, alt: 'HDMI Cable 3m', variantId: null })),
+}
 
 export const PRODUCTS: Record<string, StoreProductDetail> = Object.fromEntries([STUDIO, ZEPHYRUS, MACBOOK, SOLD_OUT, MOUSE, PLAIN].map((p) => [p.slug, p]))
 

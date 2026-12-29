@@ -51,6 +51,16 @@ test.describe('product page — happy path', () => {
     expect(errors).toEqual([])
   })
 
+  test('phone: many photos do not push the page past the right edge', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await open(page, '/product/hdmi-cable-demo')
+    await expect(page.getByTestId('gallery-thumb')).toHaveCount(5)
+    for (const id of ['gallery', 'product-name', 'add-to-bag']) {
+      const box = await page.getByTestId(id).boundingBox()
+      expect(box!.x + box!.width, id).toBeLessThanOrEqual(390)
+    }
+  })
+
   test('choosing options updates price, stock line, photo and ?v=', async ({ page }) => {
     await open(page)
     await chip(page, 'storage', '2TB').click()
