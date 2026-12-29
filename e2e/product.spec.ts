@@ -41,6 +41,16 @@ test.describe('product page — happy path', () => {
     expect(errors).toEqual([])
   })
 
+  test('a product without specs or options shows its description and can be bought', async ({ page }) => {
+    const { errors } = await open(page, '/product/hdmi-cable-demo')
+    await expect(page.getByTestId('description')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Specifications' })).toHaveCount(0)
+    await expect(page.locator('fieldset')).toHaveCount(0)
+    await page.getByTestId('add-to-bag').click()
+    await expect(bagButton(page)).toHaveAccessibleName('Bag, 1 items')
+    expect(errors).toEqual([])
+  })
+
   test('choosing options updates price, stock line, photo and ?v=', async ({ page }) => {
     await open(page)
     await chip(page, 'storage', '2TB').click()

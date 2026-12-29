@@ -299,12 +299,13 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
         </form>
       </div>
 
-      <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <section aria-labelledby="specs-title">
-          <h2 id="specs-title" className="text-2xl font-medium tracking-tight">
-            Specifications
-          </h2>
-          {p.specs.length ? (
+      {/* Without a spec table the description takes the full width */}
+      <div className={`mt-20 grid gap-12 lg:gap-16 ${p.specs.length ? 'lg:grid-cols-[1fr_1.1fr]' : 'max-w-[860px]'}`}>
+        {p.specs.length > 0 && (
+          <section aria-labelledby="specs-title">
+            <h2 id="specs-title" className="text-2xl font-medium tracking-tight">
+              Specifications
+            </h2>
             <dl className="mt-5 divide-y divide-fg/[0.06] overflow-hidden rounded-2xl border border-fg/[0.07]" data-testid="specs">
               {p.specs.map((s) => (
                 <div key={s.key} className="grid grid-cols-[minmax(110px,0.8fr)_1.4fr] gap-4 bg-fg/[0.015] px-4 py-3 text-sm">
@@ -313,13 +314,11 @@ export function ProductView({ product: p, initialSku }: { product: StoreProductD
                 </div>
               ))}
             </dl>
-          ) : (
-            <p className="mt-4 text-sm text-mist">Full specifications are on their way.</p>
-          )}
-        </section>
+          </section>
+        )}
         <section aria-labelledby="about-title">
           <h2 id="about-title" className="text-2xl font-medium tracking-tight">
-            About this {p.category.name.toLowerCase().replace(/s$/, '')}
+            About this product
           </h2>
           <div className="mt-5 space-y-4 leading-relaxed text-bone/70" data-testid="description">
             {(p.description ?? p.blurb)
