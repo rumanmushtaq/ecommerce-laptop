@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import type { ShopFilters, StoreCategory, StoreFacets } from '../../shared'
+import { LazyImage } from '../../components/ui/LazyImage'
 import { FilterLink } from './controls'
 
 // Studio shots for the seeded categories, used until a category has its own image
@@ -49,13 +50,12 @@ export function CategoryNav({
                     </span>
                   </span>
                   {image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={image.startsWith('/renders/') ? image.replace(/\.webp$/, '-800.webp') : image}
+                    <LazyImage
+                      src={image}
                       alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="pointer-events-none absolute -right-4 bottom-[-12%] h-[105%] w-[62%] object-contain drop-shadow-[0_14px_18px_color-mix(in_srgb,var(--shade)_50%,transparent)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
+                      sizes="180px"
+                      className="pointer-events-none absolute -right-4 bottom-[-12%] h-[105%] w-[62%]"
+                      imgClassName="drop-shadow-[0_14px_18px_color-mix(in_srgb,var(--shade)_50%,transparent)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
                     />
                   )}
                   <ArrowUpRight className="absolute right-3 top-3 h-4 w-4 text-mist transition-colors group-hover:text-ember-fg" aria-hidden />

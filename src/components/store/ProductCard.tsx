@@ -4,6 +4,7 @@ import { Check, ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useBag } from '../../features/bag/store'
+import { BLANK_IMAGE, useNear } from '../../lib/useNear'
 import { formatPKR, type StoreProductCard } from '../../shared'
 import { Stars } from '../ui/primitives'
 
@@ -46,6 +47,12 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
 
+  // The photo downloads when the card comes into view; the second one only when someone points at the card
+  const shot = useRef<HTMLDivElement>(null)
+  const near = useNear(shot, priority)
+  const [hovered, setHovered] = useState(false)
+  const [hoverReady, setHoverReady] = useState(false)
+
   const glow = glowFor(p.slug)
   const save = p.compareAtPrice && p.compareAtPrice > p.price ? p.compareAtPrice - p.price : 0
   const label = `${p.brand.name} ${p.name}`
@@ -72,6 +79,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
     <article
       data-testid="product-card"
       data-slug={p.slug}
+      onPointerEnter={() => setHovered(true)}
       className={`spotlight group relative flex h-full flex-col rounded-[26px] border border-transparent p-2.5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 ${className}`}
       style={{
         background: `linear-gradient(180deg, var(--card-top), var(--card-bot)) padding-box, linear-gradient(150deg, ${glow}aa, color-mix(in srgb, var(--c-fg) 6%, transparent) 42%, ${glow}44) border-box`,
@@ -82,6 +90,7 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
 
       {/* Product shot on a colour-lit stage */}
       <div
+        ref={shot}
         className="relative aspect-[4/3] overflow-hidden rounded-[20px]"
         style={{ background: `radial-gradient(120% 85% at 50% -5%, ${glow}e6 0%, ${glow}70 34%, transparent 72%), linear-gradient(175deg, ${glow}4d, var(--card-top) 84%)` }}
       >
@@ -91,17 +100,16 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={p.image}
-              srcSet={srcSetFor(p.image)}
+              src={near ? p.image : BLANK_IMAGE}
+              srcSet={near ? srcSetFor(p.image) : undefined}
               sizes={sizes}
               alt={label}
-              loading={priority ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : 'auto'}
               decoding="async"
               draggable={false}
-              className={`absolute inset-0 h-full w-full object-contain p-3 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] ${p.hoverImage ? 'group-hover:opacity-0' : ''}`}
+              className={`absolute inset-0 h-full w-full object-contain p-3 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] ${hoverReady ? 'group-hover:opacity-0' : ''}`}
             />
-            {p.hoverImage && (
+            {hovered && p.hoverImage && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={p.hoverImage}
@@ -109,10 +117,10 @@ export function ProductCard({ product: p, priority = false, sizes = DEFAULT_SIZE
                 sizes={sizes}
                 alt=""
                 aria-hidden
-                loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="absolute inset-0 h-full w-full object-contain p-3 opacity-0 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:opacity-100"
+                onLoad={() => setHoverReady(true)}
+                className={`absolute inset-0 h-full w-full object-contain p-3 opacity-0 drop-shadow-[0_18px_24px_color-mix(in_srgb,var(--shade)_45%,transparent)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] ${hoverReady ? 'group-hover:opacity-100' : ''}`}
               />
             )}
           </>

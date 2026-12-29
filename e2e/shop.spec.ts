@@ -226,6 +226,18 @@ test.describe('shop — chips, clear, history, deep links', () => {
   })
 })
 
+test('product photos wait until their card comes into view', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 })
+  await page.goto('/shop')
+  const photos = page.getByTestId('product-card').locator('img')
+  await expect(photos.first()).toHaveAttribute('src', /^(?!data:)/)
+  const waiting = page.getByTestId('product-card').locator('img[src^="data:"]').first()
+  await expect(waiting).toBeAttached()
+  const card = page.locator(`[data-slug="${await waiting.evaluate((el) => el.closest('[data-slug]')!.getAttribute('data-slug'))}"]`)
+  await card.scrollIntoViewIfNeeded()
+  await expect(card.locator('img').first()).toHaveAttribute('src', /^(?!data:)/)
+})
+
 test.describe('shop — infinite grid', () => {
   test('scrolling loads page 2 and 3 once each, no duplicates, rows are virtualized', async ({ page }) => {
     const store = await open(page, '/shop')

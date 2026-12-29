@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { lqip } from '../../data/lqip'
+import { useNear } from '../../lib/useNear'
 
 interface Props {
   src: string
@@ -26,29 +27,9 @@ const srcSetFor = (src: string) => (src.startsWith('/renders/') ? `${src.replace
  */
 export function LazyImage({ src, alt, className = '', imgClassName = '', ratio, sizes = '(min-width: 1024px) 40vw, 90vw', priority = false, style }: Props) {
   const wrap = useRef<HTMLSpanElement>(null)
-  const [near, setNear] = useState(priority)
+  const near = useNear(wrap, priority)
   const [loaded, setLoaded] = useState(false)
   const [settled, setSettled] = useState(false)
-
-  useEffect(() => {
-    if (near) return
-    const el = wrap.current
-    if (!el || !('IntersectionObserver' in window)) {
-      setNear(true)
-      return
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setNear(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '400px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [near])
 
   // Drop the placeholder layers once the fade has finished so they cost nothing afterwards
   useEffect(() => {
