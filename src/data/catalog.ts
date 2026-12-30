@@ -608,8 +608,6 @@ export const shortReviews = [
   { name: 'Mei L.', text: 'Felt like a boutique, priced like a warehouse.', rating: 5 },
 ]
 
-export const brands = ['Apple', 'ASUS ROG', 'Lenovo', 'Razer', 'Dell', 'MSI', 'HP', 'Microsoft', 'Acer Predator', 'Samsung']
-
 /**
  * Catalog prices are written in US dollars and shown in rupees, using the same conversion the database
  * seed used (Rs 280 per dollar, rounded to the nearest Rs 100) so landing prices match the shop and product pages.

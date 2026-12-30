@@ -189,7 +189,7 @@ for (const theme of THEMES) {
         }
         await f.check('hero')
 
-        for (const id of ['trust', 'manifesto', 'collections', 'products', 'showcase', 'gaming', 'offers', 'why', 'reviews', 'newsletter']) {
+        for (const id of ['collections', 'products', 'showcase', 'gaming', 'offers', 'why', 'reviews', 'newsletter']) {
           await section(page, id)
           await f.check(id)
         }

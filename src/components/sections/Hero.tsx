@@ -178,7 +178,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto flex max-w-[1520px] items-end justify-between section-pad pb-7">
         <motion.button
           {...rise(0.7)}
-          onClick={() => scrollToId('trust')}
+          onClick={() => scrollToId('collections')}
           className="rise-in pointer-events-auto hidden items-center gap-3 text-xs text-mist transition-colors hover:text-bone lg:flex"
           data-cursor="hover"
         >

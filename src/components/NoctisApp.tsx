@@ -13,12 +13,10 @@ import { FinalCta } from './sections/FinalCta'
 import { Gaming } from './sections/Gaming'
 import { Hero } from './sections/Hero'
 import { KineticTapes } from './sections/KineticTapes'
-import { Manifesto } from './sections/Manifesto'
 import { Offers } from './sections/Offers'
 import { Showcase } from './sections/Showcase'
 import { Slider } from './sections/Slider'
 import { Testimonials } from './sections/Testimonials'
-import { TrustStrip } from './sections/TrustStrip'
 import { WhyUs } from './sections/WhyUs'
 import { AuroraBackdrop } from './ui/motion'
 import { useSmoothScroll } from '../lib/smoothScroll'
@@ -46,8 +44,6 @@ export default function NoctisApp() {
         <main className="grain">
           <Slider />
           <Hero />
-          <TrustStrip />
-          <Manifesto />
           <Collections />
           <FeaturedProducts />
           <KineticTapes />

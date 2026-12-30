@@ -1,7 +1,5 @@
 import {
-  animate,
   motion,
-  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -10,7 +8,7 @@ import {
   type HTMLMotionProps,
 } from 'motion/react'
 import { Star } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Scramble, VelocitySkew } from './motion'
 
 export const EASE = [0.16, 1, 0.3, 1] as const
@@ -249,30 +247,6 @@ export function Stars({ value, size = 14 }: { value: number; size?: number }) {
           strokeWidth={0}
         />
       ))}
-    </span>
-  )
-}
-
-export function CountUp({ to, decimals = 0, suffix = '', prefix = '' }: { to: number; decimals?: number; suffix?: string; prefix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
-  const reduce = useReducedMotion()
-  const fmt = (v: number) => `${prefix}${v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`
-  // Writes straight to the DOM each frame instead of re-rendering React 60×/s
-  useEffect(() => {
-    const el = ref.current
-    if (!inView || !el) return
-    if (reduce) {
-      el.textContent = fmt(to)
-      return
-    }
-    const c = animate(0, to, { duration: 2, ease: EASE, onUpdate: (v) => (el.textContent = fmt(v)) })
-    return () => c.stop()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, to, reduce])
-  return (
-    <span ref={ref} className="tabular-nums">
-      {fmt(0)}
     </span>
   )
 }
