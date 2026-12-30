@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
 import type { ApiErrorBody, SessionCustomer } from '../src/shared'
 
 export const AYESHA: SessionCustomer = {
@@ -138,4 +138,13 @@ export async function apiDown(page: Page, { signedIn = false }: { signedIn?: boo
   // A signed-in shopper has session cookies; a guest has none and never asks the API about a session
   if (signedIn) await syncSessionCookie(page, { customer: AYESHA } as MockApi)
   await page.route('**/api/**', (route) => route.abort('connectionrefused'))
+}
+
+/** Ticks the sign-up checkbox the way a shopper does: open the terms, scroll to the end, accept. */
+export async function acceptTerms(page: Page) {
+  await page.getByRole('checkbox', { name: /I have read and agree/ }).click()
+  const dialog = page.getByTestId('terms-dialog')
+  await dialog.getByRole('region').evaluate((el) => el.scrollTo(0, el.scrollHeight))
+  await dialog.getByRole('button', { name: 'Accept' }).click()
+  await expect(dialog).toBeHidden()
 }

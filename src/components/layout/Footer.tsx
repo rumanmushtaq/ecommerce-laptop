@@ -32,6 +32,7 @@ export function Footer() {
     ['Call +1 (800) 555-0199', 'tel:+18005550199'],
     ['Warranty & repairs', '#why'],
     ['Returns', '#why'],
+    ['Terms & Conditions', '/terms'],
   ]
   const info: [string, string][] = [
     ['Shipping & delivery', '#why'],

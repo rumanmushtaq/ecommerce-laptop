@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { acceptTerms } from './mock-api'
 
 /**
  * Runs against a live Noctis API only when REAL_API=1, e.g.
@@ -18,6 +19,7 @@ test('register → me → logout → login against the live API', async ({ page 
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mobile number').fill(phone)
   await page.getByLabel('Password', { exact: true }).fill(password)
+  await acceptTerms(page)
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page).toHaveURL(/\/account$/)
   await expect(page.getByTestId('profile-email')).toHaveText(email)

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { AYESHA, mockApi } from './mock-api'
+import { acceptTerms, AYESHA, mockApi } from './mock-api'
 
 test.describe('positive cases', () => {
   test('phone typed as "+92 300-1234567" is accepted and normalised', async ({ page }) => {
@@ -9,6 +9,7 @@ test.describe('positive cases', () => {
     await page.getByLabel('Email').fill('ayesha@example.com')
     await page.getByLabel('Mobile number').fill('+92 300-1234567')
     await page.getByLabel('Password', { exact: true }).fill('long-enough-1')
+    await acceptTerms(page)
     await page.getByRole('button', { name: 'Create account' }).click()
 
     await expect(page).toHaveURL(/\/account$/)

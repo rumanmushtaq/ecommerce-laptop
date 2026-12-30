@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { AYESHA, mockApi } from './mock-api'
+import { acceptTerms, AYESHA, mockApi } from './mock-api'
 
 test.describe('happy path', () => {
   test('register → lands on /account with the name shown', async ({ page }) => {
@@ -9,6 +9,7 @@ test.describe('happy path', () => {
     await page.getByLabel('Email').fill('bilal@example.com')
     await page.getByLabel('Mobile number').fill('0321 7654321')
     await page.getByLabel('Password', { exact: true }).fill('night-owl-42')
+    await acceptTerms(page)
     await page.getByRole('button', { name: 'Create account' }).click()
 
     await expect(page).toHaveURL(/\/account$/)

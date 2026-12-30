@@ -193,9 +193,9 @@ export function FormAlert({ message, tone = 'error', testId }: { message?: React
   )
 }
 
-export function SubmitButton({ pending, children, className = '' }: { pending?: boolean; children: ReactNode; className?: string }) {
+export function SubmitButton({ pending, disabled, children, className = '' }: { pending?: boolean; disabled?: boolean; children: ReactNode; className?: string }) {
   return (
-    <MagneticButton type="submit" size="lg" disabled={pending} aria-busy={pending} className={`w-full ${className}`}>
+    <MagneticButton type="submit" size="lg" disabled={pending || disabled} aria-busy={pending} className={`w-full ${className}`}>
       {pending && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </MagneticButton>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { AYESHA, err, mockApi } from './mock-api'
+import { acceptTerms, AYESHA, err, mockApi } from './mock-api'
 
 test.describe('negative cases', () => {
   test('empty login shows zod messages and sends nothing', async ({ page }) => {
@@ -14,6 +14,7 @@ test.describe('negative cases', () => {
   test('empty register shows a message on every field', async ({ page }) => {
     const api = await mockApi(page)
     await page.goto('/account/register')
+    await acceptTerms(page)
     await page.getByRole('button', { name: 'Create account' }).click()
     await expect(page.getByText('At least 2 characters')).toBeVisible()
     await expect(page.getByText('Enter a valid email')).toBeVisible()
@@ -29,6 +30,7 @@ test.describe('negative cases', () => {
     await page.getByLabel('Email').fill('ayesha@example.com')
     await page.getByLabel('Mobile number').fill('042 1234567')
     await page.getByLabel('Password', { exact: true }).fill('short')
+    await acceptTerms(page)
     await page.getByRole('button', { name: 'Create account' }).click()
     await expect(page.getByText('At least 8 characters', { exact: true })).toBeVisible()
     await expect(page.getByText('Enter a Pakistani mobile number, e.g. 0300 1234567')).toBeVisible()
@@ -69,6 +71,7 @@ test.describe('negative cases', () => {
       await page.getByLabel('Email').fill('ayesha@example.com')
       await page.getByLabel('Mobile number').fill('03001234567')
       await page.getByLabel('Password', { exact: true }).fill('long-enough-1')
+      await acceptTerms(page)
       await page.getByRole('button', { name: 'Create account' }).click()
       const input = page.getByLabel(label, { exact: true })
       await expect(input).toHaveAttribute('aria-invalid', 'true')
