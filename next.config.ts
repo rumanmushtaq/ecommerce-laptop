@@ -26,7 +26,8 @@ const nextConfig: NextConfig = {
   // `fallback` rewrites run only after every page and route handler, so the dev-only /api/save-render keeps working.
   async rewrites() {
     return {
-      beforeFiles: [],
+      // api.<domain> points at this project too: everything on it goes straight to the API
+      beforeFiles: [{ source: '/:path*', has: [{ type: 'host', value: 'api\\..+' }], destination: `${API_URL}/:path*` }],
       afterFiles: [],
       fallback: [{ source: '/api/:path*', destination: `${API_URL}/:path*` }],
     }
