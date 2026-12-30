@@ -263,3 +263,95 @@ test.describe('POST /api/revalidate', () => {
     await expect(page.getByTestId('hero-badge')).toHaveText('Not yet visible')
   })
 })
+
+test.describe('slider', () => {
+  const [laptops, audio, desk] = CONTENT_DEFAULTS.slider.slides
+  const active = (page: Page) => page.locator('[data-testid="slide"][data-active="true"]')
+  const slider = (over: Partial<SiteContentMap['slider']>) => withContent({ slider: { ...CONTENT_DEFAULTS.slider, ...over } })
+
+  test('is the first thing on the page: arrows, bars and the keyboard change slides; only needed pictures load', async ({ page, request }) => {
+    await serveContent(request, slider({ seconds: 20 }))
+    const pictures = new Set<string>()
+    page.on('request', (r) => r.url().includes('/slides/') && pictures.add(new URL(r.url()).pathname))
+    const errors = await openHome(page)
+    const box = page.getByTestId('slider')
+    await expect(box).toBeInViewport()
+    await expect(active(page).getByRole('heading', { level: 2 })).toHaveText(`${laptops.title}${laptops.accent}`)
+    await box.getByRole('button', { name: 'Next slide' }).click()
+    await expect(active(page)).toContainText(audio.accent)
+    await expect(active(page).getByRole('link')).toHaveCount(1)
+    await box.getByRole('button', { name: 'Show slide 3' }).click()
+    await expect(active(page)).toContainText(desk.accent)
+    await page.keyboard.press('ArrowRight') // past the last one comes the first
+    await expect(active(page)).toContainText(laptops.accent)
+    await box.getByRole('button', { name: 'Previous slide' }).click()
+    await expect(active(page)).toContainText(desk.accent)
+    expect([...pictures].sort()).toEqual(['/slides/audio.webp', '/slides/desk.webp', '/slides/laptops.webp'])
+    await expect(page.getByRole('link', { name: 'Elite IT Traders home' })).toHaveAttribute('href', '#top')
+    await active(page).getByRole('link', { name: desk.button }).click()
+    await expect(page).toHaveURL(/\/shop\/computer-gaming-gear$/)
+    expect(errors).toEqual([])
+  })
+
+  test('moves on by itself after the set time, and stops with Pause', async ({ page, request }) => {
+    await page.setViewportSize({ width: 390, height: 844 }) // no 3D there: it starves timers on a machine without a GPU
+    await serveContent(request, slider({ seconds: 3 }))
+    await openHome(page)
+    await expect(active(page)).toContainText(audio.accent, { timeout: 6_000 })
+    await page.getByRole('button', { name: 'Pause slides' }).click()
+    const kept = (await active(page).getAttribute('aria-label'))!
+    await page.waitForTimeout(4_000)
+    await expect(active(page)).toHaveAttribute('aria-label', kept)
+    await page.getByRole('button', { name: 'Play slides' }).click()
+    await expect(active(page)).not.toHaveAttribute('aria-label', kept, { timeout: 8_000 })
+  })
+
+  test('stays put with reduced motion', async ({ page, request }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await serveContent(request, slider({ seconds: 3 }))
+    await openHome(page)
+    await page.waitForTimeout(3_600)
+    await expect(active(page)).toContainText(laptops.accent)
+  })
+
+  test('hidden slides are left out; a picture without a button is the link; one slide has no controls', async ({ page, request }) => {
+    const banner = { ...audio, label: '', title: '', accent: '', text: '', button: '', target: '/shop/audio' }
+    await serveContent(request, slider({ slides: [{ ...laptops, visible: false }, banner] }))
+    await openHome(page)
+    await expect(page.getByTestId('slide')).toHaveCount(1)
+    await expect(page.getByRole('button', { name: 'Next slide' })).toHaveCount(0)
+    await active(page).getByRole('link', { name: 'Highlight 1' }).click()
+    await expect(page).toHaveURL(/\/shop\/audio$/)
+  })
+
+  test('switched off, the page starts with the hero as before', async ({ page, request }) => {
+    await serveContent(request, slider({ enabled: false }))
+    await openHome(page)
+    await expect(page.getByTestId('slider')).toHaveCount(0)
+    await expect(page.locator('#top h1')).toBeInViewport()
+  })
+
+  test('phones get the tall picture and can swipe', async ({ browser, request }) => {
+    await serveContent(request, slider({ seconds: 20 }))
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+    const page = await context.newPage()
+    await openHome(page)
+    await expect.poll(() => active(page).locator('img').evaluate((i: HTMLImageElement) => new URL(i.currentSrc).pathname)).toBe('/slides/laptops-phone.webp')
+    const swipe = (from: number, to: number) =>
+      page.getByTestId('slider').evaluate(
+        (el, [a, b]) => {
+          const target = el.firstElementChild!
+          const at = (x: number) => new Touch({ identifier: 1, target, clientX: x, clientY: 400 })
+          target.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [at(a)], changedTouches: [at(a)] }))
+          target.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [at(b)] }))
+        },
+        [from, to] as const,
+      )
+    await swipe(300, 120)
+    await expect(active(page)).toContainText(audio.accent)
+    await swipe(120, 300)
+    await expect(active(page)).toContainText(laptops.accent)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    await context.close()
+  })
+})

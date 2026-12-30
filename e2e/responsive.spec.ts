@@ -163,15 +163,24 @@ for (const theme of THEMES) {
         await settle(page, 2500)
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
 
-        // hero
-        const h1 = page.locator('#top h1')
+        // slider: the first thing on the page
+        const slide = page.locator('[data-testid="slide"][data-active="true"]')
+        const headline = slide.getByRole('heading')
+        await f.inView('slider', headline, 'slide headline', true)
+        await headerClear(page, f, 'slider', headline)
+        await f.inView('slider', slide.getByRole('link').first(), 'slide button', true)
+        await f.inView('slider', page.getByTestId('announcement'), 'announcement strip')
+        await f.check('slider')
+
+        // hero, right below it
+        await section(page, 'studio')
+        const h1 = page.locator('#studio h1')
         await f.inView('hero', h1, 'hero headline')
         await headerClear(page, f, 'hero', h1)
-        await f.inView('hero', page.getByRole('button', { name: 'Explore Collection' }), 'hero CTA', true)
-        await f.inView('hero', page.getByTestId('announcement'), 'announcement strip')
+        await f.inView('hero', page.getByRole('button', { name: 'Explore Collection' }), 'hero CTA')
         if (!narrow) {
           const card = page.getByRole('tablist', { name: 'Laptop designs' }).locator('xpath=ancestor::div[contains(@class,"glass")][1]')
-          await f.inView('hero', card, '"Now showing" card', true)
+          await f.inView('hero', card, '"Now showing" card')
           const cb = await card.boundingBox()
           const ctas = await page.getByRole('button', { name: 'Discover Best Deals' }).boundingBox()
           const sub = await page.getByTestId('hero-subtitle').boundingBox()

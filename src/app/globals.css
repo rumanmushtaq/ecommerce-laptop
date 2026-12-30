@@ -507,3 +507,13 @@
     --logo: url('/brand/logo-mark-light.webp');
   }
 }
+
+/* ---- Landing slider: the active progress bar fills, then the next slide shows ---- */
+.slider-fill {
+  animation: slider-fill linear both;
+}
+@keyframes slider-fill {
+  from {
+    transform: scaleX(0);
+  }
+}

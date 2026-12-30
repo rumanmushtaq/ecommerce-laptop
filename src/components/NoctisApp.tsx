@@ -16,6 +16,7 @@ import { KineticTapes } from './sections/KineticTapes'
 import { Manifesto } from './sections/Manifesto'
 import { Offers } from './sections/Offers'
 import { Showcase } from './sections/Showcase'
+import { Slider } from './sections/Slider'
 import { Testimonials } from './sections/Testimonials'
 import { TrustStrip } from './sections/TrustStrip'
 import { WhyUs } from './sections/WhyUs'
@@ -43,6 +44,7 @@ export default function NoctisApp() {
         <Spotlights />
         <Navbar />
         <main className="grain">
+          <Slider />
           <Hero />
           <TrustStrip />
           <Manifesto />

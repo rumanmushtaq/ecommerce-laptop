@@ -13,6 +13,7 @@ import { CompanionSlot } from '../companion/CompanionSlot'
 import type { VariantKey } from '../three/variants'
 import { useCompanion } from '../companion/context'
 import { useSiteContent } from '../providers/SiteContent'
+import { useSlides } from './Slider'
 
 // The hero laptop cycles through these designs; the travelling 3D companion morphs between them
 const CYCLE: { variant: VariantKey; id: string; tag: string }[] = [
@@ -58,6 +59,8 @@ export function Hero() {
   const [locked, setLocked] = useState(false)
   const { active: live3D } = useCompanion()
   const copy = useSiteContent('hero')
+  /** With the slider above it, the hero is no longer the top of the page */
+  const below = useSlides().length > 0
   const addBySlug = useAddBySlug()
   const router = useRouter()
   const current = CYCLE[ci]
@@ -78,7 +81,7 @@ export function Hero() {
 
 
   return (
-    <section id="top" ref={ref} className="relative min-h-[100svh] overflow-hidden" aria-label="Noctis Studio 16">
+    <section id={below ? 'studio' : 'top'} ref={ref} className="relative min-h-[100svh] overflow-hidden" aria-label="Noctis Studio 16">
       {/* -------- Backdrop -------- */}
       <div aria-hidden className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_68%_45%,rgba(255,122,26,0.16),transparent_60%),radial-gradient(ellipse_60%_50%_at_85%_20%,rgba(201,201,207,0.10),transparent_60%),radial-gradient(ellipse_70%_60%_at_10%_90%,rgba(245,158,11,0.08),transparent_60%)]" />
@@ -112,7 +115,7 @@ export function Hero() {
         variant={current.variant}
         body={FINISHES[finish].color}
         pose="hero"
-        priority
+        priority={!below}
         sizes="(min-width: 1024px) 58vw, 92vw"
         className={`pointer-events-none absolute right-[1%] top-1/2 w-[58%] -translate-y-1/2 max-lg:inset-x-0 max-lg:bottom-[5%] max-lg:top-auto max-lg:mx-auto max-lg:w-[min(92%,60svh)] max-lg:translate-y-0 ${
           reduce ? '' : 'lg:animate-[float-y_7s_ease-in-out_infinite]'
@@ -122,7 +125,7 @@ export function Hero() {
       {/* -------- Copy -------- */}
       <motion.div
         style={{ y: textY, opacity: textOpacity }}
-        className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-[1520px] flex-col section-pad pb-10 pt-32 max-lg:pb-[50svh] lg:justify-center lg:pt-24"
+        className={`pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-[1520px] flex-col section-pad pb-10 max-lg:pb-[50svh] lg:justify-center ${below ? 'pt-16 lg:pt-8' : 'pt-32 lg:pt-24'}`}
       >
         <div className="pointer-events-auto max-w-[640px]">
           <div {...rise(0.05)} className="rise-in glass mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-xs">
