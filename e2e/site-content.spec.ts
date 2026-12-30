@@ -269,13 +269,30 @@ test.describe('slider', () => {
   const active = (page: Page) => page.locator('[data-testid="slide"][data-active="true"]')
   const slider = (over: Partial<SiteContentMap['slider']>) => withContent({ slider: { ...CONTENT_DEFAULTS.slider, ...over } })
 
-  test('is the first thing on the page: arrows, bars and the keyboard change slides; only needed pictures load', async ({ page, request }) => {
+  /** The slider sits below the products, so it is scrolled to first */
+  const openSlider = async (page: Page) => {
+    const errors = await openHome(page)
+    // The products above it can still change height while the page starts up, so scroll until it stays in view
+    await expect(async () => {
+      await page.getByTestId('slider').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await page.waitForTimeout(250)
+      await expect(page.getByTestId('slider')).toBeInViewport({ ratio: 0.5, timeout: 500 })
+    }).toPass({ timeout: 15_000 })
+    return errors
+  }
+
+  test('sits right after the products: arrows, bars and the keyboard change slides; pictures wait until it is near', async ({ page, request }) => {
     await serveContent(request, slider({ seconds: 20 }))
     const pictures = new Set<string>()
     page.on('request', (r) => r.url().includes('/slides/') && pictures.add(new URL(r.url()).pathname))
     const errors = await openHome(page)
+    await expect(page.locator('#top h1')).toBeInViewport()
+    expect(await page.locator('#products').evaluate((el) => el.nextElementSibling?.getAttribute('data-testid'))).toBe('slider')
+    await page.waitForLoadState('load')
+    expect([...pictures]).toEqual([])
     const box = page.getByTestId('slider')
-    await expect(box).toBeInViewport()
+    await box.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await expect(box).toBeInViewport({ ratio: 0.5 })
     await expect(active(page).getByRole('heading', { level: 2 })).toHaveText(`${laptops.title}${laptops.accent}`)
     await box.getByRole('button', { name: 'Next slide' }).click()
     await expect(active(page)).toContainText(audio.accent)
@@ -296,7 +313,7 @@ test.describe('slider', () => {
   test('moves on by itself after the set time, and stops with Pause', async ({ page, request }) => {
     await page.setViewportSize({ width: 390, height: 844 }) // no 3D there: it starves timers on a machine without a GPU
     await serveContent(request, slider({ seconds: 3 }))
-    await openHome(page)
+    await openSlider(page)
     await expect(active(page)).toContainText(audio.accent, { timeout: 6_000 })
     await page.getByRole('button', { name: 'Pause slides' }).click()
     const kept = (await active(page).getAttribute('aria-label'))!
@@ -309,7 +326,7 @@ test.describe('slider', () => {
   test('stays put with reduced motion', async ({ page, request }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await serveContent(request, slider({ seconds: 3 }))
-    await openHome(page)
+    await openSlider(page)
     await page.waitForTimeout(3_600)
     await expect(active(page)).toContainText(laptops.accent)
   })
@@ -317,14 +334,14 @@ test.describe('slider', () => {
   test('hidden slides are left out; a picture without a button is the link; one slide has no controls', async ({ page, request }) => {
     const banner = { ...audio, label: '', title: '', accent: '', text: '', button: '', target: '/shop/audio' }
     await serveContent(request, slider({ slides: [{ ...laptops, visible: false }, banner] }))
-    await openHome(page)
+    await openSlider(page)
     await expect(page.getByTestId('slide')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Next slide' })).toHaveCount(0)
     await active(page).getByRole('link', { name: 'Highlight 1' }).click()
     await expect(page).toHaveURL(/\/shop\/audio$/)
   })
 
-  test('switched off, the page starts with the hero as before', async ({ page, request }) => {
+  test('switched off, it leaves the page', async ({ page, request }) => {
     await serveContent(request, slider({ enabled: false }))
     await openHome(page)
     await expect(page.getByTestId('slider')).toHaveCount(0)
@@ -335,7 +352,7 @@ test.describe('slider', () => {
     await serveContent(request, slider({ seconds: 20 }))
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
     const page = await context.newPage()
-    await openHome(page)
+    await openSlider(page)
     await expect.poll(() => active(page).locator('img').evaluate((i: HTMLImageElement) => new URL(i.currentSrc).pathname)).toBe('/slides/laptops-phone.webp')
     const swipe = (from: number, to: number) =>
       page.getByTestId('slider').evaluate(

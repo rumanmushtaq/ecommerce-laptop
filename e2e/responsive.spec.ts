@@ -163,24 +163,15 @@ for (const theme of THEMES) {
         await settle(page, 2500)
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
 
-        // slider: the first thing on the page
-        const slide = page.locator('[data-testid="slide"][data-active="true"]')
-        const headline = slide.getByRole('heading')
-        await f.inView('slider', headline, 'slide headline', true)
-        await headerClear(page, f, 'slider', headline)
-        await f.inView('slider', slide.getByRole('link').first(), 'slide button', true)
-        await f.inView('slider', page.getByTestId('announcement'), 'announcement strip')
-        await f.check('slider')
-
-        // hero, right below it
-        await section(page, 'studio')
-        const h1 = page.locator('#studio h1')
+        // hero
+        const h1 = page.locator('#top h1')
         await f.inView('hero', h1, 'hero headline')
         await headerClear(page, f, 'hero', h1)
-        await f.inView('hero', page.getByRole('button', { name: 'Explore Collection' }), 'hero CTA')
+        await f.inView('hero', page.getByRole('button', { name: 'Explore Collection' }), 'hero CTA', true)
+        await f.inView('hero', page.getByTestId('announcement'), 'announcement strip')
         if (!narrow) {
           const card = page.getByRole('tablist', { name: 'Laptop designs' }).locator('xpath=ancestor::div[contains(@class,"glass")][1]')
-          await f.inView('hero', card, '"Now showing" card')
+          await f.inView('hero', card, '"Now showing" card', true)
           const cb = await card.boundingBox()
           const ctas = await page.getByRole('button', { name: 'Discover Best Deals' }).boundingBox()
           const sub = await page.getByTestId('hero-subtitle').boundingBox()
@@ -193,6 +184,14 @@ for (const theme of THEMES) {
           await section(page, id)
           await f.check(id)
         }
+        // slider, right after the products
+        await page.getByTestId('slider').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        await page.waitForTimeout(1200)
+        const slide = page.locator('[data-testid="slide"][data-active="true"]')
+        await f.inView('slider', slide.getByRole('heading'), 'slide headline', true)
+        await headerClear(page, f, 'slider', slide.getByRole('heading'))
+        await f.inView('slider', slide.getByRole('link').first(), 'slide button', true)
+        await f.check('slider')
         // the showcase is a long pinned scroll: check its later chapters too
         for (const p of [0.35, 0.7]) {
           await page.evaluate((k) => {

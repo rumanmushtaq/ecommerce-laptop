@@ -8,7 +8,7 @@ import { useSiteContent } from '../providers/SiteContent'
 type Slide = SiteContentMap['slider']['slides'][number]
 
 /** Slides the visitor sees, or none when the slider is switched off in the admin. */
-export function useSlides(): Slide[] {
+function useSlides(): Slide[] {
   const { enabled, slides } = useSiteContent('slider')
   return enabled ? slides.filter((s) => s.visible) : []
 }
@@ -78,7 +78,7 @@ function SlideCopy({ slide: s, active }: { slide: Slide; active: boolean }) {
   )
 }
 
-/** Banner slider at the top of the landing page. Slides, texts, links and timing are edited in the admin (Site content). */
+/** Banner slider below the products on the landing page. Slides, texts, links and timing are edited in the admin (Site content). */
 export function Slider() {
   const { seconds } = useSiteContent('slider')
   const slides = useSlides()
@@ -124,12 +124,12 @@ export function Slider() {
 
   return (
     <section
-      id="top"
       ref={ref}
       aria-roledescription="carousel"
       aria-label="Highlights"
       data-testid="slider"
-      className="relative px-3 pb-2 pt-[118px] md:px-5 md:pt-[122px]"
+      // Above the travelling 3D laptop (z-30), which would otherwise float over the slides and their buttons
+      className="relative z-[31] px-3 pb-20 md:px-5 md:pb-28"
       onKeyDown={(e) => {
         if (count < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
         e.preventDefault()
@@ -167,7 +167,7 @@ export function Slider() {
                     alt={alt}
                     draggable={false}
                     decoding="async"
-                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    loading="lazy"
                     onLoad={() => active && want((i + 1) % count, (i - 1 + count) % count)}
                     className={`absolute inset-0 h-full w-full object-cover transition-transform max-md:object-bottom duration-[1400ms] ease-out motion-reduce:transition-none ${active ? 'scale-100' : 'scale-[1.04]'}`}
                   />

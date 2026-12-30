@@ -42,10 +42,10 @@ export default function NoctisApp() {
         <Spotlights />
         <Navbar />
         <main className="grain">
-          <Slider />
           <Hero />
           <Collections />
           <FeaturedProducts />
+          <Slider />
           <KineticTapes />
           <Showcase />
           <Gaming />
