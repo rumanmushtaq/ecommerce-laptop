@@ -37,7 +37,7 @@ const FINISHES: { name: string; color?: string }[] = [
 /** One headline word rising out of its own mask; pure CSS so it plays before hydration. */
 function Word({ children, delay, className = '' }: { children: React.ReactNode; delay: number; className?: string }) {
   return (
-    <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+    <span className="-mb-[0.26em] inline-block overflow-hidden pb-[0.26em] align-bottom">
       <span className={`word-up ${className}`} style={{ animationDelay: `${delay}s` }}>
         {children}
       </span>
@@ -113,8 +113,8 @@ export function Hero() {
         body={FINISHES[finish].color}
         pose="hero"
         priority
-        sizes="(min-width: 1024px) 58vw, 92vw"
-        className={`pointer-events-none absolute right-[1%] top-1/2 w-[58%] -translate-y-1/2 max-lg:inset-x-0 max-lg:bottom-[5%] max-lg:top-auto max-lg:mx-auto max-lg:w-[min(92%,60svh)] max-lg:translate-y-0 ${
+        sizes="(min-width: 1024px) 48vw, 92vw"
+        className={`pointer-events-none absolute right-[3%] top-[49%] w-[min(48%,72svh)] -translate-y-1/2 max-lg:inset-x-0 max-lg:bottom-[5%] max-lg:top-auto max-lg:mx-auto max-lg:w-[min(92%,60svh)] max-lg:translate-y-0 ${
           reduce ? '' : 'lg:animate-[float-y_7s_ease-in-out_infinite]'
         }`}
       />
@@ -122,7 +122,7 @@ export function Hero() {
       {/* -------- Copy -------- */}
       <motion.div
         style={{ y: textY, opacity: textOpacity }}
-        className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-[1520px] flex-col section-pad pb-10 pt-32 max-lg:pb-[50svh] lg:justify-center lg:pt-24"
+        className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-[1520px] flex-col section-pad pb-10 pt-32 max-lg:pb-[50svh] lg:justify-center lg:pt-36"
       >
         <div className="pointer-events-auto max-w-[640px]">
           <div {...rise(0.05)} className="rise-in glass mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-xs">
@@ -132,14 +132,14 @@ export function Hero() {
             <span className="text-bone/80" data-testid="hero-badge">{copy.badge}</span>
           </div>
 
-          <h1 className="text-[clamp(3rem,7.6vw,7.4rem)] font-medium leading-[0.92] tracking-[-0.05em]">
+          <h1 className="text-[clamp(3rem,7.6vw,7.4rem)] lg:text-[clamp(3rem,min(7.6vw,11.5svh),7.4rem)] font-medium leading-[0.92] tracking-[-0.05em]">
             <Word delay={0.05}><span className="chrome-text" style={{ animationDelay: '1.1s' }}>Power,</span></Word>
             <br />
             <Word delay={0.12}><span className="chrome-text" style={{ animationDelay: '1.25s' }}>sculpted</span></Word>{' '}
             <Word delay={0.18}><span className="chrome-text" style={{ animationDelay: '1.4s' }}>in</span></Word>{' '}
             <Word
               delay={0.24}
-              className="shine-text bg-gradient-to-r from-ember-soft via-peach to-ember bg-clip-text pr-2 font-serif font-normal italic tracking-[-0.02em] text-transparent"
+              className="shine-text bg-gradient-to-r from-ember-soft via-peach to-ember bg-clip-text -mb-[0.24em] pb-[0.24em] pr-2 font-serif font-normal italic tracking-[-0.02em] text-transparent"
             >
               light.
             </Word>
@@ -176,7 +176,7 @@ export function Hero() {
         <motion.button
           {...rise(0.7)}
           onClick={() => scrollToId('collections')}
-          className="rise-in pointer-events-auto hidden items-center gap-3 text-xs text-mist transition-colors hover:text-bone lg:flex"
+          className="rise-in pointer-events-auto hidden items-center gap-3 text-xs text-mist transition-colors hover:text-bone lg:flex lg:[@media(max-height:879px)]:hidden"
           data-cursor="hover"
         >
           <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-fg/15">

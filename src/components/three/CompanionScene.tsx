@@ -293,20 +293,27 @@ function Traveller({ reduced }: { reduced: boolean }) {
   )
 }
 
-/** Paint every laptop screen during idle time so design swaps never hitch. */
+// The designs the hero cycles through come first; the others are further down the page
+const HERO_SCREENS: VariantKey[] = ['noctis', 'silver', 'eclipse', 'copper', 'sage']
+
+/** Paint the laptop screens one at a time while the browser is idle, so design swaps never hitch and nothing piles up. */
 function usePrewarmScreens() {
   useEffect(() => {
-    const keys = Object.keys(variants) as VariantKey[]
+    const keys = [...HERO_SCREENS, ...(Object.keys(variants) as VariantKey[]).filter((k) => !HERO_SCREENS.includes(k))]
     let i = 0
-    let id = 0
+    let idle = 0
     const ric = (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300))) as (cb: () => void) => number
-    const step = () => {
-      if (i >= keys.length) return
-      getScreenTexture(variants[keys[i++]].screen)
-      id = ric(step)
+    const timer = window.setInterval(() => {
+      if (i >= keys.length) return window.clearInterval(timer)
+      // Screens for designs below the hero wait until the visitor starts scrolling
+      if (i >= HERO_SCREENS.length && window.scrollY === 0) return
+      const next = keys[i++]
+      idle = ric(() => getScreenTexture(variants[next].screen))
+    }, 1200)
+    return () => {
+      window.clearInterval(timer)
+      ;(window.cancelIdleCallback ?? window.clearTimeout)(idle)
     }
-    id = ric(step)
-    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id)
   }, [])
 }
 

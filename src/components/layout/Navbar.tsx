@@ -1,19 +1,19 @@
 'use client'
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ArrowUpRight, ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { categories, type Category } from '../../data/catalog'
 import { bagCount, useBag } from '../../features/bag/store'
-import { scrollToId } from '../../lib/hooks'
 import { shopHref } from '../../lib/shop-links'
 import { useStore } from '../../lib/store'
 import { useSiteContent } from '../providers/SiteContent'
 import { EASE, Logo } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
 import { ThemeToggle } from '../ui/ThemeToggle'
+import { AnnouncementBar } from './AnnouncementBar'
 import { UserMenu } from './UserMenu'
 
 /** `page` links go to their own page; the rest are landing-page sections. */
@@ -77,49 +77,6 @@ function IconButton({
   )
 }
 
-/** Slim rotating announcement strip (admin-edited); collapses once the page scrolls. */
-function PromoBar({ messages, onClose }: { messages: { text: string; target: string }[]; onClose: () => void }) {
-  const router = useRouter()
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (messages.length < 2) return
-    const id = setInterval(() => setI((n) => (n + 1) % messages.length), 4200)
-    return () => clearInterval(id)
-  }, [messages.length])
-  const p = messages[i % messages.length]
-  // A target is a landing-section id ("offers") or a site path ("/shop?…")
-  const go = () => (p.target.startsWith('/') ? router.push(p.target) : scrollToId(p.target))
-  return (
-    <motion.div
-      initial={{ height: 0, opacity: 0 }}
-      animate={{ height: 'auto', opacity: 1 }}
-      exit={{ height: 0, opacity: 0 }}
-      transition={{ duration: 0.5, ease: EASE }}
-      className="relative overflow-hidden border-b border-fg/[0.06] bg-gradient-to-r from-ember/[0.12] via-peach/[0.10] to-ice/[0.10]"
-    >
-      <button onClick={go} data-testid="announcement" data-target={p.target} className="flex h-[34px] w-full items-center justify-center gap-2 px-10 text-[12px] pointer-coarse:h-10 pointer-coarse:px-12 text-bone/85 hover:text-bone" data-cursor="hover">
-        <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-ember" />
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={i % messages.length}
-            initial={{ y: 14, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -14, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="truncate"
-          >
-            {p.text}
-          </motion.span>
-        </AnimatePresence>
-        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ember-fg" />
-      </button>
-      <button onClick={onClose} aria-label="Dismiss announcement" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-mist hover:text-bone pointer-coarse:right-1 pointer-coarse:h-10 pointer-coarse:w-10">
-        <X className="h-3.5 w-3.5" />
-      </button>
-    </motion.div>
-  )
-}
-
 export function Navbar() {
   const { open, wishlist } = useStore()
   const count = useBag((s) => bagCount(s.lines))
@@ -134,9 +91,8 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
   const [mega, setMega] = useState(false)
-  const [promoClosed, setPromoClosed] = useState(false)
   const announcement = useSiteContent('announcement')
-  const promo = announcement.enabled && !solid && !promoClosed
+  const promo = announcement.enabled && !solid
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -164,7 +120,7 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50"
       onMouseLeave={() => setMega(false)}
     >
-      <AnimatePresence initial={false}>{promo && <PromoBar messages={announcement.messages} onClose={() => setPromoClosed(true)} />}</AnimatePresence>
+      <AnimatePresence initial={false}>{promo && <AnnouncementBar content={announcement} />}</AnimatePresence>
       <div
         className={`mx-auto mt-3 flex h-16 w-[calc(100%-1.5rem)] max-w-[1520px] md:w-[calc(100%-2.5rem)] ${promo ? 'pointer-coarse:mt-1.5' : ''} items-center justify-between rounded-full px-2 transition-[background,border-color,box-shadow] duration-500 sm:px-4 ${
           solid || mega

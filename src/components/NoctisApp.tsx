@@ -11,6 +11,7 @@ import { Collections } from './sections/Collections'
 import { FeaturedProducts } from './sections/FeaturedProducts'
 import { FinalCta } from './sections/FinalCta'
 import { Gaming } from './sections/Gaming'
+import { GoogleReviews } from './sections/GoogleReviews'
 import { Hero } from './sections/Hero'
 import { KineticTapes } from './sections/KineticTapes'
 import { Offers } from './sections/Offers'
@@ -53,6 +54,7 @@ export default function NoctisApp() {
           <WhyUs />
           <Testimonials />
           <FinalCta />
+          <GoogleReviews />
         </main>
         <Footer />
         <Companion />

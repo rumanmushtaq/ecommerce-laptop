@@ -34,6 +34,7 @@ const VIEWPORTS: { name: string; width: number; height: number; kind: Kind }[] =
   { name: '1024x1366', width: 1024, height: 1366, kind: 'tablet' },
   { name: '1280', width: 1280, height: 800, kind: 'desktop' },
   { name: '1440', width: 1440, height: 900, kind: 'desktop' },
+  { name: '1440x770', width: 1440, height: 770, kind: 'desktop' },
 ]
 
 const want = (key: string) => !ONLY || new RegExp(ONLY).test(key)
@@ -180,7 +181,7 @@ for (const theme of THEMES) {
         }
         await f.check('hero')
 
-        for (const id of ['collections', 'products', 'showcase', 'gaming', 'offers', 'why', 'reviews', 'newsletter']) {
+        for (const id of ['collections', 'products', 'showcase', 'gaming', 'offers', 'why', 'reviews', 'newsletter', 'google-reviews']) {
           await section(page, id)
           await f.check(id)
         }

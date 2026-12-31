@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { BadgeCheck, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { shortReviews } from '../../data/catalog'
+import { useNear } from '../../lib/useNear'
 import { useSiteContent } from '../providers/SiteContent'
 import { EASE, SectionIntro, Stars } from '../ui/primitives'
 
@@ -27,6 +28,9 @@ function ReviewColumn({ items, reverse = false }: { items: typeof shortReviews; 
 export function Testimonials() {
   const [[index, dir], setIndex] = useState<[number, number]>([0, 1])
   const [paused, setPaused] = useState(false)
+  // The moving review columns sit in a fixed-height box: build them only when the visitor gets close
+  const wall = useRef<HTMLDivElement>(null)
+  const wallNear = useNear(wall, false, 900)
   const { items: testimonials } = useSiteContent('testimonials')
   const t = testimonials[index % testimonials.length]
 
@@ -125,9 +129,13 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="grid h-[460px] grid-cols-2 gap-3 max-lg:h-[340px]">
-          <ReviewColumn items={shortReviews.slice(0, 4)} />
-          <ReviewColumn items={shortReviews.slice(4)} reverse />
+        <div ref={wall} className="grid h-[460px] grid-cols-2 gap-3 max-lg:h-[340px]">
+          {wallNear && (
+            <>
+              <ReviewColumn items={shortReviews.slice(0, 4)} />
+              <ReviewColumn items={shortReviews.slice(4)} reverse />
+            </>
+          )}
         </div>
       </div>
     </section>

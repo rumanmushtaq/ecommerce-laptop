@@ -1,9 +1,19 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { mockApi } from './mock-api'
 import { mockStore } from './mocks/product-routes'
 
 const bagButton = (page: Page) => page.getByRole('button', { name: /^Bag, \d+ items$/ }).first()
 const addStudio = (page: Page) => page.getByRole('button', { name: 'Add Noctis Studio 16 — Graphite Edition to bag', exact: true })
+
+/** Cards further down are built as the visitor gets close: scroll through the products until this one is there. */
+async function scrollToCard(page: Page, card: Locator) {
+  const slots = page.getByTestId('card-slot')
+  for (let i = 0; i < (await slots.count()) && !(await card.count()); i += 3) {
+    await slots.nth(i).scrollIntoViewIfNeeded()
+    await page.waitForTimeout(250)
+  }
+  await card.scrollIntoViewIfNeeded()
+}
 
 test.describe('landing → real products', () => {
   test('"Add to bag" on a landing card adds the real first in-stock variant (no API call on first paint)', async ({ page }) => {
@@ -56,7 +66,7 @@ test.describe('landing → real products', () => {
     await page.goto('/')
     // xps-14 is on the landing page but not in the store fixtures → 404
     const add = page.getByRole('button', { name: /^Add Dell XPS 14.* to bag$/ })
-    await add.scrollIntoViewIfNeeded()
+    await scrollToCard(page, add)
     await add.click()
     await expect(page.getByTestId('toast').filter({ hasText: 'No longer available' })).toBeVisible()
     await expect(bagButton(page)).toHaveAccessibleName('Bag, 0 items')

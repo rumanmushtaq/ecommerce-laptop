@@ -7,7 +7,7 @@ export const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALA
  * True once the element is on screen or about to be (and stays true). The browser's own loading="lazy"
  * starts downloading more than a screen ahead, which fetches rows of products nobody scrolls to.
  */
-export function useNear(ref: RefObject<Element | null>, initial = false) {
+export function useNear(ref: RefObject<Element | null>, initial = false, margin = 150) {
   const [near, setNear] = useState(initial)
   useEffect(() => {
     if (near) return
@@ -23,10 +23,10 @@ export function useNear(ref: RefObject<Element | null>, initial = false) {
           io.disconnect()
         }
       },
-      { rootMargin: '150px 0px' },
+      { rootMargin: `${margin}px 0px` },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [near, ref])
+  }, [near, ref, margin])
   return near
 }

@@ -1,11 +1,12 @@
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { Check, Heart, Loader2, Rotate3d, ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { categories, configOptions, formatPrice, products, type LineConfig, type Product } from '../../data/catalog'
 import { useAddBySlug, type VariantPreference } from '../../features/bag/addBySlug'
 import { productHref } from '../../lib/shop-links'
 import { useStore, type Filter } from '../../lib/store'
+import { useNear } from '../../lib/useNear'
 import { EASE, SectionIntro, Stars, Tilt } from '../ui/primitives'
 import { LazyImage } from '../ui/LazyImage'
 import { deliveryTerms } from '../../lib/delivery-copy'
@@ -222,6 +223,20 @@ function ProductCard({ product: p, feature }: { product: Product; feature: boole
   )
 }
 
+/** Cards in the page from the start; the rest are built as the visitor gets close to them. */
+const FIRST_CARDS = 5
+
+/** Holds a card's space (its usual height at each screen size) until the visitor is about a screen away, then builds it. */
+function CardSlot({ product, feature, first }: { product: Product; feature: boolean; first: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const near = useNear(ref, first, 900)
+  return (
+    <div ref={ref} data-testid="card-slot" className={near ? 'h-full' : 'min-h-[600px] sm:min-h-[684px] md:min-h-[590px] lg:min-h-[573px] xl:min-h-[600px]'}>
+      {near && <ProductCard product={product} feature={feature} />}
+    </div>
+  )
+}
+
 export function FeaturedProducts() {
   const { filter, setFilter } = useStore()
   const list = filter === 'all' ? products : products.filter((p) => p.category === filter)
@@ -276,7 +291,7 @@ export function FeaturedProducts() {
                   style={{ transformPerspective: 1200 }}
                   className={feature ? 'md:col-span-2' : ''}
                 >
-                  <ProductCard product={p} feature={feature} />
+                  <CardSlot product={p} feature={feature} first={i < FIRST_CARDS} />
                 </motion.div>
               )
             })}

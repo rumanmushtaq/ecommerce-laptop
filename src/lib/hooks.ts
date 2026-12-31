@@ -60,25 +60,58 @@ export function useCan3D() {
   return ok
 }
 
+/** Real graphics hardware. Without it the browser draws WebGL on the CPU, and the 3D laptop would freeze the page for seconds. */
+function hasGpu() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+    if (!gl) return false
+    const info = gl.getExtension('WEBGL_debug_renderer_info')
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return !/swiftshader|llvmpipe|software|basic render/i.test(name)
+  } catch {
+    return false
+  }
+}
+
+const QUIET_MS = 2500
+const BUSY_EVENTS = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'] as const
+
 /**
- * True once the page has fully loaded and the browser is idle, on capable devices only.
- * Lets the hero paint instantly with a still image and swap to 3D without blocking first load.
+ * True once the page has loaded and the visitor has paused for a moment, on capable devices only.
+ * The hero shows a still image until then, so the heavy 3D start never lands on a click or a scroll.
  */
 export function useDeferred3D() {
   const [go, setGo] = useState(false)
   useEffect(() => {
-    if (!capable3D()) return
+    if (!capable3D() || !hasGpu()) return
     let idle = 0
+    let wait = 0
     const ric = (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))) as (cb: () => void, o?: { timeout: number }) => number
-    const start = () => {
-      idle = ric(() => setGo(true), { timeout: 3000 })
-    }
-    if (document.readyState === 'complete') start()
-    else window.addEventListener('load', start, { once: true })
-    return () => {
-      window.removeEventListener('load', start)
+    const cancel = () => {
+      window.clearTimeout(wait)
       ;(window.cancelIdleCallback ?? window.clearTimeout)(idle)
     }
+    const stop = () => {
+      cancel()
+      window.removeEventListener('load', start)
+      BUSY_EVENTS.forEach((e) => window.removeEventListener(e, start))
+    }
+    // (Re)start the countdown: on load, and every time the visitor does something
+    function start() {
+      cancel()
+      if (document.readyState !== 'complete') return
+      wait = window.setTimeout(() => {
+        idle = ric(() => {
+          stop()
+          setGo(true)
+        }, { timeout: 3000 })
+      }, QUIET_MS)
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start)
+    BUSY_EVENTS.forEach((e) => window.addEventListener(e, start, { passive: true }))
+    return stop
   }, [])
   return go
 }

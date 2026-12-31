@@ -65,32 +65,44 @@ test.describe('defaults', () => {
 })
 
 test.describe('announcement', () => {
-  test('custom text shows; a path target navigates, a section target scrolls', async ({ page, request }) => {
-    await serveContent(request, withContent({ announcement: { enabled: true, messages: [{ text: 'Winter drop: new gaming laptops', target: '/shop/laptops/gaming' }] } }))
+  test('a path target navigates, a section target scrolls, a phone number calls, no target is plain text', async ({ page, request }) => {
+    const messages = [
+      { text: 'Winter drop: new gaming laptops', target: '/shop/laptops/gaming' },
+      { text: 'See this week’s reviews', target: 'reviews' },
+      { text: 'Call us: 0300 1234567', target: 'tel:+923001234567' },
+      { text: '100% genuine products', target: '' },
+    ]
+    await serveContent(request, withContent({ announcement: { ...CONTENT_DEFAULTS.announcement, messages } }))
     await openHome(page)
-    await expect(announcement(page)).toHaveText('Winter drop: new gaming laptops')
-    await announcement(page).click()
-    await expect(page).toHaveURL(/\/shop\/laptops\/gaming$/)
-
-    await serveContent(request, withContent({ announcement: { enabled: true, messages: [{ text: 'See this week’s reviews', target: 'reviews' }] } }))
-    await page.goto('/')
-    await expect(announcement(page)).toHaveText('See this week’s reviews')
+    const items = page.getByTestId('announcement-item')
+    await expect(items).toHaveText(messages.map((m) => m.text))
+    await expect(items.nth(2).getByRole('link')).toHaveAttribute('href', 'tel:+923001234567')
+    await expect(items.nth(3).getByRole('link')).toHaveCount(0)
     await expect(page.locator('#reviews')).not.toBeInViewport()
-    await announcement(page).click()
-    await expect(page.locator('#reviews')).toBeInViewport()
+    // The bar moves; it stops under the mouse
+    await announcement(page).hover()
+    await items.nth(1).getByRole('link').click()
+    await expect(page.locator('#reviews')).toBeInViewport({ timeout: 15_000 })
+
+    await page.goto('/')
+    await announcement(page).hover()
+    await items.nth(0).getByRole('link').click()
+    await expect(page).toHaveURL(/\/shop\/laptops\/gaming$/)
   })
 
-  test('several messages rotate', async ({ page, request }) => {
-    const messages = [
-      { text: 'First message', target: 'offers' },
-      { text: 'Second message', target: '/shop' },
-    ]
-    await serveContent(request, withContent({ announcement: { enabled: true, messages } }))
+  test('moves without a gap, in the chosen colour with readable text', async ({ page, request }) => {
+    const bar = { enabled: true, color: '#1a2b6b', speed: 'fast' as const, messages: [{ text: 'Short', target: '' }] }
+    await serveContent(request, withContent({ announcement: bar }))
+    await page.setViewportSize({ width: 2560, height: 900 })
     await openHome(page)
-    await expect(announcement(page)).toHaveText('First message')
-    // Rotates every 4.2 s once hydrated (the landing page hydrates slowly on a busy machine)
-    await expect(announcement(page)).toHaveText('Second message', { timeout: 30_000 })
-    await expect(announcement(page)).toHaveAttribute('data-target', '/shop')
+    await expect(announcement(page)).toHaveCSS('background-color', 'rgb(26, 43, 107)')
+    await expect(announcement(page)).toHaveCSS('color', 'rgb(255, 255, 255)')
+    const track = announcement(page).locator('.announcement-track')
+    // One half is wider than the screen, so the loop has no empty stretch
+    expect(await track.evaluate((el) => el.scrollWidth / 2)).toBeGreaterThan(2560)
+    const x = () => track.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)
+    const before = await x()
+    await expect.poll(x).toBeLessThan(before - 20)
   })
 
   test('disabled: the strip is not shown, on the landing page or elsewhere', async ({ page, request }) => {
@@ -98,11 +110,45 @@ test.describe('announcement', () => {
     await openHome(page)
     await expect(page.getByTestId('hero-badge')).toBeVisible()
     await expect(announcement(page)).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Dismiss announcement' })).toHaveCount(0)
     await mockStore(page)
     await page.goto('/product/noctis-studio-16')
     await expect(page.getByTestId('product-name')).toBeVisible()
     await expect(announcement(page)).toHaveCount(0)
+  })
+})
+
+test.describe('Google reviews and map', () => {
+  test('rating, reviews, links and map show just above the footer', async ({ page }) => {
+    await page.route('https://www.google.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<p>map</p>' }))
+    await openHome(page)
+    const s = page.locator('#google-reviews')
+    await expect(s.locator('iframe')).toHaveCount(0) // not loaded until the visitor gets close
+    await s.scrollIntoViewIfNeeded()
+    await expect(s.getByTestId('google-rating')).toHaveText('5.0')
+    await expect(s.getByTestId('google-total')).toHaveText('2 Google reviews')
+    await expect(s.getByTestId('google-review')).toHaveCount(2)
+    await expect(s.getByRole('link', { name: 'Write a review' })).toHaveAttribute('href', CONTENT_DEFAULTS.googleReviews.reviewUrl)
+    await expect(s.getByRole('link', { name: '+92 334 4442438' })).toHaveAttribute('href', 'tel:+923344442438')
+    await s.getByRole('link', { name: 'Open in Google Maps' }).scrollIntoViewIfNeeded()
+    await expect(s.locator('iframe')).toHaveAttribute('src', /q=ELITE%20IT%20TRADERS.*output=embed$/)
+    expect(await page.locator('main > section').last().getAttribute('id')).toBe('google-reviews')
+  })
+
+  test('many reviews slide with the arrows; switched off, the section is gone', async ({ page, request }) => {
+    const items = Array.from({ length: 8 }, (_, i) => ({ name: `Customer ${i + 1}`, rating: 5, when: '', text: 'Good service.' }))
+    await serveContent(request, withContent({ googleReviews: { ...CONTENT_DEFAULTS.googleReviews, items } }))
+    await openHome(page)
+    const s = page.locator('#google-reviews')
+    await s.scrollIntoViewIfNeeded()
+    await expect(s.getByRole('button', { name: 'Previous reviews' })).toBeDisabled()
+    await expect(async () => {
+      await s.getByRole('button', { name: 'More reviews' }).click()
+      await expect(s.getByRole('button', { name: 'Previous reviews' })).toBeEnabled({ timeout: 1500 })
+    }).toPass({ timeout: 20_000 })
+    await serveContent(request, withContent({ googleReviews: { ...CONTENT_DEFAULTS.googleReviews, enabled: false } }))
+    await page.reload()
+    await expect(page.locator('#newsletter')).toBeAttached()
+    await expect(page.locator('#google-reviews')).toHaveCount(0)
   })
 })
 

@@ -44,7 +44,7 @@ function loadImage(name: string) {
       const img = new Image()
       img.onload = () => resolve(img)
       img.onerror = reject
-      img.src = `/screens/${name}.jpg`
+      img.src = `/screens/${name}.webp`
     })
     images.set(name, p)
   }

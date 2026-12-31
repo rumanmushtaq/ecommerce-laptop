@@ -484,7 +484,7 @@
 .brand-logo-full {
   --logo: url('/brand/logo-full-dark.webp');
   width: 220px;
-  aspect-ratio: 640 / 506;
+  aspect-ratio: 440 / 348;
 }
 [data-theme='light'] .brand-logo-wide {
   --logo: url('/brand/logo-wide-light.webp');
@@ -501,6 +501,16 @@
   [data-theme='light'] .brand-logo-wide {
     --logo: url('/brand/logo-mark-light.webp');
   }
+}
+
+/* ---- Announcement bar: two identical halves slide left by one half, forever ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-track { animation: marquee var(--bar-time, 60s) linear infinite; }
+  .announcement-bar:hover .announcement-track,
+  .announcement-bar:focus-within .announcement-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar { overflow-x: auto; scrollbar-width: none; }
 }
 
 /* ---- Landing slider: the active progress bar fills, then the next slide shows ---- */

@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import type { VariantKey } from '../three/variants'
 import { LazyImage } from '../ui/LazyImage'
 import { useCompanion } from './context'
@@ -45,12 +46,19 @@ export function CompanionSlot({
 }) {
   const { active } = useCompanion()
   const live = active && variant !== 'none'
+  // Once the 3D laptop has faded in, stop loading a still picture for every design it cycles through
+  const [stills, setStills] = useState(true)
+  useEffect(() => {
+    if (!active) return
+    const t = setTimeout(() => setStills(false), 900)
+    return () => clearTimeout(t)
+  }, [active])
   // Callers may position the slot themselves; otherwise it anchors its own image layer
   const position = /(^|\s)!?(absolute|fixed)(\s|$)/.test(className) ? '' : 'relative'
   return (
     <div data-companion={id} data-variant={variant} data-body={body ?? ''} data-pose={pose} className={`${position} ${className}`} style={{ aspectRatio: '4 / 3' }}>
       <AnimatePresence initial={false}>
-        {variant !== 'none' && (
+        {stills && variant !== 'none' && (
           <motion.div
             key={variant}
             className="absolute inset-0"
