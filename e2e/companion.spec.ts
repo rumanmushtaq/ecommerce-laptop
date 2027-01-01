@@ -9,12 +9,15 @@ test('the travelling 3D laptop starts even when the visitor scrolls straight awa
       return name === 0x9246 || name === 0x1f01 ? 'Test GPU' : read.call(this, name)
     }
   })
+  // Scroll events on every frame from the first moment, without a single pause
+  await page.addInitScript(() => {
+    const go = () => {
+      window.scrollBy(0, 2)
+      window.dispatchEvent(new Event('scroll'))
+      requestAnimationFrame(go)
+    }
+    requestAnimationFrame(go)
+  })
   await page.goto('/')
-  const canvas = page.locator('div.fixed.inset-0 canvas')
-  // Never pause for longer than a moment until it is there
-  await expect(async () => {
-    await page.mouse.wheel(0, 120)
-    await expect(canvas).toBeAttached({ timeout: 200 })
-  }).toPass({ timeout: 15_000, intervals: [150] })
-  await expect(page.locator('div.fixed.inset-0:has(canvas)')).toHaveCSS('opacity', '1', { timeout: 30_000 })
+  await expect(page.locator('div.fixed.inset-0:has(canvas)')).toHaveCSS('opacity', '1', { timeout: 40_000 })
 })

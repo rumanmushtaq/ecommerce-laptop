@@ -356,6 +356,8 @@ export default function CompanionScene({ reduced, onReady }: { reduced: boolean;
     <Canvas
       dpr={dpr}
       frameloop={ready ? 'always' : 'never'}
+      // Always fills the window, so scrolling never moves it; by default it waits for a pause in scrolling to measure itself
+      resize={{ scroll: false, debounce: 0 }}
       camera={{ position: [0, 0.6, 10], fov: 30 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={({ camera }) => camera.lookAt(0, 0, 0)}
