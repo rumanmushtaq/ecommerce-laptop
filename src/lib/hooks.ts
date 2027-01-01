@@ -63,7 +63,7 @@ export function useCan3D() {
 /** Real graphics hardware. Without it the browser draws WebGL on the CPU, and the 3D laptop would freeze the page for seconds. */
 function hasGpu() {
   try {
-    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+    const gl = document.createElement('canvas').getContext('webgl2')
     if (!gl) return false
     const info = gl.getExtension('WEBGL_debug_renderer_info')
     const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
@@ -74,44 +74,25 @@ function hasGpu() {
   }
 }
 
-const QUIET_MS = 2500
-const BUSY_EVENTS = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'] as const
-
 /**
- * True once the page has loaded and the visitor has paused for a moment, on capable devices only.
- * The hero shows a still image until then, so the heavy 3D start never lands on a click or a scroll.
+ * True shortly after the page has loaded, on capable devices only. Scrolling or clicking never cancels it; the scene
+ * then gets itself ready in small steps (see CompanionScene) while the still images stay on show.
  */
 export function useDeferred3D() {
   const [go, setGo] = useState(false)
   useEffect(() => {
-    if (!capable3D() || !hasGpu()) return
-    let idle = 0
-    let wait = 0
-    const ric = (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))) as (cb: () => void, o?: { timeout: number }) => number
-    const cancel = () => {
-      window.clearTimeout(wait)
-      ;(window.cancelIdleCallback ?? window.clearTimeout)(idle)
-    }
-    const stop = () => {
-      cancel()
-      window.removeEventListener('load', start)
-      BUSY_EVENTS.forEach((e) => window.removeEventListener(e, start))
-    }
-    // (Re)start the countdown: on load, and every time the visitor does something
-    function start() {
-      cancel()
-      if (document.readyState !== 'complete') return
-      wait = window.setTimeout(() => {
-        idle = ric(() => {
-          stop()
-          setGo(true)
-        }, { timeout: 3000 })
-      }, QUIET_MS)
+    let id = 0
+    const ric = (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300))) as (cb: () => void, o?: { timeout: number }) => number
+    // The graphics check itself takes a moment, so it waits for the load too
+    const start = () => {
+      id = ric(() => setGo(capable3D() && hasGpu()), { timeout: 1500 })
     }
     if (document.readyState === 'complete') start()
-    else window.addEventListener('load', start)
-    BUSY_EVENTS.forEach((e) => window.addEventListener(e, start, { passive: true }))
-    return stop
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      ;(window.cancelIdleCallback ?? window.clearTimeout)(id)
+    }
   }, [])
   return go
 }

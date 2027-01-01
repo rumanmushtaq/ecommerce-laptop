@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CanvasTexture, Color, Group, MathUtils, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import type { CompanionPose } from '../companion/CompanionSlot'
 import { Laptop } from './Laptop'
@@ -297,8 +297,9 @@ function Traveller({ reduced }: { reduced: boolean }) {
 const HERO_SCREENS: VariantKey[] = ['noctis', 'silver', 'eclipse', 'copper', 'sage']
 
 /** Paint the laptop screens one at a time while the browser is idle, so design swaps never hitch and nothing piles up. */
-function usePrewarmScreens() {
+function usePrewarmScreens(ready: boolean) {
   useEffect(() => {
+    if (!ready) return
     const keys = [...HERO_SCREENS, ...(Object.keys(variants) as VariantKey[]).filter((k) => !HERO_SCREENS.includes(k))]
     let i = 0
     let idle = 0
@@ -314,31 +315,67 @@ function usePrewarmScreens() {
       window.clearInterval(timer)
       ;(window.cancelIdleCallback ?? window.clearTimeout)(idle)
     }
-  }, [])
+  }, [ready])
+}
+
+/**
+ * Gets the scene ready without freezing the page: lights, then the laptop, then its shaders compiled in the background,
+ * each in its own idle moment. Nothing is drawn until all of it is ready.
+ */
+function Warmup({ stage, onNext, onReady }: { stage: number; onNext: () => void; onReady: () => void }) {
+  const { gl, scene, camera } = useThree()
+  const done = useRef(onReady)
+  useEffect(() => {
+    done.current = onReady
+  })
+  useEffect(() => {
+    let off = false
+    const ric = (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 60))) as (cb: () => void, o?: { timeout: number }) => number
+    const id = ric(() => {
+      if (stage < 2) return onNext()
+      // Asking for shader errors makes the browser wait for the graphics card
+      gl.debug.checkShaderErrors = false
+      void gl.compileAsync(scene, camera).then(() => !off && done.current())
+    }, { timeout: 400 })
+    return () => {
+      off = true
+      ;(window.cancelIdleCallback ?? window.clearTimeout)(id)
+    }
+  }, [stage, onNext, gl, scene, camera])
+  return null
 }
 
 /** One fixed, click-through canvas for the whole page: the laptop that travels with the reader. */
 export default function CompanionScene({ reduced, onReady }: { reduced: boolean; onReady?: () => void }) {
   const [dpr, setDpr] = useState(1.5)
-  usePrewarmScreens()
+  const [stage, setStage] = useState(0)
+  const [ready, setReady] = useState(false)
+  const next = useCallback(() => setStage((s) => s + 1), [])
+  usePrewarmScreens(ready)
   return (
     <Canvas
       dpr={dpr}
+      frameloop={ready ? 'always' : 'never'}
       camera={{ position: [0, 0.6, 10], fov: 30 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      onCreated={({ camera }) => {
-        camera.lookAt(0, 0, 0)
-        // Let the first frame render before revealing, so the swap from still image is seamless
-        requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
-      }}
+      onCreated={({ camera }) => camera.lookAt(0, 0, 0)}
       style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}
       aria-hidden
     >
-      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
-      <StudioLights mood="brand" />
+      <Warmup
+        stage={stage}
+        onNext={next}
+        onReady={() => {
+          setReady(true)
+          // Let the first frame render before revealing, so the swap from still image is seamless
+          requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
+        }}
+      />
+      {ready && <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />}
+      {stage >= 1 && <StudioLights mood="brand" />}
       <pointLight position={[-6, 4, 4]} color="#ff7a1a" intensity={18} distance={20} decay={1.4} />
       <pointLight position={[6, 2, 3]} color="#c9c9cf" intensity={12} distance={20} decay={1.4} />
-      <Traveller reduced={reduced} />
+      {stage >= 2 && <Traveller reduced={reduced} />}
     </Canvas>
   )
 }
